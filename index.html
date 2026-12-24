@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算法期末高分速通 · 交互式复习站（含21/22/23级真题全解）</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --light: #94a3b8;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-dark: #1d4ed8;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --red: #e11d48;
+  --red-soft: #fff1f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --cyan: #0891b2;
+  --cyan-soft: #ecfeff;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 268px;
+  background: #0f172a;
+  color: #e2e8f0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  overflow-y: auto;
+  transition: transform 0.25s ease;
+}
+.brand {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand h1 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+.brand .sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+.progress-box {
+  margin: 14px 16px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+.nav-list {
+  list-style: none;
+  padding: 6px 10px 24px;
+  flex: 1;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  transition: all 0.18s;
+  user-select: none;
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+}
+.nav-item .badge {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+}
+.nav-item.exam-nav {
+  margin-top: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fde68a;
+}
+.nav-item.exam-nav.active {
+  background: linear-gradient(135deg, #d97706, #ea580c);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Main */
+.main {
+  margin-left: 268px;
+  flex: 1;
+  padding: 24px 32px 60px;
+  max-width: 1220px;
+  width: 100%;
+}
+.mobile-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.section { display: none; animation: fadeIn 0.25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.sec-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-subtitle { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* Tags & Callouts */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+.tag-blue { background: var(--primary-soft); color: var(--primary); }
+.tag-green { background: var(--green-soft); color: var(--green); }
+.tag-red { background: var(--red-soft); color: var(--red); }
+.tag-amber { background: var(--amber-soft); color: var(--amber); }
+.tag-purple { background: var(--purple-soft); color: var(--purple); }
+.tag-cyan { background: var(--cyan-soft); color: var(--cyan); }
+
+.callout {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 13.8px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+}
+.callout.green { border-color: var(--green); background: var(--green-soft); }
+.callout.amber { border-color: var(--amber); background: var(--amber-soft); }
+.callout.red { border-color: var(--red); background: var(--red-soft); }
+.callout.purple { border-color: var(--purple); background: var(--purple-soft); }
+
+/* Formula & Code */
+.formula {
+  font-family: var(--mono);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #0f172a;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+pre.code {
+  font-family: var(--mono);
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.kw { color: #93c5fd; font-weight: 600; }
+.cm { color: #64748b; font-style: italic; }
+.num { color: #fde68a; }
+.fn { color: #6ee7b7; }
+
+/* Tables */
+table.nice {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.2px;
+  margin: 8px 0;
+}
+table.nice th, table.nice td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: center;
+}
+table.nice th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #1e293b;
+}
+table.nice td.left, table.nice th.left { text-align: left; }
+table.nice tr:nth-child(even) td { background: #fafcff; }
+.cell-hi { background: #dbeafe !important; font-weight: 700; color: #1d4ed8; }
+.cell-win { background: #d1fae5 !important; font-weight: 800; color: #065f46; }
+.cell-src { background: #fef3c7 !important; color: #92400e; }
+.cell-bad { background: #ffe4e6 !important; color: #be123c; }
+
+/* Buttons & Controls */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+button.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+button.btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+button.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.btn.primary:hover { background: var(--primary-dark); }
+button.btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+button.btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+button.btn.sm { font-size: 12px; padding: 5px 10px; }
+
+.pill-tabs {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.pill-tab {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  transition: all 0.15s;
+}
+.pill-tab.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Interactive Array Boxes */
+.arr-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0; align-items: center; }
+.arr-box {
+  min-width: 34px; height: 34px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  position: relative;
+  transition: all 0.2s;
+}
+.arr-box.sorted { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.arr-box.key { background: #fef3c7; border-color: #f59e0b; color: #92400e; transform: translateY(-3px); box-shadow: 0 3px 8px rgba(245,158,11,0.25); }
+.arr-box.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+.arr-box.dim { opacity: 0.35; }
+.arr-box.found { background: #059669; border-color: #059669; color: #fff; transform: scale(1.1); }
+.arr-box .idx { position: absolute; top: -15px; font-size: 10px; color: #94a3b8; font-weight: 500; }
+
+/* Master Theorem Calculator */
+.input-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.input-group label { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.input-group input, .input-group select {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  width: 90px;
+}
+.input-group select { width: auto; }
+
+/* Gantt Chart */
+.gantt-wrap { margin: 12px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.gantt-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+.gantt-label { width: 70px; font-weight: 700; flex-shrink: 0; }
+.gantt-track { flex: 1; height: 28px; background: #e2e8f0; border-radius: 6px; position: relative; min-width: 480px; }
+.gantt-bar {
+  position: absolute; top: 2px; bottom: 2px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+  overflow: hidden; white-space: nowrap;
+  transition: all 0.25s;
+}
+.gantt-bar.ok { background: linear-gradient(135deg, #10b981, #059669); }
+.gantt-bar.skip { background: #fda4af; color: #881337; opacity: 0.65; border: 1px dashed #e11d48; }
+.gantt-bar.wait { background: #94a3b8; }
+
+/* Exam Accordion */
+.exam-q {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+}
+.exam-q-head {
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exam-q-body { padding: 14px 18px; font-size: 13.8px; }
+.exam-ans {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  display: block;
+}
+.exam-ans.hidden { display: none; }
+
+/* Mastery Checkbox */
+.master-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 99px;
+  border: 1.5px solid #cbd5e1; background: #fff;
+  font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--muted);
+}
+.master-btn.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+/* SVG Canvas */
+.svg-box {
+  background: #fcfdff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+.step-log {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13.2px;
+  margin-top: 10px;
+  min-height: 44px;
+}
+
+/* Heatmap */
+.heat-yes { background: #dcfce7 !important; color: #166534; font-weight: 700; }
+.heat-hot { background: #fef08a !important; color: #854d0e; font-weight: 800; }
+.heat-no { color: #cbd5e1; }
+
+/* Check list */
+.todo-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+  margin-bottom: 8px; cursor: pointer; transition: background 0.15s;
+}
+.todo-item:hover { background: #f8fafc; }
+.todo-item.checked { background: #f0fdf4; border-color: #86efac; text-decoration: line-through; color: var(--muted); }
+
+@media (max-width: 920px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 16px; }
+  .mobile-bar { display: flex; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>🚀 算法期末高分速通站</strong>
+  <button class="btn sm" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ 目录</button>
+</div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <h1>⚡ 算法期末高分速通</h1>
+    <div class="sub">零基础直觉图解 · 全PPT精华 · 21/22/23真题</div>
+  </div>
+  <div class="progress-box">
+    <div class="progress-top">
+      <span>🎯 复习通关进度</span>
+      <strong id="progText">0 / 7 模块</strong>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+  <ul class="nav-list" id="navList">
+    <li class="nav-item active" data-sec="sec-home"><span>🔥</span><span>0. 高分急救战略图</span><span class="badge">先看</span></li>
+    <li class="nav-item" data-sec="sec-comp"><span>📐</span><span>1. 复杂度与主定理</span><span class="badge">15分</span></li>
+    <li class="nav-item" data-sec="sec-brute"><span>🔨</span><span>2. 蛮力法 / 排序 / 查找</span><span class="badge">20分</span></li>
+    <li class="nav-item" data-sec="sec-dp"><span>🧩</span><span>3. 分治法 & 动态规划</span><span class="badge">30分</span></li>
+    <li class="nav-item" data-sec="sec-greedy"><span>💰</span><span>4. 贪心法（必考）</span><span class="badge">15分</span></li>
+    <li class="nav-item" data-sec="sec-search"><span>🌳</span><span>5. 回溯 / 分支限界 / 假币图</span><span class="badge">20分</span></li>
+    <li class="nav-item exam-nav" data-sec="sec-exams"><span>📝</span><span>21/22/23 考试原题全解</span><span class="badge">3套卷</span></li>
+  </ul>
+</aside>
+
+<main class="main">
+
+<!-- ==================== 0. 高分急救战略图 ==================== -->
+<section id="sec-home" class="section active">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🔥 零基础考前急救战略图</div>
+      <div class="sec-subtitle">别慌！这门课历年题型高度固定，抓住下面 6 个套路，零基础也能冲 85+！</div>
+    </div>
+    <button class="master-btn" data-m="sec-home" onclick="toggleMaster('sec-home')">⬜ 标记本节已看懂</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 21 / 22 / 23 级期末真题考点重合热力表 <span class="tag tag-red">直接看透老师爱考啥</span></div>
+    <table class="nice">
+      <thead>
+        <tr>
+          <th class="left">高频考点模块</th>
+          <th>21级</th>
+          <th>22级</th>
+          <th>23级</th>
+          <th class="left">考场核心套路（记住就得分）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left"><strong>1. 主定理 / 递归式 / 函数阶排序</strong></td>
+          <td class="heat-hot">必考(25分)</td>
+          <td class="heat-yes">考(参考)</td>
+          <td class="heat-hot">必考(一)</td>
+          <td class="left">算 <code>n^(log_b a)</code> 跟 <code>f(n)</code> 比大小，3 种情况秒杀</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>2. 排序 / 查找 / 蛮力法(BF/百鸡)</strong></td>
+          <td class="heat-hot">必考(30分)</td>
+          <td class="heat-no">—</td>
+          <td class="heat-hot">必考(二、五)</td>
+          <td class="left">手写每趟序列 + 统计比较/移动次数 + 伪代码</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>3. 贪心法（活动/会议/多机调度）</strong></td>
+          <td class="heat-hot">必考(三.2)</td>
+          <td class="heat-hot">必考(10分)</td>
+          <td class="heat-hot">必考(三)</td>
+          <td class="left">先排序（按结束早 / 耗时大），再顺序扫描挑相容</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>4. 动态规划（0-1背包 / 最大子数组 / TSP）</strong></td>
+          <td class="heat-hot">必考(20分)</td>
+          <td class="heat-hot">必考(45分)</td>
+          <td class="heat-hot">必考(六)</td>
+          <td class="left">定义状态 → 写转移方程 → 从小到大填表 → 回溯路径</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>5. 回溯法 & 分支限界法（背包 / TSP）</strong></td>
+          <td class="heat-hot">必考(三.3)</td>
+          <td class="heat-hot">必考(10分)</td>
+          <td class="heat-hot">必考(四)</td>
+          <td class="left">按性价比降序排 → 算上界 UB / 下界 LB → 画搜索树标剪枝</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>6. 假币问题 / 图基础（BFS/DFS/MST）</strong></td>
+          <td class="heat-no">—</td>
+          <td class="heat-yes">假币(10分)</td>
+          <td class="heat-no">—</td>
+          <td class="left">假币记公式 <code>(3^k - 3)/2</code>；图记握手定理与 Prim/Kruskal</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧠 6 大算法思想 · 一句话秒懂对比（拒绝废话版）</div>
+    <div class="grid-3">
+      <div class="callout" style="margin:0">
+        <strong>🔨 蛮力法 (Brute Force)</strong><br>
+        <small><b>人话：</b>傻瓜式枚举所有可能，逐个检查条件。</small><br>
+        <small><b>代表：</b>百钱买百鸡、BF串匹配、选择/冒泡排序、穷举TSP。</small>
+      </div>
+      <div class="callout cyan" style="margin:0; border-color:var(--cyan); background:var(--cyan-soft)">
+        <strong>✂️ 分治法 (Divide & Conquer)</strong><br>
+        <small><b>人话：</b>一刀切两半，各自解决完再合并（子问题<b>不重叠</b>）。</small><br>
+        <small><b>代表：</b>归并排序、快速排序、折半查找、分治最大子数组。</small>
+      </div>
+      <div class="callout purple" style="margin:0">
+        <strong>🧩 动态规划 (DP)</strong><br>
+        <small><b>人话：</b>子问题<b>会重复</b>，把算过的答案记进表格里避免重复算！</small><br>
+        <small><b>代表：</b>0-1背包、最大子数组、TSP状压、LCS、多段图。</small>
+      </div>
+      <div class="callout green" style="margin:0">
+        <strong>💰 贪心法 (Greedy)</strong><br>
+        <small><b>人话：</b>只看眼前最赚的选，选了不回头（必须先排序！）。</small><br>
+        <small><b>代表：</b>活动/会议选择、部分背包、霍夫曼编码、多机调度、Prim/Kruskal。</small>
+      </div>
+      <div class="callout amber" style="margin:0">
+        <strong>🌲 回溯法 (Backtracking)</strong><br>
+        <small><b>人话：</b>深度优先(DFS)一条路试到底，超重或不可能更优就剪枝掉头。</small><br>
+        <small><b>代表：</b>0-1背包子集树（21级）、TSP排列树。</small>
+      </div>
+      <div class="callout red" style="margin:0">
+        <strong>🎯 分支限界 (Branch & Bound)</strong><br>
+        <small><b>人话：</b>给每个节点打分(UB/LB)，优先队列挑<b>最有希望</b>的先展开！</small><br>
+        <small><b>代表：</b>背包最大上界优先（23级）、TSP最小下界优先（22级）。</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ 考前极速打卡路线（点击即可勾选，自动保存）</div>
+    <div id="checklistBox"></div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="goSec('sec-comp')">开始第 1 站：复杂度与主定理 →</button>
+      <button class="btn amber" onclick="goSec('sec-exams')">直接去刷 21/22/23 级真题 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 1. 复杂度与主定理 ==================== -->
+<section id="sec-comp" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">📐 1. 时间复杂度、函数阶排序与主定理</div>
+      <div class="sec-subtitle">送分第一大题！10 分钟掌握，考场稳拿 15~25 分</div>
+    </div>
+    <button class="master-btn" data-m="sec-comp" onclick="toggleMaster('sec-comp')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📏 三个渐近符号（10秒记住）</div>
+      <table class="nice">
+        <thead><tr><th>符号</th><th>人话含义</th><th>类比</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>O(g(n))</strong></td><td>渐近<b>上界</b>（最多这么慢）</td><td>≤</td><td>3n+5 = O(n²) 或 O(n)</td></tr>
+          <tr><td><strong>Ω(g(n))</strong></td><td>渐近<b>下界</b>（至少这么慢）</td><td>≥</td><td>n³-2n = Ω(n²) 或 Ω(n³)</td></tr>
+          <tr><td><strong>Θ(g(n))</strong></td><td>渐近<b>紧确界</b>（同阶）</td><td>=</td><td>3n²+2n = Θ(n²)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout amber">
+        <b>循环复杂度秒算口诀：</b>并列循环取<b>最大</b>（如 n + n² + n = Θ(n²)）；嵌套循环用<b>乘法</b>（i走n次 × j走n次 = Θ(n²)）；每次除以 2 是 <b>Θ(log n)</b>。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🪜 函数阶从高到低天梯 <span class="tag tag-red">21级原题必考</span></div>
+      <div class="formula" style="line-height:1.9">
+        <b>高 → 低（背熟这个顺序！）</b><br>
+        2^(2^n)  &gt;  n!  &gt;  n·2^n  &gt;  2^n  &gt;  (3/2)^n  &gt;  n²<br>
+        &gt;  [ n·log n  =  Θ(log(n!)) ]  &gt;  n  &gt;  √n<br>
+        &gt;  log²n  &gt;  log n  &gt;  √(log n)  &gt;  [ n^(1/log₂n) = 2 = Θ(1) ]
+      </div>
+      <div class="callout red">
+        <b>⚠️ 两大必考伪装陷阱（专门坑零基础）：</b><br>
+        1. <code>n^(1/log₂n) = 2^(log₂n · 1/log₂n) = 2^1 = 2 = Θ(1)</code>（看着吓人，其实是个常数！）<br>
+        2. <code>log(n!) = Θ(n log n)</code>（斯特林公式，和 <code>n log n</code> 完全同阶！）
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Master Theorem Calculator -->
+  <div class="card">
+    <div class="card-title">🎮 交互工具：主定理自动判定器 <span class="tag tag-blue">直接生成考场4步满分过程</span></div>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:8px;">
+      形式：<code>T(n) = a·T(n/b) + f(n)</code>。核心就一步：把 <b>临界项</b> <code>n^(log_b a)</code> 和 <b>合并项</b> <code>f(n)</code> 比大小，<b>谁大听谁的，一样大就乘个 log n！</b>
+    </p>
+    <div class="btn-row">
+      <span style="font-size:12.5px; color:var(--muted)">一键加载真题：</span>
+      <button class="btn sm primary" onclick="loadMasterPreset(3, 2, 'nlogn')">23级一题: 3T(n/2)+n log n</button>
+      <button class="btn sm" onclick="loadMasterPreset(8, 8, 'sqrt')">21级(a): 8T(n/8)+√n</button>
+      <button class="btn sm" onclick="loadMasterPreset(3, 4, 'nlogn')">21级(b): 3T(n/4)+n log n</button>
+      <button class="btn sm" onclick="loadMasterPreset(5, 5, '1')">22级一题: 5T(n/5)+1</button>
+      <button class="btn sm" onclick="loadMasterPreset(2, 2, 'n')">归并排序: 2T(n/2)+n</button>
+    </div>
+    <div class="input-group">
+      <label>a = <input type="number" id="mtA" value="3" min="1" step="1"></label>
+      <label>b = <input type="number" id="mtB" value="2" min="2" step="1"></label>
+      <label>f(n) =
+        <select id="mtF">
+          <option value="1">1 (n^0)</option>
+          <option value="sqrt">√n (n^0.5)</option>
+          <option value="n">n (n^1)</option>
+          <option value="nlogn" selected>n log n</option>
+          <option value="n2">n²</option>
+          <option value="n3">n³</option>
+        </select>
+      </label>
+      <button class="btn green" onclick="calcMaster()">⚡ 立即推导</button>
+    </div>
+    <div id="mtResult" class="step-log"></div>
+  </div>
+
+  <!-- Recursion Tree for 21 exam -->
+  <div class="card">
+    <div class="card-title">🌲 递归树法（主定理不能用时就画树！）<span class="tag tag-purple">21级一.2(1)原题</span></div>
+    <p style="font-size:13.5px; color:var(--muted)">遇到 <code>T(n) = T(n/4) + T(3n/4) + n</code> 这种<b>左右切得不一样大</b>的式子，不能用主定理，直接画递归树：</p>
+    <div class="svg-box" style="margin:10px 0">
+      <svg viewBox="0 0 720 200" width="100%" style="max-width:720px; height:auto;">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs>
+        <!-- Level 0 -->
+        <rect x="240" y="12" width="60" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="270" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">n</text>
+        <text x="580" y="31" font-size="13" font-weight="700" fill="#059669">第0层和 = n</text>
+        <!-- Level 1 -->
+        <line x1="258" y1="40" x2="155" y2="72" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="282" y1="40" x2="385" y2="72" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="120" y="72" width="70" height="28" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="155" y="91" text-anchor="middle" font-size="12" font-weight="700">n/4</text>
+        <rect x="350" y="72" width="70" height="28" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="385" y="91" text-anchor="middle" font-size="12" font-weight="700">3n/4</text>
+        <text x="580" y="91" font-size="13" font-weight="700" fill="#059669">第1层和 = n</text>
+        <!-- Level 2 -->
+        <line x1="142" y1="100" x2="80" y2="132" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="168" y1="100" x2="210" y2="132" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="370" y1="100" x2="320" y2="132" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="400" y1="100" x2="460" y2="132" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="45" y="132" width="70" height="26" rx="6" fill="#f8fafc" stroke="#64748b"/>
+        <text x="80" y="149" text-anchor="middle" font-size="11">n/16</text>
+        <rect x="175" y="132" width="70" height="26" rx="6" fill="#f8fafc" stroke="#64748b"/>
+        <text x="210" y="149" text-anchor="middle" font-size="11">3n/16</text>
+        <rect x="285" y="132" width="70" height="26" rx="6" fill="#f8fafc" stroke="#64748b"/>
+        <text x="320" y="149" text-anchor="middle" font-size="11">3n/16</text>
+        <rect x="425" y="132" width="70" height="26" rx="6" fill="#f8fafc" stroke="#64748b"/>
+        <text x="460" y="149" text-anchor="middle" font-size="11">9n/16</text>
+        <text x="580" y="149" font-size="13" font-weight="700" fill="#059669">第2层和 = n</text>
+        <!-- Notes -->
+        <text x="80" y="184" text-anchor="middle" font-size="12" fill="#e11d48" font-weight="700">最短路径深：log₄n</text>
+        <text x="460" y="184" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="700">最长路径深：log₄/₃n</text>
+      </svg>
+    </div>
+    <div class="callout green">
+      <b>秒杀结论：</b>每层加起来最多是 <code>n</code>，最短层数 <code>log₄n</code>（所以 <code>≥ n·log₄n = Ω(n log n)</code>），最长层数 <code>log₄/₃n</code>（所以 <code>≤ n·log₄/₃n = O(n log n)</code>）⇒ 上下夹击得 <b><code>T(n) = Θ(n log n)</code></b>！
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. 蛮力法 / 排序 / 查找 ==================== -->
+<section id="sec-brute" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🔨 2. 蛮力法、经典排序与折半查找</div>
+      <div class="sec-subtitle">21级考了归并+折半+BF+排序对比，23级考了插入排序+百鸡问题</div>
+    </div>
+    <button class="master-btn" data-m="sec-brute" onclick="toggleMaster('sec-brute')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <!-- Sorting comparison table -->
+  <div class="card">
+    <div class="card-title">📊 6大排序算法速记表 <span class="tag tag-amber">21级二.1原题（直接背这张表拿满分）</span></div>
+    <table class="nice">
+      <thead>
+        <tr><th>排序算法</th><th>所属算法策略</th><th>最好</th><th>平均</th><th>最坏</th><th>稳定性</th><th>一句话核心动作</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>选择排序</b></td><td><span class="tag tag-blue">蛮力法</span></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>不稳定</td><td>每趟从无序区挑最小的放前面</td></tr>
+        <tr><td><b>冒泡排序</b></td><td><span class="tag tag-blue">蛮力法</span></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>稳定</td><td>相邻两两比，反序就交换</td></tr>
+        <tr><td><b>直接插入排序</b></td><td><span class="tag tag-green">减治法</span></td><td><b>Θ(n)</b></td><td><b>Θ(n²)</b></td><td><b>Θ(n²)</b></td><td>稳定</td><td>拿新牌插进前面排好序的手牌里</td></tr>
+        <tr><td><b>归并排序</b></td><td><span class="tag tag-purple">分治法</span></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>稳定</td><td>两半各自排好，再双指针拉链合并</td></tr>
+        <tr><td><b>快速排序</b></td><td><span class="tag tag-purple">分治法</span></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>不稳定</td><td>选主元 pivot，小的丢左边、大的丢右边</td></tr>
+        <tr><td><b>堆排序</b></td><td><span class="tag tag-cyan">变治法</span></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>不稳定</td><td>建大根堆，每次把堆顶最大值换到末尾</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Sorting & Binary Search Lab -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练：23级插入排序 / 21级归并排序 & 折半查找</div>
+    <div class="pill-tabs" id="sortTabs">
+      <button class="pill-tab active" onclick="switchSortLab('ins')">① 23级原题：插入排序前6轮</button>
+      <button class="pill-tab" onclick="switchSortLab('merge')">② 21级原题：归并排序4趟</button>
+      <button class="pill-tab" onclick="switchSortLab('bin')">③ 21级原题：折半查找数字2</button>
+      <button class="pill-tab" onclick="switchSortLab('bf')">④ 21级原题：BF串匹配</button>
+    </div>
+
+    <!-- Panel 1: Insertion Sort (23 Exam) -->
+    <div id="lab-ins">
+      <div class="btn-row">
+        <button class="btn primary" onclick="insStep(-1)">← 上一轮</button>
+        <button class="btn primary" onclick="insStep(1)">下一轮 →</button>
+        <button class="btn" onclick="insReset()">重置</button>
+        <span id="insBadge" class="tag tag-amber">初始状态</span>
+      </div>
+      <div class="arr-row" id="insArr" style="margin-top:20px;"></div>
+      <div class="step-log" id="insLog"></div>
+      <div class="callout amber" style="margin-top:10px">
+        <b>23级考场计分坑点：</b><br>
+        • <b>关键字比较次数</b>：只要比了一次 <code>A[j] > key</code>（不管真假）就 +1；<code>j=0</code> 越界不算关键字比较。<br>
+        • <b>元素移动次数</b>：每次右移 <code>A[j+1]=A[j]</code> 算 1 次，每轮最后落位 <code>A[j+1]=key</code> 也算 1 次！<br>
+        • 前 6 轮合计：<b>比较 13 次，移动 15 次</b>！
+      </div>
+    </div>
+
+    <!-- Panel 2: Merge Sort (21 Exam) -->
+    <div id="lab-merge" style="display:none">
+      <div class="btn-row">
+        <button class="btn primary" onclick="mergeStep(-1)">← 上一趟</button>
+        <button class="btn primary" onclick="mergeStep(1)">下一趟归并 →</button>
+        <button class="btn" onclick="mergeReset()">重置</button>
+        <span id="mergeBadge" class="tag tag-purple">初始 16 个数</span>
+      </div>
+      <div id="mergeVis" style="margin:14px 0;"></div>
+      <div class="step-log" id="mergeLog"></div>
+    </div>
+
+    <!-- Panel 3: Binary Search (21 Exam) -->
+    <div id="lab-bin" style="display:none">
+      <div class="btn-row">
+        <button class="btn primary" onclick="binStep(-1)">← 上一步</button>
+        <button class="btn primary" onclick="binStep(1)">下一步折半 →</button>
+        <button class="btn" onclick="binReset()">重置</button>
+        <span id="binBadge" class="tag tag-green">目标：查找数字 2</span>
+      </div>
+      <div class="arr-row" id="binArr" style="margin-top:20px;"></div>
+      <div class="step-log" id="binLog"></div>
+    </div>
+
+    <!-- Panel 4: BF String Matching -->
+    <div id="lab-bf" style="display:none">
+      <div class="btn-row">
+        <button class="btn primary" onclick="bfStep(1)">下一步比较 →</button>
+        <button class="btn" onclick="bfReset()">重置</button>
+        <span class="tag tag-blue">主串 S = "ababcabcacbab"，模式串 T = "abcac"</span>
+      </div>
+      <div id="bfVis" style="margin:12px 0; font-family:var(--mono); font-size:15px;"></div>
+      <div class="step-log" id="bfLog"></div>
+    </div>
+  </div>
+
+  <!-- BF + Chicken quick cards -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔎 BF 串匹配速背模板 <span class="tag tag-blue">21级二.2原题</span></div>
+      <p style="font-size:13.5px"><b>属于蛮力法吗？</b><b>属于！</b>（逐位试探、失配就回溯）</p>
+      <p style="font-size:13.5px; margin:6px 0"><b>3步口诀：</b>① <code>index=0, i=0, j=0</code>；② 若 <code>S[i]==T[j]</code> 则双双右移；③ 否则 <code>index++</code>，<b>主串回溯 <code>i=index</code>，模式串归零 <code>j=0</code></b>！直到匹配成功返回 <code>index</code>。</p>
+      <div class="formula">时间复杂度：最好 O(m)，最坏 O(m·n)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🐔 百钱买百鸡速背模板 <span class="tag tag-amber">23级五题 + 第3章PPT</span></div>
+      <p style="font-size:13.5px">方程：<code>x+y+z=100</code>，<code>5x+3y+z/3=100</code> ⇒ 消元得 <code>7x+4y=100</code></p>
+      <div class="formula">x=0,4,8,12 ⇒ 四组解：<br>(0,25,75) | (4,18,78) | (8,11,81) | (12,4,84)</div>
+      <p style="font-size:12.5px; color:var(--muted)">优化前双循环 O(n²)，消元单循环枚举 x ∈ [0, 14] 仅 <b>Θ(n)</b>！</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. 分治法 & 动态规划 ==================== -->
+<section id="sec-dp" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🧩 3. 分治法 & 动态规划（最高分值板块）</div>
+      <div class="sec-subtitle">21、22、23 级年年压轴！弄懂「填表 + 回溯」就能稳拿 30 分</div>
+    </div>
+    <button class="master-btn" data-m="sec-dp" onclick="toggleMaster('sec-dp')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <!-- D&C vs DP (21 & 22 exam repeat!) -->
+  <div class="card">
+    <div class="card-title">⚡ 必背 5 分简答：分治法 vs 动态规划 异同 <span class="tag tag-red">21级、22级连考两年！</span></div>
+    <div class="grid-2">
+      <div class="callout" style="margin:0">
+        <b>🤝 相同点（2条）</b><br>
+        1. 都是把原问题<b>分解成若干规模更小的子问题</b>；<br>
+        2. 都要求问题满足<b>最优子结构性质</b>（通过子问题的解推出原问题的解）。
+      </div>
+      <div class="callout purple" style="margin:0">
+        <b>⚡ 不同点（核心2条）</b><br>
+        1. <b>子问题是否重叠</b>：分治的子问题<b>相互独立</b>；DP 的子问题<b>高度重叠</b>；<br>
+        2. <b>求解方式</b>：分治一般<b>自顶向下递归</b>；DP 用<b>备忘录/自底向上填表</b>，每个子问题只算一次，避免指数级重复计算！
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 0/1 Knapsack DP Table (22 Exam) -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练 1：0/1 背包 DP 填表 + 回溯 <span class="tag tag-green">22级第三题原题</span></div>
+    <p style="font-size:13.5px; color:var(--muted)">
+      5个物品：<code>w = {3, 2, 1, 4, 5}</code>，<code>v = {25, 20, 15, 40, 50}</code>，容量 <code>C = 6</code>。<br>
+      <b>填表口诀：</b>装不下(<code>j &lt; w[i]</code>)就<b>抄正上方</b>；装得下就在<b>「正上方(不选)」</b>和<b>「左上方 j-w[i] + 价值(选)」</b>里取大的！
+    </p>
+    <div class="formula">dp[i][j] = dp[i-1][j]  (若 j &lt; w[i])  |  max( dp[i-1][j],  dp[i-1][j-w[i]] + v[i] )  (若 j ≥ w[i])</div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="kpStep()">▶ 填下一格</button>
+      <button class="btn green" onclick="kpFinish()">⚡ 一键填满并回溯</button>
+      <button class="btn" onclick="kpReset()">重置</button>
+      <span id="kpBadge" class="tag tag-blue">点击「填下一格」观察绿色来源</span>
+    </div>
+    <div id="kpTableWrap" style="overflow-x:auto"></div>
+    <div class="step-log" id="kpLog"></div>
+  </div>
+
+  <!-- Interactive Max Subarray (21 & 22 Exam) -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练 2：最大子数组 DP（Kadane） <span class="tag tag-red">21级、22级连考15分大题！</span></div>
+    <p style="font-size:13.5px; color:var(--muted)">
+      <b>一句话人话：</b>走到第 <code>i</code> 个数时，如果前面攒的钱 <code>dp[i-1]</code> 是<b>正的</b>，就接着花（累加）；如果前面欠债（<code>≤ 0</code>），就<b>甩掉前面、从自己重新开始</b>！
+    </p>
+    <div class="formula">状态：dp[i] = 以 X[i] 结尾的最大子数组和  |  转移：dp[i] = max(X[i], dp[i-1] + X[i])  |  复杂度：O(n)</div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="kadStep()">▶ 下一步</button>
+      <button class="btn green" onclick="kadAll()">⚡ 一键跑完</button>
+      <button class="btn" onclick="kadReset()">重置</button>
+      <span class="tag tag-purple">示例数组 X = [-2, 1, -3, 4, -1, 2, 1, -5, 4]</span>
+    </div>
+    <div class="arr-row" id="kadArr" style="margin-top:18px;"></div>
+    <div class="step-log" id="kadLog"></div>
+  </div>
+
+  <!-- Interactive TSP DP (23 Exam & 22 Exam) -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练 3：TSP 状态压缩 DP 演示 <span class="tag tag-amber">22级七(1) & 23级六题 & 手写笔记</span></div>
+    <div class="pill-tabs">
+      <button class="pill-tab active" id="tspBtn23" onclick="switchTspDP('23')">23级原题 (最优=14)</button>
+      <button class="pill-tab" id="tspBtn22" onclick="switchTspDP('22')">22级原题 (最优=18)</button>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="svg-box" id="tspSvgBox"></div>
+      <div id="tspTableBox" style="overflow-x:auto"></div>
+    </div>
+    <div class="callout green" id="tspSummary" style="margin-top:10px"></div>
+  </div>
+
+  <!-- Quick Formula Sheet for other DP PPT topics -->
+  <div class="card">
+    <div class="card-title">📚 PPT 其他动态规划高频考点速查卡片（防冷门！）</div>
+    <div class="grid-3">
+      <div class="callout" style="margin:0">
+        <b>🛣️ 多段图最短路径（手写笔记第8页）</b><br>
+        <small>从起点到终点按段推进：<code>cost[j] = min{ cost[i] + c[i][j] }</code>，记录前驱 <code>path[j] = i</code>，最后沿 <code>path</code> 回溯输出路径。时间 <code>O(|V|+|E|)</code>。</small>
+      </div>
+      <div class="callout purple" style="margin:0">
+        <b>🧬 最长公共子序列 LCS</b><br>
+        <small>末尾相等：<code>dp[i][j] = dp[i-1][j-1] + 1</code>；<br>末尾不等：<code>max(dp[i-1][j], dp[i][j-1])</code>。<br>时间 <code>O(mn)</code>（注意子序列可不连续，子串必须连续）。</small>
+      </div>
+      <div class="callout amber" style="margin:0">
+        <b>🔺 数塔 / 编辑距离</b><br>
+        <small><b>数塔：</b>自底向上 <code>d[i][j] = a[i][j] + max(d[i+1][j], d[i+1][j+1])</code>。<br><b>编辑距离：</b>增/删/改三种操作取 min + 1。</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. 贪心法 ==================== -->
+<section id="sec-greedy" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">💰 4. 贪心法（最好拿分的 10~15 分大题）</div>
+      <div class="sec-subtitle">核心铁律：选对排序指标 → 扫一遍 → 贪心正确性靠「交换论证」</div>
+    </div>
+    <button class="master-btn" data-m="sec-greedy" onclick="toggleMaster('sec-greedy')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <!-- Interactive Activity Selection Gantt -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练 1：活动 / 会议选择甘特图 <span class="tag tag-green">23级三题 & 21级三.2</span></div>
+    <p style="font-size:13.5px; color:var(--muted)">
+      <b>必背贪心策略：</b>按<b>结束时间 <code>f[i]</code> 从小到大排序</b>！谁先结束就先选谁（给后面留出最多时间），下一场只要满足 <code>s[i] ≥ last_finish</code> 就选中！时间复杂度 <code>O(n log n)</code>。
+    </p>
+    <div class="btn-row">
+      <button class="btn sm primary" id="actBtn23" onclick="loadAct('23')">加载 23级原题 (10场会议)</button>
+      <button class="btn sm" id="actBtn21" onclick="loadAct('21')">加载 21级参考表 (8个活动)</button>
+      <button class="btn sm green" onclick="actStep()">▶ 扫描下一场</button>
+      <button class="btn sm amber" onclick="actAll()">⚡ 一键完成</button>
+      <button class="btn sm" onclick="actReset()">重置</button>
+    </div>
+    <div class="gantt-wrap" id="actGantt"></div>
+    <div class="step-log" id="actLog"></div>
+  </div>
+
+  <!-- Interactive Multi-machine Scheduling (22 Exam) -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练 2：多机调度 LPT 甘特图 <span class="tag tag-red">22级第四题原题(10分)</span></div>
+    <p style="font-size:13.5px; color:var(--muted)">
+      11个作业耗时 <code>{8, 15, 5, 17, 9, 6, 3, 10, 22, 7, 9}</code>，4台机器 <code>M1~M4</code>。<br>
+      <b>LPT 策略口诀：</b>先把作业按耗时<b>从大到小排序</b>，每次把最长的作业塞给<b>当前最闲（总耗时最小）</b>的机器！
+    </p>
+    <div class="btn-row">
+      <button class="btn primary" onclick="lptStep()">▶ 分配下一个作业</button>
+      <button class="btn green" onclick="lptAll()">⚡ 一键分配完</button>
+      <button class="btn" onclick="lptReset()">重置</button>
+      <span id="lptBadge" class="tag tag-blue">待分配：11个作业</span>
+    </div>
+    <div class="gantt-wrap" id="lptGantt"></div>
+    <div class="step-log" id="lptLog"></div>
+  </div>
+
+  <!-- Other Greedy PPT Topics -->
+  <div class="card">
+    <div class="card-title">⚡ 贪心 PPT 全家桶速记（第8章 + 典型案例）</div>
+    <div class="grid-2">
+      <div class="callout green" style="margin:0">
+        <b>🎒 部分背包（可切分） vs 0-1背包</b><br>
+        <small>部分背包按<b>单位价值 <code>v/w</code> 降序</b>装满即可得最优解，<code>O(n log n)</code>。<br>（0-1背包不能切，贪心不一定最优，必须用 DP/回溯/分支限界！）</small>
+      </div>
+      <div class="callout purple" style="margin:0">
+        <b>🌳 霍夫曼编码 (Huffman)</b><br>
+        <small>每次挑<b>频率最小的两个节点</b>合并成新树（权重相加），重复 <code>n-1</code> 次；左0右1得最优前缀码（无二义性），<code>O(n log n)</code>。</small>
+      </div>
+      <div class="callout" style="margin:0">
+        <b>🌐 最小生成树 MST (Prim / Kruskal)</b><br>
+        <small><b>Prim（加点法）：</b>从已选点集 U 挑连向外部的最短边，适合稠密图 <code>O(n²)</code>。<br><b>Kruskal（加边法）：</b>所有边升序排序，不形成环就加入，适合稀疏图 <code>O(E log E)</code>。</small>
+      </div>
+      <div class="callout amber" style="margin:0">
+        <b>🎨 图着色 & TSP 贪心近似</b><br>
+        <small><b>图着色：</b>用一种颜色尽可能涂完不相邻的点，再换下一种颜色。<br><b>TSP最近邻：</b>每次去未访问的最近城市 <code>O(n²)</code>，<b>最短链接：</b>每次选不构成环/分枝的最短边。</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. 回溯 / 分支限界 / 假币 / 图 ==================== -->
+<section id="sec-search" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🌳 5. 回溯法、分支限界法、假币与图基础</div>
+      <div class="sec-subtitle">拉分关键！把搜索树和剪枝条件看透，轻松甩开平均分 20 分</div>
+    </div>
+    <button class="master-btn" data-m="sec-search" onclick="toggleMaster('sec-search')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚔️ 回溯法 vs 分支限界法 · 3秒分清</div>
+    <table class="nice">
+      <thead><tr><th>维度</th><th>回溯法 (Backtracking)</th><th>分支限界法 (Branch & Bound)</th></tr></thead>
+      <tbody>
+        <tr><td><b>搜索方式</b></td><td><b>深度优先 (DFS)</b>：一条路走到黑再回头</td><td><b>优先队列 (最佳优先 / BFS)</b>：谁的上界好先展开谁</td></tr>
+        <tr><td><b>数据结构</b></td><td>递归栈</td><td>优先队列 PT（最大堆求最大 / 最小堆求最小）</td></tr>
+        <tr><td><b>剪枝条件</b></td><td>① 约束剪枝（超重/无边）；② 限界剪枝（UB ≤ best）</td><td>超出当前已知最优界（背包 UB ≤ LB；TSP lb &gt; UB）直接丢弃</td></tr>
+        <tr><td><b>典型考题</b></td><td><b>21级 三.3</b>（0/1背包 M=150）</td><td><b>23级 四</b>（整数背包 C=10）、<b>22级 七(2)</b>（TSP 4城图）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Search Tree Viewer -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练：3大历年真题搜索树 & 剪枝高亮（点击节点看计算过程！）</div>
+    <div class="pill-tabs">
+      <button class="pill-tab active" id="treeBtn23" onclick="switchTree('23')">① 23级分支限界（整数背包 C=10）</button>
+      <button class="pill-tab" id="treeBtn22" onclick="switchTree('22')">② 22级分支限界（TSP 4城图）</button>
+      <button class="pill-tab" id="treeBtn21" onclick="switchTree('21')">③ 21级回溯法（0/1背包 M=150）</button>
+    </div>
+    <div class="svg-box" id="treeSvgWrap"></div>
+    <div class="step-log" id="treeDetail">👆 点击上方任意树节点，即可查看该节点的精确计算公式和剪枝理由！</div>
+  </div>
+
+  <!-- Fake Coin + Graph Basics -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">⚖️ 假币问题秒杀公式 <span class="tag tag-red">22级第五题原题(10分)</span></div>
+      <div class="callout green">
+        <b>问题：</b>120 枚硬币中 1 枚假币（不知轻重），天平称 5 次能找出吗？<br>
+        <b>答案：能！</b>
+      </div>
+      <p style="font-size:13.5px; margin:8px 0"><b>为什么？（两条铁律考场写满分）：</b></p>
+      <ul style="padding-left:18px; font-size:13.3px; color:var(--text);">
+        <li>天平每次有 <b>3 种结果</b>（左重、右重、平衡），5 次最多区分 <code>3⁵ = 243</code> 种情况。</li>
+        <li>120 枚假币不知轻重共有 <code>2 × 120 = 240</code> 种状态（每枚偏轻或偏重）。</li>
+        <li>无标准参考币时，<code>k</code> 次称量<b>既找出假币又判断轻重</b>的最大上限公式为：<br>
+          <code style="font-weight:800; color:var(--primary)">N_max = (3^k - 3) / 2</code> ⇒ 当 <code>k=5</code> 时，<code>(243 - 3) / 2 = 120</code>！刚刚好！</li>
+      </ul>
+      <div class="input-group" style="margin-top:10px">
+        <label>称量次数 k = <input type="number" id="coinK" value="5" min="1" max="10" oninput="calcCoin()"></label>
+        <span id="coinOut" style="font-size:13px; font-weight:700; color:var(--green)"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🕸️ 图算法基础速查（覆盖 2026-图基础篇 PPT）</div>
+      <ul style="padding-left:18px; font-size:13.4px; line-height:1.85">
+        <li><b>握手定理：</b>无向图所有顶点度数之和 <code>∑deg(v) = 2|E|</code>（奇度顶点必有偶数个）。</li>
+        <li><b>欧拉回路（七桥问题）：</b>连通图能一笔画回起点 ⇔ <b>所有顶点度数均为偶数</b>（七桥4个奇点，无解）。</li>
+        <li><b>树的性质：</b>连通无环图，<code>|V|</code> 个顶点必有 <code>|V| - 1</code> 条边。</li>
+        <li><b>存储对比：</b>邻接矩阵空间 <code>O(V²)</code>（查边 O(1)）；邻接表空间 <code>O(V+E)</code>（适合稀疏图）。</li>
+        <li><b>BFS（队列）：</b>按层扩散，可求<b>无权图最短路径</b>，时间 <code>O(V+E)</code>。</li>
+        <li><b>DFS（栈/递归）：</b>一条路走到底回溯，用于连通分量、环检测、拓扑排序，时间 <code>O(V+E)</code>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. 21/22/23 考试原题全解 ==================== -->
+<section id="sec-exams" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">📝 21 / 22 / 23 级期末考试原题 & 精简满分答案</div>
+      <div class="sec-subtitle">所有计算均经过代码核验，0 错误！支持「自测模式」先藏答案自己练！</div>
+    </div>
+    <div class="btn-row" style="margin:0">
+      <button class="btn amber" id="quizModeBtn" onclick="toggleQuizMode()">🙈 开启自测模式（隐藏全部答案）</button>
+      <button class="master-btn" data-m="sec-exams" onclick="toggleMaster('sec-exams')">⬜ 标记真题已刷完</button>
+    </div>
+  </div>
+
+  <div class="pill-tabs">
+    <button class="pill-tab active" id="exTab23" onclick="switchExamYear('23')">🏆 2023级期末试题（6大题·最完整）</button>
+    <button class="pill-tab" id="exTab22" onclick="switchExamYear('22')">📘 2022级期末试题（7大题）</button>
+    <button class="pill-tab" id="exTab21" onclick="switchExamYear('21')">📗 2021级期末试题（8大题）</button>
+  </div>
+
+  <div id="examContainer"></div>
+</section>
+
+</main>
+
+<script>
+// ==================== 1. Navigation & Persistence ====================
+const MODULES = ['sec-home','sec-comp','sec-brute','sec-dp','sec-greedy','sec-search','sec-exams'];
+let mastered = JSON.parse(localStorage.getItem('alg_mastered_v1') || '{}');
+let todoDone = JSON.parse(localStorage.getItem('alg_todo_v1') || '{}');
+
+function goSec(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.sec === id);
+  });
+  document.querySelector('.sidebar').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => goSec(item.dataset.sec));
+});
+
+function updateProgress() {
+  const cnt = MODULES.filter(m => mastered[m]).length;
+  document.getElementById('progText').textContent = `${cnt} / ${MODULES.length} 模块`;
+  document.getElementById('progFill').style.width = `${Math.round(cnt / MODULES.length * 100)}%`;
+  document.querySelectorAll('.master-btn').forEach(btn => {
+    const m = btn.dataset.m;
+    const isDone = !!mastered[m];
+    btn.classList.toggle('done', isDone);
+    btn.textContent = isDone ? '✅ 本节已掌握' : '⬜ 标记本节已掌握';
+  });
+}
+
+function toggleMaster(id) {
+  mastered[id] = !mastered[id];
+  localStorage.setItem('alg_mastered_v1', JSON.stringify(mastered));
+  updateProgress();
+}
+
+// Checklist
+const TODOS = [
+  ['t1', '第 1 步（20分钟）：背熟「函数阶天梯 + 主定理3种情况」，搞定开卷送分 15 分'],
+  ['t2', '第 2 步（25分钟）：玩一遍「插入排序 + 归并排序 + 折半查找 + BF」，背熟 6 大排序对比表'],
+  ['t3', '第 3 步（35分钟）：把「0/1背包DP填表 + 最大子数组Kadane + TSP状压DP」各手算一遍'],
+  ['t4', '第 4 步（20分钟）：刷透「会议选择贪心 + 多机调度LPT」，记住先排序再扫描的模板'],
+  ['t5', '第 5 步（30分钟）：点开「回溯/分支限界搜索树」，搞懂怎么算 UB/LB 和什么时候画叉剪枝'],
+  ['t6', '第 6 步（40分钟）：打开「自测模式」，把 23 → 22 → 21 级真题顺着过一遍，直接起飞！']
+];
+function renderTodos() {
+  const box = document.getElementById('checklistBox');
+  box.innerHTML = TODOS.map(([k, txt]) => `
+    <div class="todo-item ${todoDone[k] ? 'checked' : ''}" onclick="toggleTodo('${k}')">
+      <span>${todoDone[k] ? '✅' : '⬜'}</span><span>${txt}</span>
+    </div>
+  `).join('');
+}
+function toggleTodo(k) {
+  todoDone[k] = !todoDone[k];
+  localStorage.setItem('alg_todo_v1', JSON.stringify(todoDone));
+  renderTodos();
+}
+
+// ==================== 2. Master Theorem Interactive Calculator ====================
+function loadMasterPreset(a, b, f) {
+  document.getElementById('mtA').value = a;
+  document.getElementById('mtB').value = b;
+  document.getElementById('mtF').value = f;
+  calcMaster();
+}
+function calcMaster() {
+  const a = parseFloat(document.getElementById('mtA').value);
+  const b = parseFloat(document.getElementById('mtB').value);
+  const f = document.getElementById('mtF').value;
+  const box = document.getElementById('mtResult');
+  if (!(a >= 1 && b > 1)) {
+    box.innerHTML = '<span style="color:var(--red)">请输入合法参数：a ≥ 1，b > 1</span>';
+    return;
+  }
+  const p = Math.log(a) / Math.log(b);
+  const pStr = Number.isInteger(Math.round(p*1e6)/1e6) ? Math.round(p).toString() : `log_${b}(${a}) ≈ ${p.toFixed(4)}`;
+  const fMap = {
+    '1': { label: '1', deg: 0, logk: 0 },
+    'sqrt': { label: '√n = n^0.5', deg: 0.5, logk: 0 },
+    'n': { label: 'n', deg: 1, logk: 0 },
+    'nlogn': { label: 'n log n', deg: 1, logk: 1 },
+    'n2': { label: 'n²', deg: 2, logk: 0 },
+    'n3': { label: 'n³', deg: 3, logk: 0 }
+  };
+  const fm = fMap[f];
+  let caseNum, reason, ans;
+  const eps = 1e-6;
+  if (fm.deg < p - eps) {
+    caseNum = 'Case 1（临界项大，听临界项的！）';
+    reason = `f(n) = ${fm.label} 的阶 (${fm.deg}) 严格小于 log_${b}(${a}) ≈ ${p.toFixed(3)}，存在 ε > 0 使 f(n) = O(n^(log_b a - ε))。`;
+    ans = `Θ(n^(${pStr}))`;
+  } else if (Math.abs(fm.deg - p) <= eps) {
+    caseNum = 'Case 2（两边一样大，乘一个 log n！）';
+    reason = `f(n) = ${fm.label} = Θ(n^(log_${b} ${a}) · log^${fm.logk} n)，属于广义主定理 Case 2 (k=${fm.logk})。`;
+    const newK = fm.logk + 1;
+    const base = p === 0 ? '' : (p === 1 ? 'n ' : `n^${Math.round(p)} `);
+    ans = `Θ(${base}log${newK > 1 ? '^' + newK : ''} n)`;
+  } else {
+    caseNum = 'Case 3（合并项 f(n) 大，听 f(n) 的！）';
+    const ratio = a / Math.pow(b, fm.deg);
+    reason = `f(n) = ${fm.label} 的阶 (${fm.deg}) 严格大于 log_${b}(${a}) ≈ ${p.toFixed(3)}，满足 f(n) = Ω(n^(log_b a + ε))；且正则条件 a·f(n/b) ≤ c·f(n) 中，系数 a/b^${fm.deg} = ${ratio.toFixed(3)} < 1 成立！`;
+    ans = `Θ(${fm.label.split(' = ')[0]})`;
+  }
+  box.innerHTML = `
+    <div><b>步骤 1（写参数）：</b><code>a = ${a}，b = ${b}，f(n) = ${fm.label}</code></div>
+    <div><b>步骤 2（算临界项）：</b><code>n^(log_b a) = n^(${pStr})</code></div>
+    <div><b>步骤 3（比大小判情况）：</b><span class="tag tag-purple">${caseNum}</span> — ${reason}</div>
+    <div style="margin-top:6px; font-size:15px"><b>步骤 4（最终答案）：</b><span class="tag tag-green" style="font-size:14px">T(n) = ${ans}</span></div>
+  `;
+}
+
+// ==================== 3. Sorting / Binary Search / BF Labs ====================
+function switchSortLab(which) {
+  ['ins','merge','bin','bf'].forEach(k => {
+    document.getElementById('lab-' + k).style.display = k === which ? 'block' : 'none';
+  });
+  const btns = document.querySelectorAll('#sortTabs .pill-tab');
+  const map = {ins:0, merge:1, bin:2, bf:3};
+  btns.forEach((b, i) => b.classList.toggle('active', i === map[which]));
+}
+
+// 3.1 Insertion Sort (23 Exam first 6 rounds)
+const INS_INIT = [37, 12, 89, 45, 3, 76, 54, 21, 90, 8, 63, 29, 14, 72, 5, 41, 67, 18, 33, 96, 24, 57, 10, 81];
+const INS_STEPS = (() => {
+  const res = [{ round: 0, arr: INS_INIT.slice(), keyIdx: -1, cmp: 0, mov: 0, totCmp: 0, totMov: 0, msg: '初始 24 个元素（下标 1~24），第 1 个元素 37 默认有序。点「下一轮」演示前 6 轮！' }];
+  let a = INS_INIT.slice(), totCmp = 0, totMov = 0;
+  for (let i = 1; i <= 6; i++) {
+    let key = a[i], j = i - 1, cmp = 0, mov = 0;
+    while (j >= 0) {
+      cmp++;
+      if (a[j] > key) { a[j+1] = a[j]; mov++; j--; }
+      else break;
+    }
+    a[j+1] = key; mov++;
+    totCmp += cmp; totMov += mov;
+    res.push({
+      round: i + 1, arr: a.slice(), keyIdx: j + 1, key, cmp, mov, totCmp, totMov,
+      msg: `第 ${i} 轮 (i=${i+1})：取出 key = <b>${key}</b> 插入到下标 <b>${j+2}</b>。本轮比较 <b>${cmp}</b> 次、移动 <b>${mov}</b> 次（累计比较 <b>${totCmp}</b>，累计移动 <b>${totMov}</b>）。`
+    });
+  }
+  return res;
+})();
+let insIdx = 0;
+function renderIns() {
+  const st = INS_STEPS[insIdx];
+  document.getElementById('insBadge').textContent = insIdx === 0 ? '初始状态' : `i = ${st.round}（第 ${insIdx}/6 轮）`;
+  document.getElementById('insArr').innerHTML = st.arr.map((v, idx) => {
+    let cls = '';
+    if (idx === st.keyIdx) cls = 'key';
+    else if (idx <= (insIdx === 0 ? 0 : insIdx)) cls = 'sorted';
+    return `<div class="arr-box ${cls}"><span class="idx">${idx+1}</span>${v}</div>`;
+  }).join('');
+  document.getElementById('insLog').innerHTML = st.msg;
+}
+function insStep(d) { insIdx = Math.max(0, Math.min(INS_STEPS.length - 1, insIdx + d)); renderIns(); }
+function insReset() { insIdx = 0; renderIns(); }
+
+// 3.2 Merge Sort (21 Exam)
+const MERGE_PASSES = [
+  { label: '初始序列（16组，每组长1）', size: 1, arr: [48,59,15,4,39,27,18,2,12,10,7,3,1,22,32,8], msg: '初始 16 个关键字，各自看作长度为 1 的有序段。' },
+  { label: '第 1 趟归并（8组，每组长2）', size: 2, arr: [48,59, 4,15, 27,39, 2,18, 10,12, 3,7, 1,22, 8,32], msg: '两两合并成 8 个长度为 2 的有序段：[48,59] [4,15] [27,39] [2,18] [10,12] [3,7] [1,22] [8,32]。' },
+  { label: '第 2 趟归并（4组，每组长4）', size: 4, arr: [4,15,48,59, 2,18,27,39, 3,7,10,12, 1,8,22,32], msg: '两两合并成 4 个长度为 4 的有序段：[4,15,48,59] [2,18,27,39] [3,7,10,12] [1,8,22,32]。' },
+  { label: '第 3 趟归并（2组，每组长8）', size: 8, arr: [2,4,15,18,27,39,48,59, 1,3,7,8,10,12,22,32], msg: '两两合并成 2 个长度为 8 的有序段：[2,4,15,18,27,39,48,59] 和 [1,3,7,8,10,12,22,32]。' },
+  { label: '第 4 趟归并（完成！长16）', size: 16, arr: [1,2,3,4,7,8,10,12,15,18,22,27,32,39,48,59], msg: '✅ 最后一趟合并完成！共 log₂16 = 4 趟，总时间复杂度 Θ(n log n)。' }
+];
+let mergeIdx = 0;
+function renderMerge() {
+  const st = MERGE_PASSES[mergeIdx];
+  document.getElementById('mergeBadge').textContent = st.label;
+  let html = '<div style="display:flex; flex-wrap:wrap; gap:10px;">';
+  const colors = ['#eff6ff', '#ecfdf5', '#fef3c7', '#f5f3ff', '#ecfeff', '#fff1f2', '#f1f5f9', '#fefce8'];
+  for (let i = 0; i < st.arr.length; i += st.size) {
+    const grp = st.arr.slice(i, i + st.size);
+    const bg = colors[(i / st.size) % colors.length];
+    html += `<div style="display:flex; gap:4px; padding:6px 8px; border-radius:8px; border:1.5px solid #cbd5e1; background:${bg}">`;
+    grp.forEach(v => html += `<span style="font-family:var(--mono); font-weight:700; min-width:22px; text-align:center">${v}</span>`);
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById('mergeVis').innerHTML = html;
+  document.getElementById('mergeLog').innerHTML = st.msg;
+}
+function mergeStep(d) { mergeIdx = Math.max(0, Math.min(MERGE_PASSES.length - 1, mergeIdx + d)); renderMerge(); }
+function mergeReset() { mergeIdx = 0; renderMerge(); }
+
+// 3.3 Binary Search (21 Exam)
+const BIN_ARR = [1, 2, 3, 4, 7, 8, 10, 12, 15, 18, 22, 27, 32, 39, 48];
+const BIN_STEPS = [
+  { low: 1, high: 15, mid: -1, found: false, msg: '去掉 59 后共 15 个有序数（下标 1~15），查找目标 k = 2。' },
+  { low: 1, high: 15, mid: 8, found: false, msg: '第 1 次：low=1, high=15 ⇒ mid = ⌊(1+15)/2⌋ = <b>8</b>，A[8] = <b>12 > 2</b> ⇒ 砍掉右半边，令 high = mid - 1 = <b>7</b>。' },
+  { low: 1, high: 7, mid: 4, found: false, msg: '第 2 次：low=1, high=7 ⇒ mid = ⌊(1+7)/2⌋ = <b>4</b>，A[4] = <b>4 > 2</b> ⇒ 砍掉右半边，令 high = mid - 1 = <b>3</b>。' },
+  { low: 1, high: 3, mid: 2, found: true, msg: '第 3 次：low=1, high=3 ⇒ mid = ⌊(1+3)/2⌋ = <b>2</b>，A[2] = <b>2 == 2</b> ⇒ 🎉 查找成功！位置为下标 2，共比较 3 次！' }
+];
+let binIdx = 0;
+function renderBin() {
+  const st = BIN_STEPS[binIdx];
+  document.getElementById('binBadge').textContent = binIdx === 0 ? '准备查找 2' : (st.found ? '✅ 找到！位置=2' : `第 ${binIdx} 次比较`);
+  document.getElementById('binArr').innerHTML = BIN_ARR.map((v, i) => {
+    const pos = i + 1;
+    let cls = '';
+    if (pos < st.low || pos > st.high) cls = 'dim';
+    else if (pos === st.mid) cls = st.found ? 'found' : 'key';
+    else cls = 'active';
+    return `<div class="arr-box ${cls}"><span class="idx">${pos}</span>${v}</div>`;
+  }).join('');
+  document.getElementById('binLog').innerHTML = st.msg;
+}
+function binStep(d) { binIdx = Math.max(0, Math.min(BIN_STEPS.length - 1, binIdx + d)); renderBin(); }
+function binReset() { binIdx = 0; renderBin(); }
+
+// 3.4 BF String Matching
+const BF_S = 'ababcabcacbab', BF_T = 'abcac';
+let bfI = 0, bfJ = 0, bfIdx = 0, bfDone = false, bfCnt = 0;
+function renderBF(msg) {
+  let sRow = '', tRow = '';
+  for (let k = 0; k < BF_S.length; k++) {
+    let bg = '#fff', bd = '#cbd5e1';
+    if (k >= bfIdx && k < bfIdx + bfJ) { bg = '#d1fae5'; bd = '#10b981'; }
+    else if (k === bfI && !bfDone) { bg = '#fef3c7'; bd = '#f59e0b'; }
+    sRow += `<span style="display:inline-block;width:26px;height:28px;line-height:26px;text-align:center;border:1.5px solid ${bd};border-radius:5px;margin:2px;background:${bg}">${BF_S[k]}</span>`;
+  }
+  for (let k = 0; k < bfIdx; k++) tRow += `<span style="display:inline-block;width:26px;margin:2px;"></span>`;
+  for (let k = 0; k < BF_T.length; k++) {
+    let bg = '#f8fafc', bd = '#cbd5e1';
+    if (k < bfJ) { bg = '#d1fae5'; bd = '#10b981'; }
+    else if (k === bfJ && !bfDone) { bg = '#dbeafe'; bd = '#2563eb'; }
+    tRow += `<span style="display:inline-block;width:26px;height:28px;line-height:26px;text-align:center;border:1.5px solid ${bd};border-radius:5px;margin:2px;background:${bg}">${BF_T[k]}</span>`;
+  }
+  document.getElementById('bfVis').innerHTML = `<div>S: ${sRow}</div><div>T: ${tRow}</div>`;
+  document.getElementById('bfLog').innerHTML = msg || '点击「下一步比较」，观察失配时主串指针 i 回溯到 index+1！';
+}
+function bfStep() {
+  if (bfDone) return;
+  bfCnt++;
+  if (BF_S[bfI] === BF_T[bfJ]) {
+    const m = `第 ${bfCnt} 次比较：S[${bfI}]='${BF_S[bfI]}' == T[${bfJ}]='${BF_T[bfJ]}' ✅ 匹配！指针双双右移。`;
+    bfI++; bfJ++;
+    if (bfJ === BF_T.length) {
+      bfDone = true;
+      renderBF(m + ` 🎉 <b>完全匹配成功！起始下标 index = ${bfIdx}</b>（共比较 ${bfCnt} 次）。`);
+      return;
+    }
+    renderBF(m);
+  } else {
+    const oldI = bfI, oldJ = bfJ;
+    bfIdx++; bfI = bfIdx; bfJ = 0;
+    renderBF(`第 ${bfCnt} 次比较：S[${oldI}]='${BF_S[oldI]}' ≠ T[${oldJ}]='${BF_T[oldJ]}' ❌ 失配！<b>回溯：index 变为 ${bfIdx}，i=${bfI}，j 归零=0</b>。`);
+  }
+}
+function bfReset() { bfI = 0; bfJ = 0; bfIdx = 0; bfDone = false; bfCnt = 0; renderBF(); }
+
+// ==================== 4. Dynamic Programming Labs ====================
+// 4.1 0/1 Knapsack (22 Exam)
+const KP_W = [0, 3, 2, 1, 4, 5], KP_V = [0, 25, 20, 15, 40, 50], KP_C = 6, KP_N = 5;
+let kpTable = [], kpCur = 0, kpTrace = null;
+function kpInitData() {
+  kpTable = Array.from({length: KP_N + 1}, (_, i) => Array.from({length: KP_C + 1}, (_, j) => (i === 0 || j === 0) ? 0 : null));
+  kpCur = 0; kpTrace = null;
+}
+function kpRender(hi = null, srcs = [], msg = '第 0 行和第 0 列初始化全为 0。点击「填下一格」开始逐格推导！') {
+  let html = '<table class="nice"><thead><tr><th>物品 i (w, v) \\ 容量 j</th>';
+  for (let j = 0; j <= KP_C; j++) html += `<th>j=${j}</th>`;
+  html += '</tr></thead><tbody>';
+  for (let i = 0; i <= KP_N; i++) {
+    html += `<tr><td class="left"><b>${i === 0 ? 'i=0 (空)' : `i=${i} (w=${KP_W[i]}, v=${KP_V[i]})`}</b></td>`;
+    for (let j = 0; j <= KP_C; j++) {
+      let cls = '';
+      if (kpTrace && kpTrace.some(([ti, tj]) => ti === i && tj === j)) cls = 'cell-win';
+      else if (hi && hi[0] === i && hi[1] === j) cls = 'cell-hi';
+      else if (srcs.some(([si, sj]) => si === i && sj === j)) cls = 'cell-src';
+      html += `<td class="${cls}">${kpTable[i][j] === null ? '·' : kpTable[i][j]}</td>`;
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById('kpTableWrap').innerHTML = html;
+  document.getElementById('kpLog').innerHTML = msg;
+}
+function kpStep() {
+  const total = KP_N * KP_C;
+  if (kpCur >= total) { kpBacktrack(); return; }
+  const i = Math.floor(kpCur / KP_C) + 1;
+  const j = (kpCur % KP_C) + 1;
+  kpCur++;
+  let msg = '', srcs = [[i-1, j]];
+  if (j < KP_W[i]) {
+    kpTable[i][j] = kpTable[i-1][j];
+    msg = `计算 <code>dp[${i}][${j}]</code>：容量 ${j} < 物品${i}重量 ${KP_W[i]}，<b>装不下！</b>直接抄上方 <code>dp[${i-1}][${j}] = ${kpTable[i][j]}</code>。`;
+  } else {
+    const noTake = kpTable[i-1][j];
+    const take = kpTable[i-1][j - KP_W[i]] + KP_V[i];
+    srcs.push([i-1, j - KP_W[i]]);
+    kpTable[i][j] = Math.max(noTake, take);
+    msg = `计算 <code>dp[${i}][${j}]</code>：不选=${noTake}，选=<code>dp[${i-1}][${j-KP_W[i]}]+${KP_V[i]}</code>=${take} ⇒ 取大得 <b>${kpTable[i][j]}</b>！`;
+  }
+  document.getElementById('kpBadge').textContent = `进度：${kpCur} / ${total}`;
+  kpRender([i, j], srcs, msg);
+  if (kpCur === total) kpBacktrack();
+}
+function kpBacktrack() {
+  let j = KP_C, path = [], chosen = [];
+  for (let i = KP_N; i >= 1; i--) {
+    path.push([i, j]);
+    if (kpTable[i][j] > kpTable[i-1][j]) {
+      chosen.push(`物品${i}(w=${KP_W[i]},v=${KP_V[i]})`);
+      j -= KP_W[i];
+    }
+  }
+  path.push([0, j]);
+  kpTrace = path;
+  document.getElementById('kpBadge').textContent = '✅ 填表与回溯完成';
+  kpRender(null, [], `🎉 <b>最大总价值 = dp[5][6] = 65</b>！绿色格子为回溯路径：因为 dp[5][6]=65 > dp[4][6]=60 选<b>物品5</b>(剩容量1)；dp[3][1]=15 > dp[2][1]=0 选<b>物品3</b> ⇒ 最优解：<b>${chosen.reverse().join(' + ')}</b>，总重=6，总价值=65！`);
+}
+function kpFinish() {
+  kpInitData();
+  for (let i = 1; i <= KP_N; i++) {
+    for (let j = 1; j <= KP_C; j++) {
+      kpTable[i][j] = j < KP_W[i] ? kpTable[i-1][j] : Math.max(kpTable[i-1][j], kpTable[i-1][j-KP_W[i]] + KP_V[i]);
+    }
+  }
+  kpCur = KP_N * KP_C;
+  kpBacktrack();
+}
+function kpReset() { kpInitData(); document.getElementById('kpBadge').textContent = '已重置'; kpRender(); }
+
+// 4.2 Kadane Max Subarray
+const KAD_X = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+let kadPos = -1, kadDp = [], kadBest = -Infinity, kadBestRange = [0, 0], kadCurStart = 0;
+function renderKad(msg) {
+  document.getElementById('kadArr').innerHTML = KAD_X.map((v, i) => {
+    let cls = '';
+    if (kadPos >= 0 && i >= kadBestRange[0] && i <= kadBestRange[1]) cls = 'sorted';
+    if (i === kadPos) cls = 'key';
+    const dStr = i <= kadPos ? `dp=${kadDp[i]}` : '';
+    return `<div style="text-align:center"><div class="arr-box ${cls}"><span class="idx">${i}</span>${v}</div><div style="font-size:11px;font-family:var(--mono);color:var(--primary);margin-top:3px;height:16px">${dStr}</div></div>`;
+  }).join('');
+  document.getElementById('kadLog').innerHTML = msg || '点击「下一步」，观察 Kadane 算法如何一遍 O(n) 扫出最大子数组！';
+}
+function kadStep() {
+  if (kadPos >= KAD_X.length - 1) return;
+  kadPos++;
+  const x = KAD_X[kadPos];
+  let msg = '';
+  if (kadPos === 0) {
+    kadDp[0] = x; kadBest = x; kadBestRange = [0, 0]; kadCurStart = 0;
+    msg = `i=0：初始化 <code>dp[0] = ${x}</code>，当前最优 = ${kadBest}。`;
+  } else {
+    if (kadDp[kadPos - 1] > 0) {
+      kadDp[kadPos] = kadDp[kadPos - 1] + x;
+      msg = `i=${kadPos} (X=${x})：前一项 dp[${kadPos-1}]=${kadDp[kadPos-1]} > 0，<b>接着累加</b>得 dp[${kadPos}]=<b>${kadDp[kadPos]}</b>。`;
+    } else {
+      kadDp[kadPos] = x;
+      kadCurStart = kadPos;
+      msg = `i=${kadPos} (X=${x})：前一项 dp[${kadPos-1}]=${kadDp[kadPos-1]} ≤ 0（拖后腿！），<b>另起炉灶</b>得 dp[${kadPos}]=<b>${x}</b>。`;
+    }
+    if (kadDp[kadPos] > kadBest) {
+      kadBest = kadDp[kadPos];
+      kadBestRange = [kadCurStart, kadPos];
+      msg += ` 🌟 <b>刷新最大和 = ${kadBest}</b>，子数组 X[${kadBestRange[0]}..${kadBestRange[1]}] = [${KAD_X.slice(kadBestRange[0], kadBestRange[1]+1).join(', ')}]！`;
+    }
+  }
+  renderKad(msg);
+}
+function kadAll() { kadReset(); while (kadPos < KAD_X.length - 1) kadStep(); }
+function kadReset() { kadPos = -1; kadDp = []; kadBest = -Infinity; kadBestRange = [0, 0]; kadCurStart = 0; renderKad(); }
+
+// 4.3 TSP DP Viewer (23 & 22 Exam)
+function switchTspDP(yr) {
+  document.getElementById('tspBtn23').classList.toggle('active', yr === '23');
+  document.getElementById('tspBtn22').classList.toggle('active', yr === '22');
+  const svgBox = document.getElementById('tspSvgBox');
+  const tblBox = document.getElementById('tspTableBox');
+  const sumBox = document.getElementById('tspSummary');
+  if (yr === '23') {
+    svgBox.innerHTML = `
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--primary)">23级原题无向图（绿线为最优回路 0→1→3→2→0，长=14）</div>
+      <svg viewBox="0 0 320 220" width="300" height="205">
+        <line x1="65" y1="45" x2="255" y2="45" stroke="#059669" stroke-width="3.5"/>
+        <line x1="255" y1="45" x2="255" y2="175" stroke="#059669" stroke-width="3.5"/>
+        <line x1="255" y1="175" x2="65" y2="175" stroke="#059669" stroke-width="3.5"/>
+        <line x1="65" y1="175" x2="65" y2="45" stroke="#059669" stroke-width="3.5"/>
+        <line x1="65" y1="45" x2="255" y2="175" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="255" y1="45" x2="65" y2="175" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <text x="160" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">2</text>
+        <text x="270" y="114" font-size="13" font-weight="800" fill="#059669">6</text>
+        <text x="160" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">1</text>
+        <text x="48" y="114" font-size="13" font-weight="800" fill="#059669">5</text>
+        <text x="135" y="92" font-size="12" fill="#64748b">7 (0-3)</text>
+        <text x="175" y="138" font-size="12" fill="#64748b">8 (1-2)</text>
+        <circle cx="65" cy="45" r="18" fill="#2563eb"/><text x="65" y="50" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">0(a)</text>
+        <circle cx="255" cy="45" r="18" fill="#0f172a"/><text x="255" y="50" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">1(b)</text>
+        <circle cx="65" cy="175" r="18" fill="#0f172a"/><text x="65" y="180" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">2(c)</text>
+        <circle cx="255" cy="175" r="18" fill="#0f172a"/><text x="255" y="180" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">3(d)</text>
+      </svg>`;
+    tblBox.innerHTML = `
+      <table class="nice">
+        <thead><tr><th>已访问集合 S</th><th>v=0</th><th>v=1</th><th>v=2</th><th>v=3</th></tr></thead>
+        <tbody>
+          <tr><td>{0}</td><td class="cell-hi">0</td><td>∞</td><td>∞</td><td>∞</td></tr>
+          <tr><td>{0,1}</td><td>∞</td><td>2</td><td>∞</td><td>∞</td></tr>
+          <tr><td>{0,2}</td><td>∞</td><td>∞</td><td>5</td><td>∞</td></tr>
+          <tr><td>{0,3}</td><td>∞</td><td>∞</td><td>∞</td><td>7</td></tr>
+          <tr><td>{0,1,2}</td><td>∞</td><td>13</td><td>10</td><td>∞</td></tr>
+          <tr><td>{0,1,3}</td><td>∞</td><td>13</td><td>∞</td><td class="cell-src">8</td></tr>
+          <tr><td>{0,2,3}</td><td>∞</td><td>∞</td><td>8</td><td>6</td></tr>
+          <tr><td>{0,1,2,3}</td><td>∞</td><td>12</td><td class="cell-win">9</td><td>11</td></tr>
+        </tbody>
+      </table>`;
+    sumBox.innerHTML = `<b>最终收尾（回到起点 0）：</b><code>min(12+w(1,0), 9+w(2,0), 11+w(3,0)) = min(12+2, 9+5, 11+7) = <b>14</b></code>！最优回路：<b>0 → 1 → 3 → 2 → 0</b>（2+6+1+5=14，或反向）。时间 <code>O(n²·2ⁿ)</code>。`;
+  } else {
+    svgBox.innerHTML = `
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--primary)">22级原题无向图（绿线为最优回路 a→d→b→c→a，长=18）</div>
+      <svg viewBox="0 0 320 220" width="300" height="205">
+        <line x1="65" y1="45" x2="255" y2="45" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="255" y1="45" x2="255" y2="175" stroke="#059669" stroke-width="3.5"/>
+        <line x1="255" y1="175" x2="65" y2="175" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="65" y1="175" x2="65" y2="45" stroke="#059669" stroke-width="3.5"/>
+        <line x1="65" y1="45" x2="255" y2="175" stroke="#059669" stroke-width="3.5"/>
+        <line x1="255" y1="45" x2="65" y2="175" stroke="#059669" stroke-width="3.5"/>
+        <text x="160" y="36" text-anchor="middle" font-size="12" fill="#64748b">9 (a-b)</text>
+        <text x="270" y="114" font-size="13" font-weight="800" fill="#059669">2</text>
+        <text x="160" y="195" text-anchor="middle" font-size="12" fill="#64748b">5 (c-d)</text>
+        <text x="48" y="114" font-size="13" font-weight="800" fill="#059669">6</text>
+        <text x="115" y="88" font-size="13" font-weight="800" fill="#059669">3 (a-d)</text>
+        <text x="180" y="142" font-size="13" font-weight="800" fill="#059669">7 (b-c)</text>
+        <circle cx="65" cy="45" r="18" fill="#2563eb"/><text x="65" y="50" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">a</text>
+        <circle cx="255" cy="45" r="18" fill="#0f172a"/><text x="255" y="50" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">b</text>
+        <circle cx="65" cy="175" r="18" fill="#0f172a"/><text x="65" y="180" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">c</text>
+        <circle cx="255" cy="175" r="18" fill="#0f172a"/><text x="255" y="180" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">d</text>
+      </svg>`;
+    tblBox.innerHTML = `
+      <table class="nice">
+        <thead><tr><th>起点 i \\ 剩余集合 V'</th><th>∅</th><th>{b}</th><th>{c}</th><th>{d}</th><th>{b,c}</th><th>{b,d}</th><th>{c,d}</th><th>{b,c,d}</th></tr></thead>
+        <tbody>
+          <tr><td><b>a</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="cell-win">18</td></tr>
+          <tr><td><b>b</b></td><td>9</td><td>—</td><td class="cell-src">13</td><td>5</td><td>—</td><td>—</td><td>13</td><td>—</td></tr>
+          <tr><td><b>c</b></td><td>6</td><td>16</td><td>—</td><td>8</td><td>—</td><td class="cell-src">12</td><td>—</td><td>—</td></tr>
+          <tr><td><b>d</b></td><td>3</td><td>11</td><td>11</td><td>—</td><td class="cell-src">15</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>`;
+    sumBox.innerHTML = `<b>教材反向状态定义 <code>d(i, V')</code>：</b><code>d(a,{b,c,d}) = min(9+13, 6+12, 3+15) = <b>18</b></code>！最优回路：<b>a → d → b → c → a</b>（3+2+7+6=18，或反向 a→c→b→d→a）。`;
+  }
+}
+
+// ==================== 5. Greedy Labs ====================
+// 5.1 Activity Selection Gantt
+const ACT_DATA = {
+  '23': {
+    minT: 9, maxT: 16, unit: ':00',
+    items: [
+      {id:1, s:9, f:10, lbl:'9:00-10:00'},
+      {id:3, s:10, f:10.5, lbl:'10:00-10:30'},
+      {id:2, s:10, f:11, lbl:'10:00-11:00'},
+      {id:5, s:11, f:11.5, lbl:'11:00-11:30'},
+      {id:4, s:11, f:12, lbl:'11:00-12:00'},
+      {id:6, s:11.5, f:12.5, lbl:'11:30-12:30'},
+      {id:7, s:13, f:14, lbl:'13:00-14:00'},
+      {id:8, s:14, f:15, lbl:'14:00-15:00'},
+      {id:9, s:15, f:15.5, lbl:'15:00-15:30'},
+      {id:10, s:15.5, f:16, lbl:'15:30-16:00'}
+    ]
+  },
+  '21': {
+    minT: 0, maxT: 16, unit: '',
+    items: [
+      {id:8, s:1, f:3, lbl:'[1, 3]'},
+      {id:4, s:2, f:4, lbl:'[2, 4]'},
+      {id:1, s:1, f:6, lbl:'[1, 6]'},
+      {id:2, s:5, f:7, lbl:'[5, 7]'},
+      {id:6, s:5, f:9, lbl:'[5, 9]'},
+      {id:7, s:7, f:9, lbl:'[7, 9]'},
+      {id:5, s:3, f:10, lbl:'[3, 10]'},
+      {id:3, s:10, f:15, lbl:'[10, 15]'}
+    ]
+  }
+};
+let actMode = '23', actIdx = 0, actState = [], actLast = -Infinity;
+function loadAct(m) {
+  actMode = m;
+  document.getElementById('actBtn23').classList.toggle('primary', m === '23');
+  document.getElementById('actBtn21').classList.toggle('primary', m === '21');
+  actReset();
+}
+function actReset() {
+  actIdx = 0; actLast = -Infinity;
+  actState = ACT_DATA[actMode].items.map(() => 'wait');
+  renderAct('已按<b>结束时间升序</b>排好！点击「扫描下一场」看贪心如何挑出最多相容场次。');
+}
+function renderAct(msg) {
+  const cfg = ACT_DATA[actMode];
+  const span = cfg.maxT - cfg.minT;
+  let html = '';
+  cfg.items.forEach((it, idx) => {
+    const left = ((it.s - cfg.minT) / span * 100).toFixed(2);
+    const width = Math.max(4, ((it.f - it.s) / span * 100)).toFixed(2);
+    const st = actState[idx];
+    const tag = st === 'ok' ? '✅' : (st === 'skip' ? '❌' : '');
+    html += `
+      <div class="gantt-row">
+        <div class="gantt-label">会议 ${it.id}</div>
+        <div class="gantt-track">
+          <div class="gantt-bar ${st}" style="left:${left}%; width:${width}%">${tag} ${it.lbl}</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('actGantt').innerHTML = html;
+  document.getElementById('actLog').innerHTML = msg;
+}
+function actStep() {
+  const items = ACT_DATA[actMode].items;
+  if (actIdx >= items.length) return;
+  const it = items[actIdx];
+  let msg = '';
+  if (it.s >= actLast) {
+    actState[actIdx] = 'ok';
+    actLast = it.f;
+    msg = `考察 <b>编号 ${it.id} (${it.lbl})</b>：开始时间 ≥ 上一场结束时间 ⇒ <span style="color:var(--green);font-weight:700">✅ 选中！</span>更新 last_finish = ${it.f}。`;
+  } else {
+    actState[actIdx] = 'skip';
+    msg = `考察 <b>编号 ${it.id} (${it.lbl})</b>：开始时间 (${it.s}) < 上一场结束 (${actLast}) ⇒ <span style="color:var(--red);font-weight:700">❌ 冲突淘汰！</span>`;
+  }
+  actIdx++;
+  if (actIdx === items.length) {
+    const chosen = items.filter((_, i) => actState[i] === 'ok').map(x => x.id);
+    msg += `<br>🎉 <b>全部扫描完成！共选中 ${chosen.length} 场：{ ${chosen.join(', ')} }</b>`;
+  }
+  renderAct(msg);
+}
+function actAll() { actReset(); while (actIdx < ACT_DATA[actMode].items.length) actStep(); }
+
+// 5.2 Multi-machine LPT (22 Exam)
+const LPT_JOBS = [[9,22],[4,17],[2,15],[8,10],[5,9],[11,9],[1,8],[10,7],[6,6],[3,5],[7,3]];
+const LPT_COLORS = ['#2563eb','#7c3aed','#059669','#d97706','#0891b2','#db2777','#4f46e5','#0d9488','#ca8a04','#e11d48','#475569'];
+let lptIdx = 0, lptMacs = [];
+function lptReset() {
+  lptIdx = 0;
+  lptMacs = [{name:'M1',load:0,jobs:[]},{name:'M2',load:0,jobs:[]},{name:'M3',load:0,jobs:[]},{name:'M4',load:0,jobs:[]}];
+  document.getElementById('lptBadge').textContent = '待分配：11 个作业（已按耗时降序排好）';
+  renderLpt('降序序列：J9(22) → J4(17) → J2(15) → J8(10) → J5(9) → J11(9) → J1(8) → J10(7) → J6(6) → J3(5) → J7(3)。点击「分配下一个作业」！');
+}
+function renderLpt(msg) {
+  const maxScale = 32;
+  let html = '';
+  lptMacs.forEach(m => {
+    let cursor = 0, bars = '';
+    m.jobs.forEach(j => {
+      const left = (cursor / maxScale * 100).toFixed(2);
+      const w = (j.dur / maxScale * 100).toFixed(2);
+      bars += `<div class="gantt-bar" style="left:${left}%;width:${w}%;background:${j.col};border:1px solid #fff">J${j.id}(${j.dur})</div>`;
+      cursor += j.dur;
+    });
+    html += `
+      <div class="gantt-row">
+        <div class="gantt-label">${m.name} (${m.load})</div>
+        <div class="gantt-track">${bars}</div>
+      </div>`;
+  });
+  document.getElementById('lptGantt').innerHTML = html;
+  document.getElementById('lptLog').innerHTML = msg;
+}
+function lptStep() {
+  if (lptIdx >= LPT_JOBS.length) return;
+  const [jid, dur] = LPT_JOBS[lptIdx];
+  let bestM = 0;
+  for (let i = 1; i < 4; i++) if (lptMacs[i].load < lptMacs[bestM].load) bestM = i;
+  lptMacs[bestM].jobs.push({ id: jid, dur, col: LPT_COLORS[lptIdx] });
+  lptMacs[bestM].load += dur;
+  lptIdx++;
+  document.getElementById('lptBadge').textContent = `已分配 ${lptIdx} / 11 个作业`;
+  let msg = `分配 <b>作业 J${jid}（耗时 ${dur}）</b> → 当前最闲机器 <b>${lptMacs[bestM].name}</b>，当前 4 台负载：<code>[${lptMacs.map(m=>m.load).join(', ')}]</code>。`;
+  if (lptIdx === LPT_JOBS.length) {
+    msg += `<br>🎉 <b>全部分配完毕！最长完工时间 Makespan = max(28, 28, 29, 26) = 29</b>！`;
+  }
+  renderLpt(msg);
+}
+function lptAll() { lptReset(); while (lptIdx < LPT_JOBS.length) lptStep(); }
+
+// ==================== 6. Search Tree Viewer & Coin Calc ====================
+const TREE_DATA = {
+  '23': {
+    vb: '0 0 680 280',
+    edges: [[340,36,120,120,'x1=0'],[340,36,340,120,'x1=1'],[340,36,540,120,'x1=2'],[540,152,450,230,'x2=0'],[540,152,615,230,'x2=1']],
+    nodes: [
+      {x:340,y:36,t1:'根结点',t2:'P=0, UB=17.5',st:'norm',info:'<b>根结点：</b>已选价值 P=0，剩余容量 10 全部按最高密度 x1(7/4=1.75) 松弛填充 ⇒ UB = 10 × 7/4 = 35/2 = <b>17.5</b>。'},
+      {x:120,y:130,t1:'x1=0 ❌剪枝',t2:'P=0, UB=16.67',st:'bad',info:'<b>x1=0（剪枝）：</b>剩余容量 10 按 x2(10/6) 填充 ⇒ UB = 50/3 ≈ 16.67 < 当前最优下界 LB=17，<b>直接剪枝！</b>'},
+      {x:340,y:130,t1:'x1=1 🏆最优',t2:'P=7, UB=17 (x2=1)',st:'win',info:'<b>x1=1（得到最优解！）：</b>余量 6，按 x2(10/6) 刚好取整 x2=1！得可行解 (1,1,0,0)，Z = 7+10 = <b>17</b>，更新下界 LB = 17。'},
+      {x:540,y:130,t1:'x1=2 (展开)',t2:'P=14, UB=17.33',st:'hi',info:'<b>x1=2：</b>已重 8，余量 2。UB = 14 + 2×(10/6) = 52/3 ≈ 17.33 > 17（注：因目标为整数也可 ⌊17.33⌋=17 直接剪枝，这里继续按 x2 展开验证）。'},
+      {x:450,y:236,t1:'x1=2,x2=0 ❌剪',t2:'P=14, UB=16.67',st:'bad',info:'<b>x1=2, x2=0（剪枝）：</b>余量 2 按 x3(4/3) 填充 ⇒ UB = 14 + 8/3 = 50/3 ≈ 16.67 < LB(17)，<b>剪枝！</b>'},
+      {x:615,y:236,t1:'x1=2,x2=1 ❌超重',t2:'W=14 > 10',st:'bad',info:'<b>x1=2, x2=1（约束剪枝）：</b>总重 4×2 + 6×1 = 14 > 容量 10，<b>不可行直接剪枝！</b>'}
+    ]
+  },
+  '22': {
+    vb: '0 0 680 280',
+    edges: [[340,36,110,120,'a→b(9)'],[340,36,300,120,'a→c(6)'],[340,36,520,120,'a→d(3)'],[300,152,215,230,'→b'],[300,152,360,230,'→d'],[520,152,485,230,'→b'],[520,152,615,230,'→c']],
+    nodes: [
+      {x:340,y:36,t1:'起点 a',t2:'LB=17, UB=18',st:'norm',info:'<b>根结点 a：</b>贪心最近邻 a→d→b→c→a 得上界 <b>UB=18</b>。下界公式：每点取最小2条边之和 ÷ 2 上取整 = ⌈((3+6)+(2+7)+(5+6)+(2+3))/2⌉ = <b>17</b>。'},
+      {x:110,y:130,t1:'a→b ❌剪枝',t2:'lb=20 > 18',st:'bad',info:'<b>a→b（剪枝）：</b>强制选边 a-b(9)，下界 ⌈((9+3)+(9+2)+(5+6)+(2+3))/2⌉ = ⌈39/2⌉ = <b>20 > UB(18)</b>，直接剪枝！'},
+      {x:300,y:130,t1:'a→c (入队)',t2:'lb=17 ≤ 18',st:'hi',info:'<b>a→c：</b>lb = ⌈34/2⌉ = 17 ≤ 18，加入优先队列 PT。'},
+      {x:520,y:130,t1:'a→d (优先展开)',t2:'lb=17 ≤ 18',st:'hi',info:'<b>a→d：</b>lb = ⌈34/2⌉ = 17 ≤ 18，加入优先队列并优先展开！'},
+      {x:215,y:236,t1:'a→c→b→d→a 🏆',t2:'实长 = 18',st:'win',info:'<b>完整回路 a→c→b→d→a：</b>长度 6+7+2+3 = <b>18</b>（反向最优解）。'},
+      {x:360,y:236,t1:'a→c→d→b→a ❌',t2:'实长 = 22 > 18',st:'bad',info:'<b>完整回路 a→c→d→b→a：</b>长度 6+5+2+9 = <b>22 > 18</b>，淘汰！'},
+      {x:485,y:236,t1:'a→d→b→c→a 🏆',t2:'lb=17, 实长=18',st:'win',info:'<b>完整回路 a→d→b→c→a：</b>长度 3+2+7+6 = <b>18</b>，达到当前最优，即为最短回路！'},
+      {x:615,y:236,t1:'a→d→c ❌剪枝',t2:'lb=19 > 18',st:'bad',info:'<b>a→d→c（剪枝）：</b>lb = ⌈37/2⌉ = <b>19 > UB(18)</b>（实长24），直接剪枝！'}
+    ]
+  },
+  '21': {
+    vb: '0 0 740 315',
+    edges: [[360,30,220,90,'选F'],[360,30,570,90,'不选F'],[220,122,160,175,'选B,G,D'],[220,122,380,175,'选B,不选G'],[160,207,85,265,'不选E,C,选A'],[160,207,230,265,'选E / 选C'],[380,207,380,265,'选D,E']],
+    nodes: [
+      {x:360,y:30,t1:'根(按密度排序)',t2:'F→B→G→D→E→C→A',st:'norm',info:'<b>第 0 步先按性价比 v/w 降序排序：</b>F(4.0), B(1.33), G(1.2), D(1.0), E(0.875), C(0.5), A(0.286)。根结点 UB = 190.62。'},
+      {x:220,y:100,t1:'选 F(w=10,v=40)',t2:'UB=190.62',st:'hi',info:'<b>选 F：</b>cw=10, cv=40，继续沿左子树 DFS 深入选 B(40,80) → 选 G(65,110) → 选 D(115,160)。'},
+      {x:570,y:100,t1:'不选 F ❌限界剪',t2:'UB=157.5 ≤ 170',st:'bad',info:'<b>右枝不选 F：</b>回溯至此，此时已有最优值 best=170。剩余物品最多装 40+30+50+35+5×0.5 = <b>157.5 ≤ 170</b>，整棵右子树直接剪枝！'},
+      {x:160,y:185,t1:'F+B+G+D',t2:'W=115, V=160',st:'hi',info:'<b>选 F,B,G,D 后：</b>已重 115，余量 35，已得价值 160。接下来看 E(w=40) 超重剪、C(w=60) 超重剪！'},
+      {x:85,y:272,t1:'加选 A 🏆最优!',t2:'W=150, V=170',st:'win',info:'<b>叶结点 F+B+G+D+A：</b>总重 10+30+25+50+35 = <b>150</b>（恰好装满），总价值 40+40+30+50+10 = <b>170</b>！更新全局最优 best=170！'},
+      {x:230,y:272,t1:'选E/选C ❌超重',t2:'W=155 / 175 > 150',st:'bad',info:'<b>约束剪枝：</b>选 E 总重 155 > 150 剪枝；不选 E 后选 C 总重 175 > 150 剪枝；不选 A 则 V=160 ≤ 170 剪枝！'},
+      {x:380,y:185,t1:'F+B(不选G)',t2:'W=40, V=80, UB=175',st:'hi',info:'<b>回溯到 G 右枝：</b>UB = 80+50+35+20×0.5 = 175 > 170，需继续探索 D、E。'},
+      {x:380,y:272,t1:'F+B+D+E ❌剪枝',t2:'W=130, V=165',st:'bad',info:'<b>F+B+D+E：</b>已重 130、价值 165，余量 20。选 C(60) 超重、选 A(35) 超重，全不选仅 165 ≤ 170 剪枝！回溯结束，锁定最优 170！'}
+    ]
+  }
+};
+let curTreeKey = '23';
+function switchTree(k) {
+  curTreeKey = k;
+  ['23','22','21'].forEach(x => document.getElementById('treeBtn'+x).classList.toggle('active', x === k));
+  const td = TREE_DATA[k];
+  const fills = { norm:'#eff6ff', hi:'#fef3c7', win:'#d1fae5', bad:'#ffe4e6' };
+  const strokes = { norm:'#2563eb', hi:'#d97706', win:'#059669', bad:'#e11d48' };
+  let svg = `<svg viewBox="${td.vb}" width="100%" style="max-width:740px;height:auto">`;
+  td.edges.forEach(([x1,y1,x2,y2,lbl]) => {
+    const mx = (x1+x2)/2, my = (y1+y2)/2;
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1.8"/>`;
+    svg += `<rect x="${mx-28}" y="${my-9}" width="56" height="16" rx="4" fill="#fff"/>`;
+    svg += `<text x="${mx}" y="${my+3}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${lbl}</text>`;
+  });
+  td.nodes.forEach((n, idx) => {
+    svg += `<g style="cursor:pointer" onclick="showTreeNode('${k}', ${idx})">
+      <rect x="${n.x-64}" y="${n.y-22}" width="128" height="44" rx="8" fill="${fills[n.st]}" stroke="${strokes[n.st]}" stroke-width="2"/>
+      <text x="${n.x}" y="${n.y-4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${n.t1}</text>
+      <text x="${n.x}" y="${n.y+13}" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#334155">${n.t2}</text>
+    </g>`;
+  });
+  svg += '</svg>';
+  document.getElementById('treeSvgWrap').innerHTML = svg;
+  document.getElementById('treeDetail').innerHTML = td.nodes[0].info;
+}
+function showTreeNode(k, idx) {
+  document.getElementById('treeDetail').innerHTML = TREE_DATA[k].nodes[idx].info;
+}
+
+function calcCoin() {
+  const k = parseInt(document.getElementById('coinK').value) || 5;
+  const maxKnowWeight = (Math.pow(3, k) - 3) / 2;
+  const maxFindOnly = (Math.pow(3, k) - 1) / 2;
+  document.getElementById('coinOut').textContent = `⇒ 3^${k}=${Math.pow(3,k)}，最多测 ${maxKnowWeight} 枚(定轻重) / ${maxFindOnly} 枚(仅找出)`;
+}
+
+// ==================== 7. 21/22/23 Past Exam Bank ====================
+let quizMode = false;
+let curExamYear = '23';
+
+const EXAMS = {
+  '23': [
+    {
+      title: '一、主定理求递归式复杂度',
+      tags: ['主定理', '必考送分'],
+      q: '设递归式 <code>T(n) = 3T(⌊n/2⌋) + n log n</code>。求：(1) 参数 a、b、f(n)；(2) 计算 n^(log_b a)；(3) 比较判断主定理情况并写推导；(4) 给出 Θ(·)。',
+      key: 'a=3, b=2 ⇒ 临界项 n^1.585 完胜 n log n，属于 Case 1！',
+      ans: `
+        <b>1. 参数：</b><code>a = 3，b = 2，f(n) = n log n</code>。<br>
+        <b>2. 临界项：</b><code>n^(log_2 3)</code>（其中 <code>log₂3 ≈ 1.585</code>）。<br>
+        <b>3. 比较与推导：</b>令 <code>α = log₂3</code>，取 <code>ε = (α - 1)/2 > 0</code>。由于 <code>log n = O(n^ε)</code>，故 <code>f(n) = n log n = O(n^(1+ε)) = O(n^(α-ε))</code>，即 <code>f(n)</code> 比临界项多项式级地小，满足<b>主定理 Case 1</b>。<br>
+        <b>4. 结论：</b><b><code>T(n) = Θ(n^(log₂3))</code></b>。
+      `,
+      jump: { sec: 'sec-comp', fn: () => loadMasterPreset(3, 2, 'nlogn'), lbl: '去主定理判定器演示 →' }
+    },
+    {
+      title: '二、插入排序（思想 + 伪代码 + 前6轮统计 + 复杂度）',
+      tags: ['减治法', '排序手算'],
+      q: '给定 24 个元素数组 <code>A = [37, 12, 89, 45, 3, 76, 54, 21, 90, 8, 63, 29, 14, 72, 5, 41, 67, 18, 33, 96, 24, 57, 10, 81]</code>（下标从1开始）。写基本思想、伪代码、前6轮（i=2..7）比较与移动次数及每轮数组、最终有序数组、最好/平均/最坏复杂度。',
+      key: '前 6 轮合计：比较 13 次，移动 15 次（每轮最后 A[j+1]=key 也算 1 次移动！）',
+      ans: `
+        <b>1. 思想：</b>维护有序前缀，每轮取未排序首元素 <code>key=A[i]</code>，把前面大于它的元素右移一格，再把 <code>key</code> 插入空位。<br>
+        <b>2. 伪代码：</b>
+<pre class="code"><span class="fn">INSERTION-SORT</span>(A, n):
+  <span class="kw">for</span> i = 2 <span class="kw">to</span> n:
+    key = A[i];  j = i - 1
+    <span class="kw">while</span> j >= 1 <span class="kw">and</span> A[j] > key:
+      A[j+1] = A[j];  j = j - 1
+    A[j+1] = key</pre>
+        <b>3. 前 6 轮统计（合计比较 13 次，移动 15 次）：</b>
+        <table class="nice">
+          <thead><tr><th>轮次 i</th><th>key</th><th>比较</th><th>移动</th><th class="left">本轮后前7位变化（后面17位不变）</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>12</td><td>1</td><td>2</td><td class="left">[<b>12, 37</b>, 89, 45, 3, 76, 54, ...]</td></tr>
+            <tr><td>3</td><td>89</td><td>1</td><td>1</td><td class="left">[12, 37, <b>89</b>, 45, 3, 76, 54, ...]</td></tr>
+            <tr><td>4</td><td>45</td><td>2</td><td>2</td><td class="left">[12, 37, <b>45</b>, 89, 3, 76, 54, ...]</td></tr>
+            <tr><td>5</td><td>3</td><td>4</td><td>5</td><td class="left">[<b>3</b>, 12, 37, 45, 89, 76, 54, ...]</td></tr>
+            <tr><td>6</td><td>76</td><td>2</td><td>2</td><td class="left">[3, 12, 37, 45, <b>76</b>, 89, 54, ...]</td></tr>
+            <tr><td>7</td><td>54</td><td>3</td><td>3</td><td class="left">[3, 12, 37, 45, <b>54</b>, 76, 89, ...]</td></tr>
+            <tr><td><b>合计</b></td><td>—</td><td><b>13</b></td><td><b>15</b></td><td class="left">注：第4轮插3时右移4次+写回1次=移动5次</td></tr>
+          </tbody>
+        </table>
+        <b>4. 最终有序数组：</b><code>[3, 5, 8, 10, 12, 14, 18, 21, 24, 29, 33, 37, 41, 45, 54, 57, 63, 67, 72, 76, 81, 89, 90, 96]</code><br>
+        <b>5. 复杂度：</b>最好 <b>Θ(n)</b>（已升序），平均 <b>Θ(n²)</b>，最坏 <b>Θ(n²)</b>（严格逆序）。
+      `,
+      jump: { sec: 'sec-brute', fn: () => switchSortLab('ins'), lbl: '去插入排序逐轮动画 →' }
+    },
+    {
+      title: '三、贪心法：10场会议安排',
+      tags: ['贪心法', '活动选择'],
+      q: '10场会议：1(9:00-10:00), 2(10:00-11:00), 3(10:00-10:30), 4(11:00-12:00), 5(11:00-11:30), 6(11:30-12:30), 7(13:00-14:00), 8(14:00-15:00), 9(15:00-15:30), 10(15:30-16:00)。问目标/相容条件、贪心策略及合理性、伪代码、排序与选中集合、时间复杂度。',
+      key: '按结束时间升序：1, 3, 2, 5, 4, 6, 7, 8, 9, 10 ⇒ 选中 8 场 {1, 3, 5, 6, 7, 8, 9, 10}！',
+      ans: `
+        <b>1. 目标与相容：</b>选出最多两两相容会议；相容条件 <code>Fᵢ ≤ Sⱼ</code> 或 <code>Fⱼ ≤ Sᵢ</code>。<br>
+        <b>2. 贪心策略与证明：</b>按<b>结束时间升序</b>，每次选第一场与已选相容的会议。<i>交换论证：</i>若最优解第一场是 a，最早结束的是 g，因 F(g)≤F(a)，用 g 换掉 a 不影响后续所有会议，故必存在含 g 的最优解。<br>
+        <b>3. 伪代码：</b>
+<pre class="code"><span class="fn">GREEDY-MEETINGS</span>(meetings):
+  sort meetings by finish time ascending
+  chosen = [];  last_finish = -∞
+  <span class="kw">for</span> (id, s, f) <span class="kw">in</span> meetings:
+    <span class="kw">if</span> s >= last_finish:
+      chosen.append(id);  last_finish = f
+  <span class="kw">return</span> chosen</pre>
+        <b>4. 排序后顺序：</b><code>1, 3, 2, 5, 4, 6, 7, 8, 9, 10</code>（淘汰 2 和 4）；<br>
+        <b>最终选中：</b><b><code>{1, 3, 5, 6, 7, 8, 9, 10}</code>（共 8 场）</b>（注：把 3 换成 2 也是 8 场）。<br>
+        <b>5. 复杂度：</b>排序 <code>O(n log n)</code> + 扫描 <code>Θ(n)</code> = <b><code>O(n log n)</code></b>。
+      `,
+      jump: { sec: 'sec-greedy', fn: () => loadAct('23'), lbl: '去会议甘特图动画 →' }
+    },
+    {
+      title: '四、分支限界法：整数背包问题（C=10）',
+      tags: ['分支限界', '高分压轴'],
+      q: '容量 C=10，4物品：(x1: v=7,w=4), (x2: v=10,w=6), (x3: v=4,w=3), (x4: v=1,w=2)，最大化 <code>Z = 7x₁+10x₂+4x₃+x₄</code>，约束 <code>4x₁+6x₂+3x₃+2x₄ ≤ 10</code>，<code>xᵢ ≥ 0</code> 为整数（可多选！）。求密度排序、画分支限界树标 P 与 UB 并说明剪枝、给最优解。',
+      key: '注意 xᵢ 是非负整数（不是0-1！），所以 x₁ 可取 0, 1, 2！最优解 (1, 1, 0, 0)，Z* = 17。',
+      ans: `
+        <b>1. 单位价值密度降序：</b><code>ρ₁=7/4=1.75 > ρ₂=10/6≈1.667 > ρ₃=4/3≈1.333 > ρ₄=1/2=0.5</code> ⇒ 顺序 <b>x₁ → x₂ → x₃ → x₄</b>。<br>
+        <b>2. 分支限界树关键结点（LB初始取可行解 x₁=1,x₂=1 ⇒ LB=17）：</b><br>
+        • 根结点：<code>P=0, UB = 10×7/4 = 17.5</code><br>
+        • <code>x₁=0</code>：<code>P=0, UB = 10×10/6 = 16.67 &lt; 17</code> ⇒ <b>剪枝</b><br>
+        • <code>x₁=1</code>：<code>P=7, UB = 7+6×10/6 = 17</code> ⇒ 直接取整 <code>x₂=1</code> 达到上界 <b>17</b>！<br>
+        • <code>x₁=2</code>：<code>P=14, UB = 14+2×10/6 = 17.33</code> ⇒ 展开 x₂：<br>
+        &nbsp;&nbsp;- <code>x₂=0</code>：<code>P=14, UB = 14+2×4/3 = 16.67 &lt; 17</code> ⇒ <b>剪枝</b><br>
+        &nbsp;&nbsp;- <code>x₂=1</code>：重量 4×2+6=14 > 10 ⇒ <b>超重剪枝</b><br>
+        <b>3. 最优解：</b><b><code>(x₁, x₂, x₃, x₄) = (1, 1, 0, 0)</code>，<code>Z* = 17</code></b>，总重量 <code>4+6 = 10 ≤ 10</code> 恰好满载。
+      `,
+      jump: { sec: 'sec-search', fn: () => switchTree('23'), lbl: '去看交互式分支限界树 →' }
+    },
+    {
+      title: '五、蛮力法：百钱买百鸡',
+      tags: ['蛮力法', '枚举优化'],
+      q: '公鸡 5 钱/只，母鸡 3 钱/只，小鸡 3 只 1 钱。100 钱买 100 只鸡，列方程与约束、写枚举伪代码、输出全部整数可行解。',
+      key: '消元得 7x + 4y = 100 ⇒ x 必为 4 的倍数且 ≤ 14 ⇒ x ∈ {0, 4, 8, 12}，4 组解！',
+      ans: `
+        <b>1. 方程与约束：</b><code>x + y + z = 100</code>，<code>5x + 3y + z/3 = 100</code>（x,y,z 为非负整数且 <code>z mod 3 == 0</code>）。消元（3×② - ①）得 <b><code>7x + 4y = 100</code></b>。<br>
+        <b>2. 伪代码（Θ(N)）：</b>
+<pre class="code"><span class="kw">for</span> x = 0 <span class="kw">to</span> floor(100 / 7):
+  t = 100 - 7 * x
+  <span class="kw">if</span> t % 4 == 0:
+    y = t / 4;  z = 100 - x - y
+    <span class="kw">if</span> y >= 0 <span class="kw">and</span> z >= 0 <span class="kw">and</span> z % 3 == 0:
+      output (x, y, z)</pre>
+        <b>3. 全部 4 组可行解：</b><b><code>(0, 25, 75)</code>、<code>(4, 18, 78)</code>、<code>(8, 11, 81)</code>、<code>(12, 4, 84)</code></b>。
+      `
+    },
+    {
+      title: '六、状态压缩 DP 求解 TSP（4顶点）',
+      tags: ['动态规划', 'TSP压轴'],
+      q: '4 顶点 a=0, b=1, c=2, d=3，起点 0，对称边权：w(0,1)=2, w(0,2)=5, w(0,3)=7, w(1,2)=8, w(1,3)=6, w(2,3)=1。定义状态 dp[S][v]、写初始与转移方程、分步计算所有子集、求最短回路及长度。',
+      key: '最短长度 14，回路 0 → 1 → 3 → 2 → 0（2+6+1+5=14，或反向）。',
+      ans: `
+        <b>1. 状态定义：</b><code>dp[S][v]</code> 表示从 0 出发、恰好访问集合 S（含 0）所有点各一次、最后停在 v 的最短路径长。<br>
+        <b>2. 初始与转移：</b><code>dp[{0}][0] = 0</code>，其余 ∞；<code>dp[S][v] = min_{u∈S, u≠v} { dp[S\\{v}][u] + w(u,v) }</code>。<br>
+        <b>3. 核心计算结果：</b><br>
+        • <code>|S|=2</code>：<code>dp[{0,1}][1]=2</code>，<code>dp[{0,2}][2]=5</code>，<code>dp[{0,3}][3]=7</code><br>
+        • <code>|S|=3</code>：<code>dp[{0,1,2}][1]=13, [2]=10</code>；<code>dp[{0,1,3}][1]=13, [3]=8</code>；<code>dp[{0,2,3}][2]=8, [3]=6</code><br>
+        • <code>|S|=4 (U={0,1,2,3})</code>：<code>dp[U][1]=min(8+8,6+6)=12</code>，<code>dp[U][2]=min(13+8,8+1)=9</code>，<code>dp[U][3]=min(13+6,10+1)=11</code><br>
+        <b>4. 最短回路：</b><code>min(12+2, 9+5, 11+7) = <b>14</b></code>，路径 <b><code>0 → 1 → 3 → 2 → 0</code></b>（或反向）。复杂度 <code>O(n²·2ⁿ)</code>。
+      `,
+      jump: { sec: 'sec-dp', fn: () => switchTspDP('23'), lbl: '去看 TSP 状态表与图 →' }
+    }
+  ],
+
+  '22': [
+    {
+      title: '一、递归式闭式推导与主定理（原稿标“猜测”参考）',
+      tags: ['主定理', '递归展开'],
+      q: '已知 <code>T(1)=1</code>，当 <code>n=5^k</code> 时 <code>T(n) = 5T(n/5) + 1</code>。求：(1) 闭式表达式；(2) 主定理分析时间复杂度。',
+      key: '等比数列展开得 T(n) = (5n-1)/4；主定理 Case 1 得 Θ(n)！',
+      ans: `
+        <b>1. 闭式展开（令 n = 5^k）：</b><br>
+        <code>T(5^k) = 5T(5^(k-1)) + 1 = 5²T(5^(k-2)) + 5 + 1 = ... = 5^k·T(1) + (5^(k-1) + ... + 5 + 1)</code><br>
+        <code>= 5^k + (5^k - 1)/(5 - 1) = n + (n - 1)/4 = <b>(5n - 1) / 4</b></code>。<br>
+        <b>2. 主定理：</b><code>a=5, b=5 ⇒ n^(log₅5) = n</code>，<code>f(n) = 1 = O(n^(1-ε))</code>（取 ε=1），属 <b>Case 1</b> ⇒ <b><code>T(n) = Θ(n)</code></b>。
+      `,
+      jump: { sec: 'sec-comp', fn: () => loadMasterPreset(5, 5, '1'), lbl: '去主定理判定器 →' }
+    },
+    {
+      title: '二、并列循环时间复杂度（原稿标“猜测”参考）',
+      tags: ['复杂度基础'],
+      q: '三个顺序并列循环：① 单层 for(1..n)；② 双层嵌套 for(1..n) for(1..n)；③ 单层 for(1..n)。分析各自及整体时间复杂度。',
+      key: '加法法则取最高阶：O(n) + O(n²) + O(n) = Θ(n²)。',
+      ans: `循环1为 <code>Θ(n)</code>，循环2为 <code>Θ(n²)</code>，循环3为 <code>Θ(n)</code>；三者顺序并列，总复杂度 <code>Θ(n) + Θ(n²) + Θ(n) = <b>Θ(n²)</b></code>。`
+    },
+    {
+      title: '三、动态规划求 0/1 背包（15分）',
+      tags: ['动态规划', '0-1背包'],
+      q: '5个物品，重量 <code>w={3, 2, 1, 4, 5}</code>，价值 <code>v={25, 20, 15, 40, 50}</code>，容量 <code>C=6</code>。写出求解过程与伪代码。',
+      key: '最大总价值 = 65，选中物品 3(w=1,v=15) 和 物品 5(w=5,v=50)！',
+      ans: `
+        <b>1. 转移方程：</b><code>dp[i][j] = dp[i-1][j]</code> (j &lt; w[i])；否则 <code>max(dp[i-1][j], dp[i-1][j-w[i]] + v[i])</code>。<br>
+        <b>2. DP 表核心结果：</b><br>
+        • i=1(w=3,v=25): <code>[0, 0, 0, 25, 25, 25, 25]</code><br>
+        • i=2(w=2,v=20): <code>[0, 0, 20, 25, 25, 45, 45]</code><br>
+        • i=3(w=1,v=15): <code>[0, 15, 20, 35, 40, 45, 60]</code><br>
+        • i=4(w=4,v=40): <code>[0, 15, 20, 35, 40, 55, 60]</code><br>
+        • i=5(w=5,v=50): <code>[0, 15, 20, 35, 40, 55, <b>65</b>]</code><br>
+        <b>3. 回溯：</b><code>dp[5][6]=65 > dp[4][6]=60</code> ⇒ 选物品5（余量1）；<code>dp[3][1]=15 > dp[2][1]=0</code> ⇒ 选物品3。最终解向量 <b><code>x = (0, 0, 1, 0, 1)</code>，总重 6，总价值 65</b>。<br>
+        <b>4. 伪代码（时间 O(nC)）：</b>
+<pre class="code"><span class="kw">for</span> i = 0 <span class="kw">to</span> n: dp[i][0] = 0
+<span class="kw">for</span> j = 0 <span class="kw">to</span> C: dp[0][j] = 0
+<span class="kw">for</span> i = 1 <span class="kw">to</span> n:
+  <span class="kw">for</span> j = 1 <span class="kw">to</span> C:
+    <span class="kw">if</span> j &lt; w[i]: dp[i][j] = dp[i-1][j]
+    <span class="kw">else</span>: dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]] + v[i])
+<span class="cm">// 回溯求 x[1..n]</span>
+j = C
+<span class="kw">for</span> i = n <span class="kw">downto</span> 1:
+  <span class="kw">if</span> dp[i][j] > dp[i-1][j]: x[i] = 1; j = j - w[i]
+  <span class="kw">else</span>: x[i] = 0</pre>
+      `,
+      jump: { sec: 'sec-dp', fn: () => kpFinish(), lbl: '去 0/1 背包填表动画 →' }
+    },
+    {
+      title: '四、贪心算法：多机调度（10分）',
+      tags: ['贪心法', 'LPT调度'],
+      q: '11个独立作业 {1..11} 由 4 台机器 {M1..M4} 加工，耗时分别为 <code>{8, 15, 5, 17, 9, 6, 3, 10, 22, 7, 9}</code>。用贪心算法给出尽可能短完工时间的调度方案。',
+      key: 'LPT 最长作业优先 + 塞给当前最闲机器 ⇒ 总完工时间 = 29！',
+      ans: `
+        <b>策略（LPT）：</b>按耗时降序排为 <code>J9(22), J4(17), J2(15), J8(10), J5(9), J11(9), J1(8), J10(7), J6(6), J3(5), J7(3)</code>，依次分配给当前累计耗时最少的机器：<br>
+        • <b>M1：</b>J9(22) + J6(6) = <b>28</b><br>
+        • <b>M2：</b>J4(17) + J1(8) + J7(3) = <b>28</b><br>
+        • <b>M3：</b>J2(15) + J11(9) + J3(5) = <b>29</b><br>
+        • <b>M4：</b>J8(10) + J5(9) + J10(7) = <b>26</b><br>
+        <b>最短完工时间（Makespan）：</b><b><code>max(28, 28, 29, 26) = 29</code></b>。
+      `,
+      jump: { sec: 'sec-greedy', fn: () => lptAll(), lbl: '去看多机调度甘特图 →' }
+    },
+    {
+      title: '五、假币问题：120枚硬币 5 次天平（10分）',
+      tags: ['减治法', '信息论下界'],
+      q: '120 枚硬币中有 1 枚假币，不知比真币轻还是重。最坏情况下能否通过 5 次天平比较检验出这枚假币？',
+      key: '能！套公式 (3^k - 3)/2 = (243 - 3)/2 = 120，刚刚好够！',
+      ans: `
+        <b>结论：能！</b><br>
+        <b>1. 信息论分析：</b>天平每次有 3 种结果（左重/右重/平），5 次最多区分 <code>3⁵ = 243</code> 种情况。120 枚硬币不知轻重共有 <code>2×120 = 240</code> 种可能（若仅找出假币并判断轻重，无额外标准币时 k 次最多测 <b><code>(3^k - 3)/2 = 120</code></b> 枚，刚好满足！）。<br>
+        <b>2. 称量构造思路：</b><br>
+        • <b>第 1 称：</b>均分三组 <code>A(40), B(40), C(40)</code>，称 <code>A vs B</code>。<br>
+        • 若 <b>A = B</b>：假币在 C(40) 中，且已有 80 枚标准真币！此后 4 称借用标准真币最多可测 <code>(3⁴-1)/2 = 40</code> 枚（每次按 13-13-14 轮换标准币对比，4 次必出假币且知轻重）。<br>
+        • 若 <b>A ≠ B</b>（不妨设 A 重 B 轻）：假币在 A(可能重) 或 B(可能轻) 共 80 枚中，C(40) 全是真币。剩余 4 称可区分 <code>3⁴ = 81 > 80</code> 种可能（将待测币按三等分交叉调换并补真币，每次把候选空间缩小到 1/3：80 → 27 → 9 → 3 → 1），<b>5 次必检出！</b>
+      `
+    },
+    {
+      title: '六、分治法与动态规划：最大子数组（20分）',
+      tags: ['必考重题', '动态规划'],
+      q: '(1) 叙述分治和动态规划的基本思想及异同（5分）；(2) 用动态规划求最大子数组和并给出对应子数组，写解决过程、伪代码及时间复杂度（15分）。',
+      key: '跟 21 级压轴题一模一样！背熟 Kadane 算法 + 维护 start/end 下标！',
+      ans: `
+        <b>(1) 思想与异同：</b>同：分解子问题 + 最优子结构；异：分治子问题<b>独立</b>（自顶向下递归），DP 子问题<b>重叠</b>（填表/备忘录避免重复计算）。<br>
+        <b>(2) 动态规划求解（O(n)）：</b>定义 <code>dp[i]</code> 为以 <code>X[i]</code> 结尾的最大子数组和，转移 <code>dp[i] = max(X[i], dp[i-1] + X[i])</code>。
+<pre class="code"><span class="fn">MAX-SUBARRAY-DP</span>(X, n):
+  curSum = bestSum = X[1]
+  curStart = bestStart = bestEnd = 1
+  <span class="kw">for</span> i = 2 <span class="kw">to</span> n:
+    <span class="kw">if</span> curSum > 0:
+      curSum = curSum + X[i]
+    <span class="kw">else</span>:
+      curSum = X[i];  curStart = i
+    <span class="kw">if</span> curSum > bestSum:
+      bestSum = curSum;  bestStart = curStart;  bestEnd = i
+  <span class="kw">return</span> (bestSum, X[bestStart..bestEnd])</pre>
+        <b>复杂度：</b>时间 <b><code>O(n)</code></b>，空间 <b><code>O(1)</code></b>（滚动变量优化）。
+      `,
+      jump: { sec: 'sec-dp', fn: () => kadAll(), lbl: '去 Kadane 步进演示 →' }
+    },
+    {
+      title: '七、不同算法求解 TSP（DP 10分 + 分支限界 10分）',
+      tags: ['TSP压轴', 'DP+分支限界'],
+      q: '4 顶点无向完全图（a-b=9, a-c=6, a-d=3, b-c=7, b-d=2, c-d=5），从 a 出发回到 a：(1) 动态规划法求解；(2) 分支限界法求解。',
+      key: '两种方法答案一致：最短路径长 = 18，回路 a → d → b → c → a（或反向）！',
+      ans: `
+        <b>(1) 动态规划法（教材反向定义 <code>d(i, V')</code>）：</b><br>
+        • <code>|V'|=0</code>：<code>d(b,∅)=9, d(c,∅)=6, d(d,∅)=3</code><br>
+        • <code>|V'|=1</code>：<code>d(c,{b})=16, d(d,{b})=11, d(b,{c})=13, d(d,{c})=11, d(b,{d})=5, d(c,{d})=8</code><br>
+        • <code>|V'|=2</code>：<code>d(d,{b,c})=min(2+13,5+16)=15</code>；<code>d(c,{b,d})=min(7+5,5+11)=12</code>；<code>d(b,{c,d})=min(7+8,2+11)=13</code><br>
+        • <code>|V'|=3</code>：<code>d(a,{b,c,d}) = min(9+13, 6+12, 3+15) = <b>18</b></code> ⇒ 回溯得 <b><code>a→d→b→c→a</code></b>（或反向）。<br>
+        <b>(2) 分支限界法：</b><br>
+        • 贪心上界 <code>UB = 3+2+7+6 = 18</code>；根下界 <code>LB = ⌈((3+6)+(2+7)+(5+6)+(2+3))/2⌉ = 17</code>。<br>
+        • 展开 a：<code>a→b</code> (lb=20 > 18 剪枝)；<code>a→c</code> (lb=17 入队)；<code>a→d</code> (lb=17 入队)。<br>
+        • 展开 <code>a→d</code>：<code>a→d→b→c→a</code> (lb=17, 实长=<b>18</b>)；<code>a→d→c</code> (lb=19 > 18 剪枝)。最终最优长 <b>18</b>。<br>
+        <small style="color:var(--muted)">（注：原图两对角线标注 3、7，即使 3 与 7 互换，因最优回路同时含两条对角线，最短长度依然为 18。）</small>
+      `,
+      jump: { sec: 'sec-search', fn: () => switchTree('22'), lbl: '去看 TSP 分支限界树 →' }
+    }
+  ],
+
+  '21': [
+    {
+      title: '一.1 渐近阶从高到低排序（共10分）',
+      tags: ['渐近符号', '必考陷阱'],
+      q: '(1) 待核原稿片段参考：<code>f(n)=2n²+n, g(n)=10n, h(n)=1.5^n, t(n)=n^(1/2)</code>；<br>(2) 完整12函数：<code>n log n, log²n, √(log n), 2^(2^n), n, log n, log(n!), 1, n!, n·2^n, n^(1/log n), (3/2)^n</code>。',
+      key: '抓出两个伪装怪：log(n!) = Θ(n log n)，n^(1/log n) = 2 = Θ(1)！',
+      ans: `
+        <b>(1) 参考片段排序（高 → 低）：</b><code>1.5^n &gt; 2n²+n &gt; 10n &gt; n^(1/2)</code>（注：原稿此小题存在转录粘连待核，按标准指数 &gt; 多项式 &gt; 线性 &gt; 根号排序）。<br>
+        <b>(2) 12 个函数满分排序（高 → 低）：</b><br>
+        <code><b>2^(2^n)</b> &gt; <b>n!</b> &gt; <b>n·2^n</b> &gt; <b>(3/2)^n</b> &gt; <b>[n log n = Θ(log(n!))]</b> &gt; <b>n</b> &gt; <b>log²n</b> &gt; <b>log n</b> &gt; <b>√(log n)</b> &gt; <b>[n^(1/log n) = Θ(1)]</b></code>
+      `
+    },
+    {
+      title: '一.2 递归公式时间复杂度（15分）',
+      tags: ['递归树', '主定理'],
+      q: '(1) 递归树法：<code>T(n) = T(n/4) + T(3n/4) + n</code>；<br>(2) 主定理法：(a) <code>T(n) = 8T(n/8) + √n</code>；(b) <code>T(n) = 3T(n/4) + n log n</code>。',
+      key: '(1) Θ(n log n)；(2a) Case 1 ⇒ Θ(n)；(2b) Case 3 ⇒ Θ(n log n)！',
+      ans: `
+        <b>(1) 递归树法：</b>每层代价之和为 <code>n</code>（直到最短分支触底）。最短路径深 <code>log₄n</code>，最长路径深 <code>log₄/₃n</code>，故 <code>n·log₄n ≤ T(n) ≤ n·log₄/₃n</code> ⇒ <b><code>T(n) = Θ(n log n)</code></b>。<br>
+        <b>(2)(a) 主定理：</b><code>a=8, b=8 ⇒ n^(log₈8) = n</code>；<code>f(n) = n^0.5 = O(n^(1-0.5))</code> ⇒ <b>Case 1</b> ⇒ <b><code>T(n) = Θ(n)</code></b>。<br>
+        <b>(2)(b) 主定理：</b><code>a=3, b=4 ⇒ n^(log₄3) ≈ n^0.792</code>；<code>f(n) = n log n = Ω(n^(0.792+ε))</code>，且正则条件 <code>3·(n/4)log(n/4) ≤ (3/4)·n log n</code>（取 c=3/4 &lt; 1 成立）⇒ <b>Case 3</b> ⇒ <b><code>T(n) = Θ(n log n)</code></b>。
+      `,
+      jump: { sec: 'sec-comp', fn: () => loadMasterPreset(3, 4, 'nlogn'), lbl: '去主定理判定器验证 →' }
+    },
+    {
+      title: '二.1 简答：至少写出 5 种排序算法、原理与复杂度（5分）',
+      tags: ['排序对比', '送分简答'],
+      q: '请至少写出 5 种及以上排序算法，并给出其所基于的算法原理（如蛮力法等）及对应时间复杂度。',
+      key: '直接默写 6 大排序表，稳稳满分！',
+      ans: `
+        1. <b>选择排序</b>：蛮力法，时间 <code>O(n²)</code><br>
+        2. <b>冒泡排序</b>：蛮力法，平均/最坏 <code>O(n²)</code>，最好 <code>O(n)</code><br>
+        3. <b>直接插入排序</b>：减治法，平均/最坏 <code>O(n²)</code>，最好 <code>O(n)</code><br>
+        4. <b>归并排序</b>：分治法，最好/平均/最坏均为 <code>O(n log n)</code><br>
+        5. <b>快速排序</b>：分治法，平均 <code>O(n log n)</code>，最坏 <code>O(n²)</code><br>
+        6. <b>堆排序</b>：变治法，<code>O(n log n)</code>
+      `
+    },
+    {
+      title: '二.2 简答：单匹配 BF 算法（10分）',
+      tags: ['蛮力法', 'BF串匹配'],
+      q: '单匹配问题中的 BF 算法属于蛮力法吗？其主要思想和步骤是什么？',
+      key: '属于蛮力法！核心是「逐位对齐比较，失配就 index++ 回溯重来」。',
+      ans: `
+        <b>1. 是否属于蛮力法：</b><b>属于蛮力法</b>（朴素穷举所有可能的起始对齐位置）。<br>
+        <b>2. 主要思想：</b>从主串 S 的第 0 位起，与模式串 T 逐字符对比；一旦失配，将主串对齐起点右移 1 位并回溯，模式串回到开头重新比，直至完全匹配或主串耗尽。<br>
+        <b>3. 算法步骤：</b><br>
+        ① 置 <code>index = 0, i = 0, j = 0</code>；<br>
+        ② 当 <code>i &lt; n</code> 且 <code>j &lt; m</code> 时循环：若 <code>S[i] == T[j]</code> 则 <code>i++, j++</code>；否则 <code>index++, i = index, j = 0</code>；<br>
+        ③ 若 <code>j == m</code> 返回匹配位置 <code>index</code>，否则返回失败 (-1)。最坏时间 <code>O(m·n)</code>。
+      `,
+      jump: { sec: 'sec-brute', fn: () => switchSortLab('bf'), lbl: '去看 BF 回溯动画 →' }
+    },
+    {
+      title: '三.1 归并排序 + 折半查找（15分）',
+      tags: ['分治法', '归并+折半'],
+      q: '序列：<code>48, 59, 15, 4, 39, 27, 18, 2, 12, 10, 7, 3, 1, 22, 32, 8</code>。(1) 写每趟归并结果（8分）；(2) 去掉 59 后（15个数）折半查找数字 2（7分）。',
+      key: '4 趟二路归并完成；去掉 59 后折半 3 次（12 → 4 → 2）精准命中下标 2！',
+      ans: `
+        <b>(1) 二路归并每趟结果：</b><br>
+        • 第1趟(长2)：<code>[48,59] [4,15] [27,39] [2,18] [10,12] [3,7] [1,22] [8,32]</code><br>
+        • 第2趟(长4)：<code>[4,15,48,59] [2,18,27,39] [3,7,10,12] [1,8,22,32]</code><br>
+        • 第3趟(长8)：<code>[2,4,15,18,27,39,48,59] [1,3,7,8,10,12,22,32]</code><br>
+        • 第4趟(长16)：<code>[1, 2, 3, 4, 7, 8, 10, 12, 15, 18, 22, 27, 32, 39, 48, 59]</code><br>
+        <b>(2) 去掉 59 后（1~15下标）折半查找 2：</b><br>
+        • 第1次：low=1, high=15, <code>mid=8</code>, A[8]=12 &gt; 2 ⇒ high=7<br>
+        • 第2次：low=1, high=7, <code>mid=4</code>, A[4]=4 &gt; 2 ⇒ high=3<br>
+        • 第3次：low=1, high=3, <code>mid=2</code>, A[2]=<b>2 == 2</b> ⇒ <b>查找成功，位于下标 2（共 3 次比较）</b>！
+      `,
+      jump: { sec: 'sec-brute', fn: () => switchSortLab('merge'), lbl: '去看归并/折半动画 →' }
+    },
+    {
+      title: '三.2 贪心法：8个活动安排（原稿注：表中数据待核，按参考表演示）',
+      tags: ['贪心法', '活动选择'],
+      q: '8 个活动（参考表）：1[1,6], 2[5,7], 3[10,15], 4[2,4], 5[3,10], 6[5,9], 7[7,9], 8[1,3]。用贪心策略安排尽可能多活动并写伪代码。',
+      key: '按结束时间升序：8, 4, 1, 2, 6, 7, 5, 3 ⇒ 选中 4 个活动 {8, 2, 7, 3}！',
+      ans: `
+        <b>策略：</b>按结束时间 <code>f[i]</code> 升序排列：<code>8[1,3], 4[2,4], 1[1,6], 2[5,7], 6[5,9], 7[7,9], 5[3,10], 3[10,15]</code>。<br>
+        <b>选择过程：</b>选 <b>8[1,3]</b> (last=3) → 4,1冲突跳过 → 选 <b>2[5,7]</b> (last=7) → 6冲突跳过 → 选 <b>7[7,9]</b> (last=9) → 5冲突跳过 → 选 <b>3[10,15]</b> (last=15)。<br>
+        <b>结果（基于参考表）：</b>共安排 <b>4 个活动：<code>{8, 2, 7, 3}</code></b>。伪代码同 23 级第三题，时间复杂度 <code>O(n log n)</code>。
+      `,
+      jump: { sec: 'sec-greedy', fn: () => loadAct('21'), lbl: '去看 8 活动甘特图 →' }
+    },
+    {
+      title: '三.3 回溯法求解 0/1 背包（M=150，7个物品）',
+      tags: ['回溯法', '剪枝压轴'],
+      q: '7物品 A(35,10), B(30,40), C(60,30), D(50,50), E(40,35), F(10,40), G(25,30)，不可分割，容量 M=150。用回溯法画搜索树、算限界值、给装载方案及总重和总价值。',
+      key: '先按单位价值排 F→B→G→D→E→C→A！最优方案选 {F, B, G, D, A}，总重=150，总价值=170！',
+      ans: `
+        <b>1. 按单位价值 <code>v/w</code> 降序重排：</b><br>
+        <code>F(w=10,v=40,4.0) → B(30,40,1.33) → G(25,30,1.2) → D(50,50,1.0) → E(40,35,0.875) → C(60,30,0.5) → A(35,10,0.286)</code>。<br>
+        <b>2. DFS 深入与剪枝要点：</b><br>
+        • 沿左枝依次选 F→B→G→D 得 <code>W=115, V=160</code>；试选 E(W=155>150 超重剪)、试选 C(W=175>150 超重剪)；选 A 得可行解 <b><code>W=150, V=170</code></b>，更新 <code>best=170</code>！<br>
+        • 回溯到 D 右枝：<code>UB=167.5 ≤ 170</code> 剪枝；回溯到 G 右枝：<code>UB=175 &gt; 170</code> 需展开 D,E，最终仅得 <code>V=165 ≤ 170</code> 剪枝；<br>
+        • 回溯到 B 右枝：<code>UB=167.5 ≤ 170</code> 剪枝；回溯到 F 右枝：<code>UB=157.5 ≤ 170</code> 剪枝。<br>
+        <b>3. 最终最优装载方案：</b>选中 <b><code>{F, B, G, D, A}</code></b>（原序 A=1, B=1, C=0, D=1, E=0, F=1, G=1），<b>总重量 = 150，总价值 = 170</b>。
+      `,
+      jump: { sec: 'sec-search', fn: () => switchTree('21'), lbl: '去看回溯剪枝交互树 →' }
+    },
+    {
+      title: '三.4 分治法与动态规划：最大子数组（20分）',
+      tags: ['动态规划', '分治法'],
+      q: '(1) 叙述分治和 DP 基本思想及异同（5分）；(2) 任选分治或 DP 写解决过程、伪代码及时间复杂度（15分）。',
+      key: '考场强烈推荐选 DP（Kadane）！代码短、不易错、复杂度还是最优的 O(n)！',
+      ans: `同 <b>22 级第六题</b>（强烈推荐写动态规划 Kadane 算法，仅 8 行伪代码，时间 <code>O(n)</code>；若选分治法，切中点递归左/右并扫跨中点最大和，<code>T(n)=2T(n/2)+Θ(n) ⇒ Θ(n log n)</code>）。`,
+      jump: { sec: 'sec-dp', fn: () => kadAll(), lbl: '去最大子数组演示 →' }
+    }
+  ]
+};
+
+function switchExamYear(yr) {
+  curExamYear = yr;
+  ['23','22','21'].forEach(y => document.getElementById('exTab'+y).classList.toggle('active', y === yr));
+  renderExams();
+}
+function toggleQuizMode() {
+  quizMode = !quizMode;
+  const btn = document.getElementById('quizModeBtn');
+  btn.textContent = quizMode ? '👀 退出自测（显示全部答案）' : '🙈 开启自测模式（隐藏全部答案）';
+  btn.classList.toggle('green', quizMode);
+  btn.classList.toggle('amber', !quizMode);
+  renderExams();
+}
+function toggleSingleAns(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('hidden');
+}
+function jumpLab(yr, idx) {
+  const item = EXAMS[yr][idx];
+  if (!item.jump) return;
+  goSec(item.jump.sec);
+  setTimeout(() => item.jump.fn(), 50);
+}
+function renderExams() {
+  const list = EXAMS[curExamYear];
+  document.getElementById('examContainer').innerHTML = list.map((item, idx) => {
+    const aid = `ans_${curExamYear}_${idx}`;
+    return `
+      <div class="exam-q">
+        <div class="exam-q-head">
+          <div style="font-weight:800; font-size:15px">${item.title}</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
+            ${item.tags.map(t => `<span class="tag tag-blue">${t}</span>`).join('')}
+            ${item.jump ? `<button class="btn sm primary" onclick="jumpLab('${curExamYear}', ${idx})">${item.jump.lbl}</button>` : ''}
+            <button class="btn sm" onclick="toggleSingleAns('${aid}')">👁 展开/收起答案</button>
+          </div>
+        </div>
+        <div class="exam-q-body">
+          <div style="margin-bottom:8px"><b>【原题】</b>${item.q}</div>
+          <div class="callout amber" style="margin:6px 0; padding:8px 12px"><b>💡 1句话秒杀思路：</b>${item.key}</div>
+          <div class="exam-ans ${quizMode ? 'hidden' : ''}" id="${aid}">
+            <div style="font-weight:800; color:var(--green); margin-bottom:6px">✅ 考场精简满分答案</div>
+            <div>${item.ans}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ==================== 8. Init All Interactive Modules ====================
+updateProgress();
+renderTodos();
+calcMaster();
+renderIns();
+renderMerge();
+renderBin();
+renderBF();
+kpInitData(); kpRender();
+renderKad();
+switchTspDP('23');
+loadAct('23');
+lptReset();
+switchTree('23');
+calcCoin();
+renderExams();
+</script>
+</body>
+</html>
