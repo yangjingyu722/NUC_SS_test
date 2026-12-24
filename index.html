@@ -508,8 +508,8 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
 <section id="sec-home" class="section active">
   <div class="sec-header">
     <div>
-      <div class="sec-title">🔥 零基础考前急救战略图</div>
-      <div class="sec-subtitle">别慌！这门课历年题型高度固定，抓住下面 6 个套路，零基础也能冲 85+！</div>
+      <div class="sec-title">🔥 零基础考前急救战略图 <span class="tag tag-green">12份PPT全案例覆盖 + 21/22/23真题全解</span></div>
+      <div class="sec-subtitle">别慌！所有 PPT 案例和 3 年真题全浓缩在这里，抓重点、玩动画、背模板，零基础冲 85+！</div>
     </div>
     <button class="master-btn" data-m="sec-home" onclick="toggleMaster('sec-home')">⬜ 标记本节已看懂</button>
   </div>
@@ -767,12 +767,13 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
 
   <!-- Interactive Sorting & Binary Search Lab -->
   <div class="card">
-    <div class="card-title">🎮 交互演练：23级插入排序 / 21级归并排序 & 折半查找</div>
+    <div class="card-title">🎮 交互演练：排序 / 查找 / BF / 快排 Partition（5合1步进）</div>
     <div class="pill-tabs" id="sortTabs">
-      <button class="pill-tab active" onclick="switchSortLab('ins')">① 23级原题：插入排序前6轮</button>
-      <button class="pill-tab" onclick="switchSortLab('merge')">② 21级原题：归并排序4趟</button>
-      <button class="pill-tab" onclick="switchSortLab('bin')">③ 21级原题：折半查找数字2</button>
-      <button class="pill-tab" onclick="switchSortLab('bf')">④ 21级原题：BF串匹配</button>
+      <button class="pill-tab active" onclick="switchSortLab('ins')">① 23级：插入排序前6轮</button>
+      <button class="pill-tab" onclick="switchSortLab('merge')">② 21级：归并排序4趟</button>
+      <button class="pill-tab" onclick="switchSortLab('bin')">③ 21级：折半查找2</button>
+      <button class="pill-tab" onclick="switchSortLab('bf')">④ 21级：BF串匹配</button>
+      <button class="pill-tab" onclick="switchSortLab('qs')">⑤ 快排PPT：Partition划分</button>
     </div>
 
     <!-- Panel 1: Insertion Sort (23 Exam) -->
@@ -827,21 +828,61 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
       <div id="bfVis" style="margin:12px 0; font-family:var(--mono); font-size:15px;"></div>
       <div class="step-log" id="bfLog"></div>
     </div>
+
+    <!-- Panel 5: QuickSort Partition (PPT) -->
+    <div id="lab-qs" style="display:none">
+      <div class="btn-row">
+        <button class="btn primary" onclick="qsStep()">▶ 下一步扫描</button>
+        <button class="btn green" onclick="qsAll()">⚡ 一键完成本趟划分</button>
+        <button class="btn" onclick="qsReset()">重置</button>
+        <span class="tag tag-purple">Lomuto Partition：选尾元素 4 为主元 pivot</span>
+      </div>
+      <div class="arr-row" id="qsArr" style="margin-top:20px;"></div>
+      <div class="step-log" id="qsLog"></div>
+      <div class="callout purple" style="margin-top:8px">
+        <b>快排 PPT 必背考点：</b>① <code>Partition</code> 单趟耗时 <code>Θ(n)</code>；② <b>最坏 O(n²)</b>（数组已有序且选首/尾作主元，每次划成 0 和 n-1）；③ <b>随机化快排</b>随机选主元与尾交换，期望复杂度 <b><code>O(n log n)</code></b>！
+      </div>
+    </div>
   </div>
 
   <!-- BF + Chicken quick cards -->
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">🔎 BF 串匹配速背模板 <span class="tag tag-blue">21级二.2原题</span></div>
-      <p style="font-size:13.5px"><b>属于蛮力法吗？</b><b>属于！</b>（逐位试探、失配就回溯）</p>
-      <p style="font-size:13.5px; margin:6px 0"><b>3步口诀：</b>① <code>index=0, i=0, j=0</code>；② 若 <code>S[i]==T[j]</code> 则双双右移；③ 否则 <code>index++</code>，<b>主串回溯 <code>i=index</code>，模式串归零 <code>j=0</code></b>！直到匹配成功返回 <code>index</code>。</p>
-      <div class="formula">时间复杂度：最好 O(m)，最坏 O(m·n)</div>
+      <div class="card-title">🔎 BF 串匹配 & KMP 核心对比 <span class="tag tag-blue">21级二.2 + 第3章PPT</span></div>
+      <p style="font-size:13.5px"><b>BF 属于蛮力法吗？</b><b>属于！</b>失配就 <code>index++</code>，主串指针 <code>i=index</code> 回溯，<code>j=0</code>，最坏 <code>O(mn)</code>。</p>
+      <p style="font-size:13.5px; margin:6px 0"><b>KMP 优化核心：</b>预处理模式串 <code>next[]</code>（最长相等前后缀长度），失配时<b>主串指针 i 永不回溯</b>，仅 <code>j = next[j]</code>，线性 <b><code>O(m+n)</code></b>！</p>
     </div>
     <div class="card">
       <div class="card-title">🐔 百钱买百鸡速背模板 <span class="tag tag-amber">23级五题 + 第3章PPT</span></div>
       <p style="font-size:13.5px">方程：<code>x+y+z=100</code>，<code>5x+3y+z/3=100</code> ⇒ 消元得 <code>7x+4y=100</code></p>
-      <div class="formula">x=0,4,8,12 ⇒ 四组解：<br>(0,25,75) | (4,18,78) | (8,11,81) | (12,4,84)</div>
-      <p style="font-size:12.5px; color:var(--muted)">优化前双循环 O(n²)，消元单循环枚举 x ∈ [0, 14] 仅 <b>Θ(n)</b>！</p>
+      <div class="formula">x=0,4,8,12 ⇒ 四组解：(0,25,75) | (4,18,78) | (8,11,81) | (12,4,84)</div>
+      <p style="font-size:12.5px; color:var(--muted)">消元单循环枚举 x ∈ [0, 14] 仅 <b>Θ(n)</b>！</p>
+    </div>
+  </div>
+
+  <!-- Remaining Brute Force & D&C PPT examples -->
+  <div class="card">
+    <div class="card-title">📚 蛮力法 & 分治法 PPT 其余全部例题速通卡 <span class="tag tag-cyan">防冷门新题</span></div>
+    <div class="grid-2">
+      <div class="callout" style="margin:0">
+        <b>🔢 连续整数检测 GCD(m, n) vs 欧几里得法（第3章PPT）</b><br>
+        <small><b>蛮力法：</b>从 <code>t = min(m,n)</code> 往下逐个试，能同时整除 m 和 n 即停，最坏 <code>O(min(m,n))</code>。<br>
+        <b>例：</b><code>GCD(60,24)</code> 试 24→23→…→<b>12</b>（试13次）；欧几里得法 <code>(60,24)→(24,12)→(12,0)</code> 仅 2 次，<code>O(log n)</code>！</small>
+      </div>
+      <div class="callout green" style="margin:0">
+        <b>🔍 顺序查找 & 哈密顿回路穷举（第3章PPT）</b><br>
+        <small><b>顺序查找：</b>从头扫到尾比 <code>r[i]==k</code>，最好 O(1)，平均/最坏 <code>O(n)</code>（加哨兵省去越界判断）。<br>
+        <b>哈密顿回路：</b>枚举所有顶点排列共 <code>(n-1)!</code> 种，依次检查相邻点间及首尾间是否都有边，复杂度 <code>O(n!)</code>。</small>
+      </div>
+      <div class="callout amber" style="margin:0">
+        <b>🏆 竞技淘汰赛冠军问题（分治算法-2 PPT）</b><br>
+        <small><code>n = 2^k</code> 名选手两两配对，胜者晋级：第 1 轮 <code>n/2</code> 场，第 2 轮 <code>n/4</code> 场… 总比赛数 <code>n/2 + n/4 + … + 1 = <b>n - 1</b></code> 场，时间 <code>Θ(n)</code>，递推 <code>T(n) = T(n/2) + n/2</code>。</small>
+      </div>
+      <div class="callout purple" style="margin:0">
+        <b>✂️ 分治法求最大子数组（分治算法-2 PPT）</b><br>
+        <small>从 <code>mid</code> 一分为二，最大子数组必在 3 处之一：① <b>纯左半</b>；② <b>纯右半</b>；③ <b>跨越 mid</b>（从 mid 向左扫最大 + 向右扫最大，耗时 <code>Θ(n)</code>）。<br>
+        <b>例：</b><code>[-2,1,-3,4 | -1,2,1,-5]</code> ⇒ 左最大=4，右最大=3，跨中点=<code>4+(-1+2+1)=<b>6</b></code>！递推 <code>T(n)=2T(n/2)+Θ(n)=Θ(n log n)</code>。</small>
+      </div>
     </div>
   </div>
 </section>
@@ -922,21 +963,75 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
     <div class="callout green" id="tspSummary" style="margin-top:10px"></div>
   </div>
 
-  <!-- Quick Formula Sheet for other DP PPT topics -->
+  <!-- Interactive 4-in-1 PPT DP Examples -->
   <div class="card">
-    <div class="card-title">📚 PPT 其他动态规划高频考点速查卡片（防冷门！）</div>
-    <div class="grid-3">
-      <div class="callout" style="margin:0">
-        <b>🛣️ 多段图最短路径（手写笔记第8页）</b><br>
-        <small>从起点到终点按段推进：<code>cost[j] = min{ cost[i] + c[i][j] }</code>，记录前驱 <code>path[j] = i</code>，最后沿 <code>path</code> 回溯输出路径。时间 <code>O(|V|+|E|)</code>。</small>
+    <div class="card-title">🎮 交互演练 4：PPT 全部经典 DP 案例 4合1（LCS / 数塔 / 多段图 / 编辑距离&矩阵链）</div>
+    <div class="pill-tabs" id="dpExtraTabs">
+      <button class="pill-tab active" onclick="switchDpExtra('lcs')">① 最长公共子序列 LCS & 子串</button>
+      <button class="pill-tab" onclick="switchDpExtra('tower')">② 5层数塔（PPT原例）</button>
+      <button class="pill-tab" onclick="switchDpExtra('stage')">③ 多段图最短路（笔记原例）</button>
+      <button class="pill-tab" onclick="switchDpExtra('edmc')">④ 编辑距离 & 矩阵链乘法</button>
+    </div>
+
+    <!-- DP Extra 1: LCS -->
+    <div id="dpex-lcs">
+      <p style="font-size:13.2px; color:var(--muted)">
+        <b>口诀：</b>字符相等抄左上角 <b>+1</b>（<code>dp[i-1][j-1]+1</code>）；不等时：<b>子序列</b>取上/左较大值，<b>子串（必须连续）</b>直接清零 <code>0</code>！
+      </p>
+      <div class="btn-row">
+        <button class="btn sm primary" onclick="lcsSwitch('subseq')" id="lcsModeSeq">最长公共子序列 LCS (答案=4)</button>
+        <button class="btn sm" onclick="lcsSwitch('substr')" id="lcsModeStr">对比：最长公共子串 (答案=2)</button>
+        <span class="tag tag-purple">X = "ABCBDAB"，Y = "BDCABA"</span>
       </div>
-      <div class="callout purple" style="margin:0">
-        <b>🧬 最长公共子序列 LCS</b><br>
-        <small>末尾相等：<code>dp[i][j] = dp[i-1][j-1] + 1</code>；<br>末尾不等：<code>max(dp[i-1][j], dp[i][j-1])</code>。<br>时间 <code>O(mn)</code>（注意子序列可不连续，子串必须连续）。</small>
+      <div id="lcsTableWrap" style="overflow-x:auto"></div>
+      <div class="callout green" id="lcsLog" style="margin-top:8px"></div>
+    </div>
+
+    <!-- DP Extra 2: Number Tower (PPT exact example) -->
+    <div id="dpex-tower" style="display:none">
+      <p style="font-size:13.2px; color:var(--muted)">
+        <b>PPT 5层数塔原例：</b>自底向上逐层加 <code>A[i][j] = d[i][j] + max(A[i+1][j], A[i+1][j+1])</code>，一步步看底层怎么往上冒泡出最大值 <b>60</b>！
+      </p>
+      <div class="btn-row">
+        <button class="btn sm primary" onclick="towerStep()">▶ 自底向上推算下一层</button>
+        <button class="btn sm green" onclick="towerAll()">⚡ 一键算出最优路径</button>
+        <button class="btn sm" onclick="towerReset()">重置</button>
+        <span id="towerBadge" class="tag tag-amber">当前：原始数塔</span>
       </div>
-      <div class="callout amber" style="margin:0">
-        <b>🔺 数塔 / 编辑距离</b><br>
-        <small><b>数塔：</b>自底向上 <code>d[i][j] = a[i][j] + max(d[i+1][j], d[i+1][j+1])</code>。<br><b>编辑距离：</b>增/删/改三种操作取 min + 1。</small>
+      <div class="svg-box" id="towerSvg"></div>
+      <div class="step-log" id="towerLog"></div>
+    </div>
+
+    <!-- DP Extra 3: Multi-stage Graph (Handwritten Notes Page 8) -->
+    <div id="dpex-stage" style="display:none">
+      <p style="font-size:13.2px; color:var(--muted)">
+        <b>手写笔记第 8 页原例：</b>按段顺序更新 <code>cost[j] = min(cost[i] + c[i][j])</code> 并记前驱 <code>path[j] = i</code>，时间 <code>O(|V|+|E|)</code>！
+      </p>
+      <div class="btn-row">
+        <button class="btn sm primary" onclick="stageStep()">▶ 推进下一段</button>
+        <button class="btn sm green" onclick="stageAll()">⚡ 一键回溯最短路</button>
+        <button class="btn sm" onclick="stageReset()">重置</button>
+        <span id="stageBadge" class="tag tag-blue">起点 cost[0] = 0</span>
+      </div>
+      <div class="svg-box" id="stageSvg"></div>
+      <div class="step-log" id="stageLog"></div>
+    </div>
+
+    <!-- DP Extra 4: Edit Distance & Matrix Chain -->
+    <div id="dpex-edmc" style="display:none">
+      <div class="grid-2">
+        <div class="callout" style="margin:0">
+          <b>✏️ 编辑距离（PPT原例：kitten → sitting）</b><br>
+          <div class="formula" style="font-size:12px">s1[i]==s2[j] ⇒ dp[i-1][j-1]<br>不等 ⇒ 1 + min(删 dp[i-1][j], 增 dp[i][j-1], 改 dp[i-1][j-1])</div>
+          <small><b>演示（最少 3 步）：</b><code><b>k</b>itten</code> →(改 k→s) <code>sitt<b>e</b>n</code> →(改 e→i) <code>sittin</code> →(增 g) <code>sittin<b>g</b></code>！时间复杂度 <b><code>O(mn)</code></b>。</small>
+        </div>
+        <div class="callout purple" style="margin:0">
+          <b>🔗 矩阵链乘法（区间 DP · PPT原例）</b><br>
+          <div class="formula" style="font-size:12px">m[i][j] = min_{i≤k&lt;j} { m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j] }</div>
+          <small><b>4 矩阵实例：</b>维度 <code>p = [30, 35, 15, 5, 10]</code>（U₁:30×35, U₂:35×15, U₃:15×5, U₄:5×10）。<br>
+          按长度 2→3→4 填表：<code>m[1][2]=15750, m[2][3]=2625, m[3][4]=750</code> → <code>m[1][3]=7875 (k=1)</code> → <b><code>m[1][4] = 9375 (k=3)</code></b>！<br>
+          最优括号：<b><code>((U₁(U₂U₃))U₄)</code></b>（比盲算省一半多！时间 <code>O(n³)</code>）。</small>
+        </div>
       </div>
     </div>
   </div>
@@ -986,25 +1081,81 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
     <div class="step-log" id="lptLog"></div>
   </div>
 
-  <!-- Other Greedy PPT Topics -->
+  <!-- Interactive 4-in-1 Greedy PPT Cases -->
   <div class="card">
-    <div class="card-title">⚡ 贪心 PPT 全家桶速记（第8章 + 典型案例）</div>
-    <div class="grid-2">
-      <div class="callout green" style="margin:0">
-        <b>🎒 部分背包（可切分） vs 0-1背包</b><br>
-        <small>部分背包按<b>单位价值 <code>v/w</code> 降序</b>装满即可得最优解，<code>O(n log n)</code>。<br>（0-1背包不能切，贪心不一定最优，必须用 DP/回溯/分支限界！）</small>
+    <div class="card-title">🎮 交互演练 3：PPT 贪心全部经典案例 4合1（部分背包 / 霍夫曼 / Prim&Kruskal / 装载&着色）</div>
+    <div class="pill-tabs" id="greedyExtraTabs">
+      <button class="pill-tab active" onclick="switchGreedyExtra('frac')">① 部分背包（PPT 800ml调饮）</button>
+      <button class="pill-tab" onclick="switchGreedyExtra('huff')">② 霍夫曼编码动态建树</button>
+      <button class="pill-tab" onclick="switchGreedyExtra('mst')">③ 最小生成树 Prim vs Kruskal</button>
+      <button class="pill-tab" onclick="switchGreedyExtra('load')">④ 最优装载 & 图着色 & TSP贪心</button>
+    </div>
+
+    <!-- Greedy 1: Fractional Knapsack (PPT 800ml drink mixing) -->
+    <div id="gex-frac">
+      <p style="font-size:13.2px; color:var(--muted)">
+        <b>PPT 调饮比赛原例：</b>800 ml 杯子，先算<b>单价(元/ml)降序</b>：橙汁(0.18) &gt; 苹果汁(0.16) &gt; 西瓜汁(0.15) &gt; 苏打水(0.10) &gt; 汽水(0.04)，能装全装，最后装不下的切分装满！
+      </p>
+      <div class="btn-row">
+        <button class="btn sm primary" onclick="fracStep()">▶ 倒入下一种饮料</button>
+        <button class="btn sm green" onclick="fracAll()">⚡ 一键装满 800ml</button>
+        <button class="btn sm" onclick="fracReset()">清空杯子</button>
+        <span id="fracBadge" class="tag tag-green">已装 0 / 800 ml | 价值 0 元</span>
       </div>
-      <div class="callout purple" style="margin:0">
-        <b>🌳 霍夫曼编码 (Huffman)</b><br>
-        <small>每次挑<b>频率最小的两个节点</b>合并成新树（权重相加），重复 <code>n-1</code> 次；左0右1得最优前缀码（无二义性），<code>O(n log n)</code>。</small>
+      <div id="fracVis" style="margin:10px 0"></div>
+      <div class="step-log" id="fracLog"></div>
+    </div>
+
+    <!-- Greedy 2: Huffman Coding -->
+    <div id="gex-huff" style="display:none">
+      <p style="font-size:13.2px; color:var(--muted)">
+        <b>霍夫曼建树口诀：</b>每次从森林里挑<b>权重最小的两个节点</b>合并成新节点（左0右1），重复 <code>n-1</code> 次，频率越高的编码越短！
+      </p>
+      <div class="btn-row">
+        <button class="btn sm primary" onclick="huffStep()">▶ 合并最小两节点</button>
+        <button class="btn sm green" onclick="huffAll()">⚡ 一键建完并生成编码</button>
+        <button class="btn sm" onclick="huffReset()">重置</button>
+        <span id="huffBadge" class="tag tag-purple">6个字符：A:5, B:9, C:12, D:13, E:16, F:45</span>
       </div>
-      <div class="callout" style="margin:0">
-        <b>🌐 最小生成树 MST (Prim / Kruskal)</b><br>
-        <small><b>Prim（加点法）：</b>从已选点集 U 挑连向外部的最短边，适合稠密图 <code>O(n²)</code>。<br><b>Kruskal（加边法）：</b>所有边升序排序，不形成环就加入，适合稀疏图 <code>O(E log E)</code>。</small>
+      <div id="huffVis" class="svg-box" style="margin:10px 0"></div>
+      <div class="step-log" id="huffLog"></div>
+    </div>
+
+    <!-- Greedy 3: MST Prim vs Kruskal -->
+    <div id="gex-mst" style="display:none">
+      <div class="btn-row">
+        <button class="btn sm primary" id="mstModePrim" onclick="mstSetMode('prim')">Prim 算法（加点法 O(n²)）</button>
+        <button class="btn sm" id="mstModeKrus" onclick="mstSetMode('kruskal')">Kruskal 算法（加边法 O(E log E)）</button>
+        <button class="btn sm green" onclick="mstStep()">▶ 选下一条最小边</button>
+        <button class="btn sm" onclick="mstReset()">重置</button>
       </div>
-      <div class="callout amber" style="margin:0">
-        <b>🎨 图着色 & TSP 贪心近似</b><br>
-        <small><b>图着色：</b>用一种颜色尽可能涂完不相邻的点，再换下一种颜色。<br><b>TSP最近邻：</b>每次去未访问的最近城市 <code>O(n²)</code>，<b>最短链接：</b>每次选不构成环/分枝的最短边。</small>
+      <div class="grid-2" style="align-items:center">
+        <div class="svg-box" id="mstSvg"></div>
+        <div class="step-log" id="mstLog" style="margin:0; min-height:160px"></div>
+      </div>
+    </div>
+
+    <!-- Greedy 4: Optimal Loading + Graph Coloring + TSP Greedy -->
+    <div id="gex-load" style="display:none">
+      <div class="grid-3">
+        <div class="callout green" style="margin:0">
+          <b>🚢 最优装载问题（chap05 PPT）</b><br>
+          <small><b>目标：</b>船载重 C，装入<b>件数最多</b>的集装箱。<br>
+          <b>贪心策略：</b>按重量 <code>wᵢ</code> <b>从小到大排序</b>，轻的先装，<code>O(n log n)</code>！<br>
+          <b>例：</b>C=10，箱重 <code>{4,2,7,3,5}</code> ⇒ 排 <code>2,3,4,5,7</code> ⇒ 装 <b>2+3+4=9 (3件最优)</b>。</small>
+        </div>
+        <div class="callout amber" style="margin:0">
+          <b>🎨 图着色问题（第8章 PPT）</b><br>
+          <small><b>目标：</b>相邻点不同色，用最少颜色 k。<br>
+          <b>贪心策略：</b>拿颜色 1 从顶点 0 扫到 n-1，凡不与已涂色1的点相邻的全涂 1；再拿颜色 2 涂剩下点，直至涂完。<br>
+          <b>注意：</b>贪心不总得最小色数（如 PPT 2n 顶点双排反例会涂出 n 色而实际仅需 2 色）。</small>
+        </div>
+        <div class="callout" style="margin:0">
+          <b>🧭 TSP 贪心近似（第8章+笔记）</b><br>
+          <small><b>① 最近邻点：</b>每次去未访问最近城市，<code>O(n²)</code>；<br>
+          <b>② 最短链接：</b>按边升序挑不构成环且不使顶点度 &gt; 2 的最短边，排序 <code>O(E log E)</code>。<br>
+          <b>用途：</b>常用作分支限界法的初始上界 <b>UB</b>！</small>
+        </div>
       </div>
     </div>
   </div>
@@ -1073,9 +1224,28 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
         <li><b>欧拉回路（七桥问题）：</b>连通图能一笔画回起点 ⇔ <b>所有顶点度数均为偶数</b>（七桥4个奇点，无解）。</li>
         <li><b>树的性质：</b>连通无环图，<code>|V|</code> 个顶点必有 <code>|V| - 1</code> 条边。</li>
         <li><b>存储对比：</b>邻接矩阵空间 <code>O(V²)</code>（查边 O(1)）；邻接表空间 <code>O(V+E)</code>（适合稀疏图）。</li>
-        <li><b>BFS（队列）：</b>按层扩散，可求<b>无权图最短路径</b>，时间 <code>O(V+E)</code>。</li>
-        <li><b>DFS（栈/递归）：</b>一条路走到底回溯，用于连通分量、环检测、拓扑排序，时间 <code>O(V+E)</code>。</li>
+        <li><b>强连通分量 (SCC)：</b>有向图内任意两点互相可达的极大子图；<b>Kosaraju 口诀：</b>原图 DFS 按完成时间逆序 → 边全部反向 → 再 DFS 即得每个 SCC，<code>O(V+E)</code>！</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- Interactive Graph Basics: BFS / DFS / Topological Sort -->
+  <div class="card">
+    <div class="card-title">🎮 交互演练：图基础篇 3合1（BFS 队列 / DFS 深度 / 拓扑排序穿衣例）</div>
+    <div class="pill-tabs" id="graphTabs">
+      <button class="pill-tab active" onclick="switchGraphLab('bfs')">① BFS 广度优先（队列·无权最短路）</button>
+      <button class="pill-tab" onclick="switchGraphLab('dfs')">② DFS 深度优先（递归/栈）</button>
+      <button class="pill-tab" onclick="switchGraphLab('topo')">③ 拓扑排序（PPT穿衣原例·判环）</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn sm primary" onclick="graphStep()">▶ 下一步</button>
+      <button class="btn sm green" onclick="graphAll()">⚡ 一键跑完</button>
+      <button class="btn sm" onclick="graphReset()">重置</button>
+      <span id="graphBadge" class="tag tag-blue">准备就绪</span>
+    </div>
+    <div class="grid-2" style="align-items:center">
+      <div class="svg-box" id="graphSvg"></div>
+      <div class="step-log" id="graphLog" style="margin:0; min-height:170px"></div>
     </div>
   </div>
 </section>
@@ -1218,13 +1388,13 @@ function calcMaster() {
   `;
 }
 
-// ==================== 3. Sorting / Binary Search / BF Labs ====================
+// ==================== 3. Sorting / Binary Search / BF / QuickSort Labs ====================
 function switchSortLab(which) {
-  ['ins','merge','bin','bf'].forEach(k => {
+  ['ins','merge','bin','bf','qs'].forEach(k => {
     document.getElementById('lab-' + k).style.display = k === which ? 'block' : 'none';
   });
   const btns = document.querySelectorAll('#sortTabs .pill-tab');
-  const map = {ins:0, merge:1, bin:2, bf:3};
+  const map = {ins:0, merge:1, bin:2, bf:3, qs:4};
   btns.forEach((b, i) => b.classList.toggle('active', i === map[which]));
 }
 
@@ -2171,7 +2341,389 @@ function renderExams() {
   }).join('');
 }
 
-// ==================== 8. Init All Interactive Modules ====================
+// ==================== 8. Extra PPT Interactive Labs ====================
+// 8.1 QuickSort Lomuto Partition
+const QS_INIT = [2, 8, 7, 1, 3, 5, 6, 4];
+const QS_STEPS = (() => {
+  let a = QS_INIT.slice(), pivot = a[a.length - 1], i = -1;
+  const st = [{ arr: a.slice(), i: -1, j: -1, done: false, msg: '初始数组 [2, 8, 7, 1, 3, 5, 6, 4]，选尾元素 <b>4</b> 为主元 pivot。小于区指针 i = -1，扫描指针 j 从 0 开始。' }];
+  for (let j = 0; j < a.length - 1; j++) {
+    if (a[j] <= pivot) {
+      i++;
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      st.push({ arr: a.slice(), i, j, done: false, msg: `j=${j} (值=${a[i]} ≤ 4)：小于区右扩 i=${i}，交换 A[${i}] 与 A[${j}] ⇒ 绿色都是 ≤ 4 的元素！` });
+    } else {
+      st.push({ arr: a.slice(), i, j, done: false, msg: `j=${j} (值=${a[j]} > 4)：比主元大，不动！继续右移 j。` });
+    }
+  }
+  const pos = i + 1;
+  const t = a[pos]; a[pos] = a[a.length - 1]; a[a.length - 1] = t;
+  st.push({ arr: a.slice(), i: pos, j: pos, done: true, msg: `🎉 扫描结束！把主元 <b>4</b> 换到下标 <b>${pos}</b>：左边 [2,1,3] 全 ≤ 4，右边 [7,5,6,8] 全 > 4！本趟 Partition 完成（Θ(n)）。` });
+  return st;
+})();
+let qsIdx = 0;
+function renderQs() {
+  const s = QS_STEPS[qsIdx];
+  document.getElementById('qsArr').innerHTML = s.arr.map((v, idx) => {
+    let cls = '';
+    if (s.done) cls = idx === s.i ? 'found' : (idx < s.i ? 'sorted' : 'active');
+    else {
+      if (idx === s.arr.length - 1) cls = 'key';
+      else if (idx <= s.i) cls = 'sorted';
+      else if (idx === s.j) cls = 'active';
+    }
+    const tag = (!s.done && idx === s.arr.length - 1) ? 'P' : (idx === s.i && !s.done ? 'i' : (idx === s.j && !s.done ? 'j' : idx));
+    return `<div class="arr-box ${cls}"><span class="idx">${tag}</span>${v}</div>`;
+  }).join('');
+  document.getElementById('qsLog').innerHTML = s.msg;
+}
+function qsStep() { if (qsIdx < QS_STEPS.length - 1) qsIdx++; renderQs(); }
+function qsAll() { qsIdx = QS_STEPS.length - 1; renderQs(); }
+function qsReset() { qsIdx = 0; renderQs(); }
+
+// 8.2 DP Extra Tabs (LCS / Tower / Multi-stage / EditDist+MatrixChain)
+function switchDpExtra(k) {
+  ['lcs','tower','stage','edmc'].forEach(x => document.getElementById('dpex-'+x).style.display = x === k ? 'block' : 'none');
+  const map = {lcs:0, tower:1, stage:2, edmc:3};
+  document.querySelectorAll('#dpExtraTabs .pill-tab').forEach((b, i) => b.classList.toggle('active', i === map[k]));
+}
+
+// 8.2a LCS vs Longest Common Substring
+function lcsSwitch(mode) {
+  document.getElementById('lcsModeSeq').classList.toggle('primary', mode === 'subseq');
+  document.getElementById('lcsModeStr').classList.toggle('primary', mode === 'substr');
+  const X = 'ABCBDAB', Y = 'BDCABA', m = X.length, n = Y.length;
+  const dp = Array.from({length: m+1}, () => Array(n+1).fill(0));
+  let maxVal = 0, maxPos = [0, 0];
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      if (X[i-1] === Y[j-1]) {
+        dp[i][j] = dp[i-1][j-1] + 1;
+        if (dp[i][j] > maxVal) { maxVal = dp[i][j]; maxPos = [i, j]; }
+      } else {
+        dp[i][j] = mode === 'subseq' ? Math.max(dp[i-1][j], dp[i][j-1]) : 0;
+      }
+    }
+  }
+  const winCells = new Set();
+  let ansStr = '';
+  if (mode === 'subseq') {
+    let i = m, j = n;
+    while (i > 0 && j > 0) {
+      if (X[i-1] === Y[j-1]) { winCells.add(`${i},${j}`); ansStr = X[i-1] + ansStr; i--; j--; }
+      else if (dp[i-1][j] >= dp[i][j-1]) i--;
+      else j--;
+    }
+  } else {
+    let [i, j] = maxPos;
+    while (i > 0 && j > 0 && dp[i][j] > 0) { winCells.add(`${i},${j}`); ansStr = X[i-1] + ansStr; i--; j--; }
+  }
+  let html = '<table class="nice"><thead><tr><th>X \\ Y</th><th>∅</th>';
+  for (let j = 0; j < n; j++) html += `<th>${Y[j]}</th>`;
+  html += '</tr></thead><tbody>';
+  for (let i = 0; i <= m; i++) {
+    html += `<tr><th>${i === 0 ? '∅' : X[i-1]}</th>`;
+    for (let j = 0; j <= n; j++) {
+      const cls = winCells.has(`${i},${j}`) ? 'cell-win' : (i>0 && j>0 && X[i-1]===Y[j-1] ? 'cell-src' : '');
+      html += `<td class="${cls}">${dp[i][j]}</td>`;
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById('lcsTableWrap').innerHTML = html;
+  document.getElementById('lcsLog').innerHTML = mode === 'subseq'
+    ? `✅ <b>最长公共子序列 LCS = "${ansStr}"（长度 ${dp[m][n]}）</b>。绿格为字符匹配并向左上回溯的位置（可跳格不连续），复杂度 <code>O(mn)</code>。`
+    : `✅ <b>最长公共子串 = "${ansStr}"（长度 ${maxVal}）</b>。注意一旦字符不等必须<b>清零 0</b>（不能继承上/左），只能沿主对角线连续延伸！`;
+}
+
+// 8.2b 5-Layer Number Tower (PPT Exact Example)
+const TWR_RAW = [[8],[12,15],[3,9,6],[8,10,5,12],[16,4,18,10,9]];
+const TWR_DP  = [[60],[49,52],[31,37,29],[24,28,23,22],[16,4,18,10,9]];
+const TWR_PATH = new Set(['0,0','1,1','2,1','3,1','4,2']);
+let twrLayer = 4; // 4 means only bottom layer initialized, goes down to 0
+function renderTower() {
+  const showPath = twrLayer === 0;
+  let svg = '<svg viewBox="0 0 460 250" width="440" height="240">';
+  const pos = (r, c) => [230 + (c - r/2) * 76, 30 + r * 48];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c <= r; c++) {
+      const [x1, y1] = pos(r, c);
+      [[r+1, c], [r+1, c+1]].forEach(([nr, nc]) => {
+        const [x2, y2] = pos(nr, nc);
+        const onP = showPath && TWR_PATH.has(`${r},${c}`) && TWR_PATH.has(`${nr},${nc}`);
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${onP ? '#059669' : '#cbd5e1'}" stroke-width="${onP ? 3.5 : 1.5}"/>`;
+      });
+    }
+  }
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c <= r; c++) {
+      const [x, y] = pos(r, c);
+      const computed = r >= twrLayer;
+      const isP = showPath && TWR_PATH.has(`${r},${c}`);
+      const fill = isP ? '#d1fae5' : (computed ? '#eff6ff' : '#fff');
+      const stroke = isP ? '#059669' : (computed ? '#2563eb' : '#94a3b8');
+      const txt = computed ? `${TWR_RAW[r][c]}(${TWR_DP[r][c]})` : `${TWR_RAW[r][c]}`;
+      svg += `<rect x="${x-29}" y="${y-16}" width="58" height="32" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      svg += `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${txt}</text>`;
+    }
+  }
+  svg += '</svg>';
+  document.getElementById('towerSvg').innerHTML = svg;
+  document.getElementById('towerBadge').textContent = twrLayer === 4 ? '已初始化底层（第5层）' : (twrLayer === 0 ? '✅ 塔顶算出最大值 60！' : `已自底向上推算至第 ${twrLayer+1} 层`);
+  const logs = [
+    '🎉 <b>推算完成！塔顶最大值 = 60</b>！绿色最优路径：<b>8 → 15 → 9 → 10 → 18 = 60</b>（与 PPT 原例完全一致）。',
+    '第 2 层：<code>12+max(31,37)=49</code>，<code>15+max(37,29)=52</code>。',
+    '第 3 层：<code>3+max(24,28)=31</code>，<code>9+max(28,23)=37</code>，<code>6+max(23,22)=29</code>。',
+    '第 4 层：<code>8+max(16,4)=24</code>，<code>10+max(4,18)=28</code>，<code>5+max(18,10)=23</code>，<code>12+max(10,9)=22</code>。',
+    '初始：括号内为自底向上累计最大和。点击「推算下一层」观察第 4→3→2→1 层如何更新！'
+  ];
+  document.getElementById('towerLog').innerHTML = logs[twrLayer];
+}
+function towerStep() { if (twrLayer > 0) twrLayer--; renderTower(); }
+function towerAll() { twrLayer = 0; renderTower(); }
+function towerReset() { twrLayer = 4; renderTower(); }
+
+// 8.2c Multi-stage Graph (Handwritten Notes Page 8)
+const STG_NODES = [
+  {id:0, x:45, y:95}, {id:1, x:165, y:45}, {id:2, x:165, y:145},
+  {id:3, x:305, y:45}, {id:4, x:305, y:145}, {id:5, x:425, y:95}
+];
+const STG_EDGES = [[0,1,2],[0,2,5],[1,3,3],[1,4,6],[2,3,4],[2,4,2],[3,5,2],[4,5,1]];
+const STG_STEPS = [
+  { stage: 0, cost: [0,'∞','∞','∞','∞','∞'], path: ['—','—','—','—','—','—'], hiEdges: [], msg: '初始化：<code>cost[0] = 0</code>，其余为 ∞。按段依次松弛各边。' },
+  { stage: 1, cost: [0,2,5,'∞','∞','∞'], path: ['—',0,0,'—','—','—'], hiEdges: ['0-1','0-2'], msg: '<b>第 1 段（0→1,2）：</b><code>cost[1] = c(0,1) = 2 (path=0)</code>；<code>cost[2] = c(0,2) = 5 (path=0)</code>。' },
+  { stage: 2, cost: [0,2,5,5,7,'∞'], path: ['—',0,0,1,2,'—'], hiEdges: ['0-1','1-3','0-2','2-4'], msg: '<b>第 2 段（→3,4）：</b><code>cost[3] = min(2+3, 5+4) = <b>5</b> (来自1)</code>；<code>cost[4] = min(2+6, 5+2) = <b>7</b> (来自2)</code>。' },
+  { stage: 3, cost: [0,2,5,5,7,7], path: ['—',0,0,1,2,3], hiEdges: ['0-1','1-3','3-5'], msg: '🎉 <b>第 3 段（→终点5）：</b><code>cost[5] = min(5+2, 7+1) = <b>7</b> (来自3)</code>！沿 path 回溯：<b>0 → 1 → 3 → 5（总长=7）</b>！' }
+];
+let stgIdx = 0;
+function renderStage() {
+  const s = STG_STEPS[stgIdx];
+  let svg = '<svg viewBox="0 0 470 190" width="460" height="185">';
+  STG_EDGES.forEach(([u, v, w]) => {
+    const n1 = STG_NODES[u], n2 = STG_NODES[v];
+    const isHi = s.hiEdges.includes(`${u}-${v}`);
+    const mx = (n1.x + n2.x)/2, my = (n1.y + n2.y)/2 - (u===1&&v===4 ? 10 : (u===2&&v===3 ? -12 : 8));
+    svg += `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${isHi ? '#059669' : '#cbd5e1'}" stroke-width="${isHi ? 3.5 : 1.8}"/>`;
+    svg += `<text x="${mx}" y="${my}" text-anchor="middle" font-size="12" font-weight="800" fill="${isHi ? '#059669' : '#64748b'}">${w}</text>`;
+  });
+  STG_NODES.forEach(n => {
+    const done = s.cost[n.id] !== '∞';
+    svg += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${done ? '#2563eb' : '#475569'}"/>`;
+    svg += `<text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${n.id}</text>`;
+    svg += `<text x="${n.x}" y="${n.y+32}" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="#0f172a">c=${s.cost[n.id]}</text>`;
+  });
+  svg += '</svg>';
+  document.getElementById('stageSvg').innerHTML = svg;
+  document.getElementById('stageBadge').textContent = `阶段 ${stgIdx} / 3`;
+  document.getElementById('stageLog').innerHTML = s.msg;
+}
+function stageStep() { if (stgIdx < STG_STEPS.length - 1) stgIdx++; renderStage(); }
+function stageAll() { stgIdx = STG_STEPS.length - 1; renderStage(); }
+function stageReset() { stgIdx = 0; renderStage(); }
+
+// 8.3 Greedy Extra Tabs (Fractional / Huffman / MST / Loading)
+function switchGreedyExtra(k) {
+  ['frac','huff','mst','load'].forEach(x => document.getElementById('gex-'+x).style.display = x === k ? 'block' : 'none');
+  const map = {frac:0, huff:1, mst:2, load:3};
+  document.querySelectorAll('#greedyExtraTabs .pill-tab').forEach((b, i) => b.classList.toggle('active', i === map[k]));
+}
+
+// 8.3a Fractional Knapsack (PPT 800ml drink mixing)
+const FRAC_ITEMS = [
+  {name:'橙汁', vol:200, price:36, rate:0.18, col:'#f97316'},
+  {name:'苹果汁', vol:100, price:16, rate:0.16, col:'#eab308'},
+  {name:'西瓜汁', vol:300, price:45, rate:0.15, col:'#f43f5e'},
+  {name:'苏打水', vol:600, price:60, rate:0.10, col:'#38bdf8'},
+  {name:'汽水', vol:250, price:10, rate:0.04, col:'#94a3b8'}
+];
+let fracIdx = 0, fracUsed = 0, fracVal = 0, fracPours = [];
+function renderFrac(msg) {
+  let bar = '<div style="height:34px;background:#e2e8f0;border-radius:8px;overflow:hidden;display:flex;border:1.5px solid #94a3b8">';
+  fracPours.forEach(p => {
+    bar += `<div style="width:${(p.take/800*100).toFixed(1)}%;background:${p.col};color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap">${p.name} ${p.take}ml</div>`;
+  });
+  bar += '</div>';
+  let tbl = '<table class="nice" style="margin-top:8px"><thead><tr><th>排序后饮料</th><th>总价(元)</th><th>体积(ml)</th><th>单价(元/ml)</th><th>装入量</th></tr></thead><tbody>';
+  FRAC_ITEMS.forEach((it, idx) => {
+    const p = fracPours[idx];
+    tbl += `<tr><td><b>${it.name}</b></td><td>${it.price}</td><td>${it.vol}</td><td><b>${it.rate.toFixed(2)}</b></td><td class="${p ? 'cell-win' : ''}">${p ? `${p.take}ml (+${p.gain}元)` : '待选'}</td></tr>`;
+  });
+  tbl += '</tbody></table>';
+  document.getElementById('fracVis').innerHTML = bar + tbl;
+  document.getElementById('fracBadge').textContent = `已装 ${fracUsed} / 800 ml | 总价值 ${fracVal} 元`;
+  document.getElementById('fracLog').innerHTML = msg || '点击「倒入下一种饮料」，按单价从高到低装满 800ml 杯子！';
+}
+function fracStep() {
+  if (fracUsed >= 800 || fracIdx >= FRAC_ITEMS.length) return;
+  const it = FRAC_ITEMS[fracIdx++];
+  const rem = 800 - fracUsed;
+  const take = Math.min(rem, it.vol);
+  const gain = Math.round(take * it.rate);
+  fracUsed += take; fracVal += gain;
+  fracPours.push({ name: it.name, take, gain, col: it.col });
+  let msg = take === it.vol
+    ? `全装 <b>${it.name}</b>（${take}ml，+${gain}元），杯子剩余 ${800-fracUsed}ml。`
+    : `🎉 杯子只剩 ${take}ml，<b>切分装入 ${take}/${it.vol} 份${it.name}</b>（+${gain}元）！800ml 满杯最高总价 = <b>${fracVal} 元</b>！`;
+  renderFrac(msg);
+}
+function fracAll() { fracReset(); while (fracUsed < 800 && fracIdx < FRAC_ITEMS.length) fracStep(); }
+function fracReset() { fracIdx = 0; fracUsed = 0; fracVal = 0; fracPours = []; renderFrac(); }
+
+// 8.3b Huffman Coding Interactive
+const HUFF_STEPS = [
+  { forest: ['A:5', 'B:9', 'C:12', 'D:13', 'E:16', 'F:45'], msg: '初始 6 棵单节点树（按频率升序）。每次挑最小的两个合并！' },
+  { forest: ['C:12', 'D:13', '(A+B):14', 'E:16', 'F:45'], msg: '第 1 次合并：最小两项 <b>A(5) + B(9) = 14</b>！放回优先队列。' },
+  { forest: ['(A+B):14', 'E:16', '(C+D):25', 'F:45'], msg: '第 2 次合并：最小两项 <b>C(12) + D(13) = 25</b>！' },
+  { forest: ['(C+D):25', '((A+B)+E):30', 'F:45'], msg: '第 3 次合并：最小两项 <b>14 + E(16) = 30</b>！' },
+  { forest: ['F:45', '(25+30):55'], msg: '第 4 次合并：最小两项 <b>25 + 30 = 55</b>！' },
+  { forest: ['Root:100'], msg: '🎉 第 5 次合并：<b>F(45) + 55 = 100</b> 建树完成！左0右1编码 ⇒ <code>F:0, C:100, D:101, A:1100, B:1101, E:111</code>，带权路径长 <b>WPL = 224</b>（总长最短且无前缀歧义）！' }
+];
+let huffIdx = 0;
+function renderHuff() {
+  const s = HUFF_STEPS[huffIdx];
+  document.getElementById('huffBadge').textContent = `合并进度：${huffIdx} / 5`;
+  let html = '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:8px">';
+  s.forest.forEach((f, idx) => {
+    const hi = huffIdx < 5 && idx < 2;
+    html += `<div style="padding:7px 12px;border-radius:8px;border:2px solid ${hi ? '#d97706' : '#2563eb'};background:${hi ? '#fef3c7' : '#eff6ff'};font-family:var(--mono);font-weight:800;font-size:13px">${f}</div>`;
+  });
+  html += '</div>';
+  if (huffIdx === 5) {
+    html += `<table class="nice"><thead><tr><th>字符</th><th>F</th><th>E</th><th>D</th><th>C</th><th>B</th><th>A</th></tr></thead>
+      <tbody><tr><td><b>频率</b></td><td>45</td><td>16</td><td>13</td><td>12</td><td>9</td><td>5</td></tr>
+      <tr><td><b>霍夫曼码</b></td><td class="cell-win">0</td><td class="cell-hi">111</td><td class="cell-hi">101</td><td class="cell-hi">100</td><td>1101</td><td>1100</td></tr></tbody></table>`;
+  }
+  document.getElementById('huffVis').innerHTML = html;
+  document.getElementById('huffLog').innerHTML = s.msg;
+}
+function huffStep() { if (huffIdx < HUFF_STEPS.length - 1) huffIdx++; renderHuff(); }
+function huffAll() { huffIdx = HUFF_STEPS.length - 1; renderHuff(); }
+function huffReset() { huffIdx = 0; renderHuff(); }
+
+// 8.3c MST Prim vs Kruskal
+const MST_NODES = [{id:'A',x:60,y:45},{id:'B',x:220,y:35},{id:'C',x:300,y:125},{id:'D',x:190,y:175},{id:'E',x:55,y:150}];
+const MST_EDGES = [['A','B',2],['A','E',4],['B','E',3],['B','C',6],['B','D',5],['E','D',7],['C','D',1]];
+const MST_SEQ = {
+  prim: [
+    {e:[], u:['A'], skip:[], msg:'<b>Prim（从 A 出发，加点法）：</b>初始已选点集 U = {A}。每次挑连接 U 和 V-U 的最短边。'},
+    {e:['A-B'], u:['A','B'], skip:[], msg:'第 1 步：A 的邻边中 <b>(A,B)=2</b> 最短 ⇒ 加入 B，U={A,B}。'},
+    {e:['A-B','B-E'], u:['A','B','E'], skip:[], msg:'第 2 步：U 连外部最短边 <b>(B,E)=3</b>（比 A-E=4 短）⇒ 加入 E，U={A,B,E}。'},
+    {e:['A-B','B-E','B-D'], u:['A','B','E','D'], skip:[], msg:'第 3 步：U 连外部最短边 <b>(B,D)=5</b> ⇒ 加入 D，U={A,B,E,D}。'},
+    {e:['A-B','B-E','B-D','C-D'], u:['A','B','E','D','C'], skip:[], msg:'🎉 第 4 步：U 连 C 最短边 <b>(D,C)=1</b> ⇒ 加入 C！MST 完成，总权值 = <b>2+3+5+1 = 11</b>！'}
+  ],
+  kruskal: [
+    {e:[], u:[], skip:[], msg:'<b>Kruskal（加边法）：</b>先将全部 7 条边升序排：<code>(C,D)=1, (A,B)=2, (B,E)=3, (A,E)=4, (B,D)=5, (B,C)=6, (E,D)=7</code>。'},
+    {e:['C-D'], u:['C','D'], skip:[], msg:'第 1 步：选全局最短边 <b>(C,D)=1</b>，不成环 ✅ 加入！'},
+    {e:['C-D','A-B'], u:['A','B','C','D'], skip:[], msg:'第 2 步：选 <b>(A,B)=2</b>，不成环 ✅ 加入！'},
+    {e:['C-D','A-B','B-E'], u:['A','B','C','D','E'], skip:[], msg:'第 3 步：选 <b>(B,E)=3</b>，不成环 ✅ 加入！'},
+    {e:['C-D','A-B','B-E'], u:['A','B','C','D','E'], skip:['A-E'], msg:'第 4 步：考察 <b>(A,E)=4</b> → A 与 E 已连通（A-B-E），<b>形成环 ❌ 跳过！</b>'},
+    {e:['C-D','A-B','B-E','B-D'], u:['A','B','C','D','E'], skip:['A-E'], msg:'🎉 第 5 步：选 <b>(B,D)=5</b>，连接两大连通块且不成环 ✅！已凑齐 n-1=4 条边，总权值 = <b>1+2+3+5 = 11</b>！'}
+  ]
+};
+let mstMode = 'prim', mstIdx = 0;
+function mstSetMode(m) {
+  mstMode = m; mstIdx = 0;
+  document.getElementById('mstModePrim').classList.toggle('primary', m === 'prim');
+  document.getElementById('mstModeKrus').classList.toggle('primary', m === 'kruskal');
+  renderMst();
+}
+function renderMst() {
+  const s = MST_SEQ[mstMode][mstIdx];
+  const nMap = Object.fromEntries(MST_NODES.map(n => [n.id, n]));
+  let svg = '<svg viewBox="0 0 360 210" width="340" height="200">';
+  MST_EDGES.forEach(([a, b, w]) => {
+    const p1 = nMap[a], p2 = nMap[b];
+    const key = `${a}-${b}`, isSel = s.e.includes(key), isSkip = s.skip.includes(key);
+    const col = isSel ? '#059669' : (isSkip ? '#e11d48' : '#cbd5e1');
+    svg += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${col}" stroke-width="${isSel ? 4 : 2}" ${isSkip ? 'stroke-dasharray="5,4"' : ''}/>`;
+    svg += `<text x="${(p1.x+p2.x)/2}" y="${(p1.y+p2.y)/2 - 6}" text-anchor="middle" font-size="12" font-weight="800" fill="${isSel ? '#059669' : (isSkip ? '#e11d48' : '#64748b')}">${w}</text>`;
+  });
+  MST_NODES.forEach(n => {
+    const on = s.u.includes(n.id);
+    svg += `<circle cx="${n.x}" cy="${n.y}" r="16" fill="${on ? '#2563eb' : '#475569'}"/>`;
+    svg += `<text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${n.id}</text>`;
+  });
+  svg += '</svg>';
+  document.getElementById('mstSvg').innerHTML = svg;
+  document.getElementById('mstLog').innerHTML = s.msg;
+}
+function mstStep() { if (mstIdx < MST_SEQ[mstMode].length - 1) mstIdx++; renderMst(); }
+function mstReset() { mstIdx = 0; renderMst(); }
+
+// 8.4 Graph Basics 3-in-1 (BFS / DFS / Topological Sort Dress Example)
+const G_NODES = [{id:0,lbl:'A',x:60,y:95},{id:1,lbl:'B',x:160,y:40},{id:2,lbl:'C',x:160,y:150},{id:3,lbl:'D',x:280,y:40},{id:4,lbl:'E',x:280,y:150},{id:5,lbl:'F',x:370,y:95}];
+const G_EDGES = [[0,1],[0,2],[1,3],[1,4],[2,4],[3,5],[4,5]];
+const TOPO_NODES = [
+  {id:0,lbl:'短裤',x:60,y:45},{id:1,lbl:'长裤',x:165,y:45},{id:2,lbl:'腰带',x:270,y:45},
+  {id:3,lbl:'袜子',x:60,y:145},{id:4,lbl:'鞋',x:185,y:145},
+  {id:5,lbl:'衬衫',x:270,y:145},{id:6,lbl:'外套',x:375,y:95}
+];
+const TOPO_EDGES = [[0,1],[1,2],[1,4],[3,4],[2,6],[5,6]];
+const G_SEQ = {
+  bfs: [
+    {vis:[0], cur:0, q:'[A]', msg:'<b>BFS（队列，求无权最短路）：</b>起点 A 入队，dist[A]=0。'},
+    {vis:[0,1,2], cur:0, q:'[B, C]', msg:'出队 A → 发现邻居 <b>B、C</b> 入队！第 1 层：<code>dist[B]=1, dist[C]=1</code>。'},
+    {vis:[0,1,2,3,4], cur:1, q:'[C, D, E]', msg:'出队 B → 发现邻居 <b>D、E</b> 入队！第 2 层：<code>dist[D]=2, dist[E]=2</code>。'},
+    {vis:[0,1,2,3,4], cur:2, q:'[D, E]', msg:'出队 C → 邻居 E 已访问，跳过。'},
+    {vis:[0,1,2,3,4,5], cur:3, q:'[E, F]', msg:'出队 D → 发现终点 <b>F</b> 入队！第 3 层：<code>dist[F]=3</code>。'},
+    {vis:[0,1,2,3,4,5], cur:5, q:'[]', msg:'🎉 队列为空，BFS 结束！访问序：<b>A → B → C → D → E → F</b>（按层扩散，每点边只走一次，<code>O(V+E)</code>）。'}
+  ],
+  dfs: [
+    {vis:[0], cur:0, q:'栈:[A]', msg:'<b>DFS（栈/递归，一条路走到底）：</b>从 A 出发。'},
+    {vis:[0,1], cur:1, q:'栈:[A, B]', msg:'深入 A 的第一个邻居 <b>B</b>。'},
+    {vis:[0,1,3], cur:3, q:'栈:[A, B, D]', msg:'继续深入 B 的第一个邻居 <b>D</b>。'},
+    {vis:[0,1,3,5], cur:5, q:'栈:[A, B, D, F]', msg:'继续深入到达 <b>F</b>！'},
+    {vis:[0,1,3,5,4], cur:4, q:'栈:[A, B, D, F, E]', msg:'从 F 深入未访问邻居 <b>E</b>。'},
+    {vis:[0,1,3,5,4,2], cur:2, q:'栈:[A, B, D, F, E, C]', msg:'🎉 从 E 深入到达 <b>C</b>，全部 6 点访问完毕！访问序：<b>A → B → D → F → E → C</b>（与 BFS 截然不同！）。'}
+  ],
+  topo: [
+    {vis:[], cur:-1, q:'入度0:[短裤,袜子,衬衫]', msg:'<b>PPT 穿衣拓扑排序（Kahn法）：</b>找所有<b>入度为 0</b>（无前置依赖）的节点入队！'},
+    {vis:[0], cur:0, q:'输出: 短裤', msg:'弹出 <b>短裤</b>，删其出边 ⇒ <b>长裤</b> 入度变为 0 入队！'},
+    {vis:[0,1], cur:1, q:'输出: 短裤→长裤', msg:'弹出 <b>长裤</b>，删出边 ⇒ <b>腰带</b> 入度变为 0！'},
+    {vis:[0,1,3,4], cur:4, q:'输出: …→袜子→鞋', msg:'弹出 <b>袜子</b> ⇒ <b>鞋</b> 入度清零并弹出！'},
+    {vis:[0,1,3,4,2,5,6], cur:6, q:'输出完成(7/7)', msg:'🎉 依次弹出 <b>腰带 → 衬衫 → 外套</b>！所有 7 个点全部输出 ⇒ <b>无环（DAG）</b>！（若最后仍有节点入度 &gt; 0，说明图中有环！）'}
+  ]
+};
+let gMode = 'bfs', gIdx = 0;
+function switchGraphLab(m) {
+  gMode = m; gIdx = 0;
+  const map = {bfs:0, dfs:1, topo:2};
+  document.querySelectorAll('#graphTabs .pill-tab').forEach((b, i) => b.classList.toggle('active', i === map[m]));
+  renderGraph();
+}
+function renderGraph() {
+  const s = G_SEQ[gMode][gIdx];
+  const nodes = gMode === 'topo' ? TOPO_NODES : G_NODES;
+  const edges = gMode === 'topo' ? TOPO_EDGES : G_EDGES;
+  let svg = '<svg viewBox="0 0 430 190" width="420" height="185">';
+  if (gMode === 'topo') {
+    svg += '<defs><marker id="garr" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>';
+  }
+  edges.forEach(([u, v]) => {
+    const n1 = nodes[u], n2 = nodes[v];
+    svg += `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#cbd5e1" stroke-width="2" ${gMode==='topo' ? 'marker-end="url(#garr)"' : ''}/>`;
+  });
+  nodes.forEach(n => {
+    const isCur = n.id === s.cur, isVis = s.vis.includes(n.id);
+    const fill = isCur ? '#d97706' : (isVis ? '#059669' : '#334155');
+    if (gMode === 'topo') {
+      svg += `<rect x="${n.x-24}" y="${n.y-15}" width="48" height="30" rx="7" fill="${fill}"/>`;
+      svg += `<text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">${n.lbl}</text>`;
+    } else {
+      svg += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${fill}"/>`;
+      svg += `<text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${n.lbl}</text>`;
+    }
+  });
+  svg += '</svg>';
+  document.getElementById('graphSvg').innerHTML = svg;
+  document.getElementById('graphBadge').textContent = s.q;
+  document.getElementById('graphLog').innerHTML = s.msg;
+}
+function graphStep() { if (gIdx < G_SEQ[gMode].length - 1) gIdx++; renderGraph(); }
+function graphAll() { gIdx = G_SEQ[gMode].length - 1; renderGraph(); }
+function graphReset() { gIdx = 0; renderGraph(); }
+
+// ==================== 9. Init All Interactive Modules ====================
 updateProgress();
 renderTodos();
 calcMaster();
@@ -2179,13 +2731,21 @@ renderIns();
 renderMerge();
 renderBin();
 renderBF();
+renderQs();
 kpInitData(); kpRender();
 renderKad();
 switchTspDP('23');
+lcsSwitch('subseq');
+renderTower();
+renderStage();
 loadAct('23');
 lptReset();
+fracReset();
+renderHuff();
+mstSetMode('prim');
 switchTree('23');
 calcCoin();
+renderGraph();
 renderExams();
 </script>
 </body>
