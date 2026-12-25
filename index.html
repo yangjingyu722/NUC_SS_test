@@ -689,12 +689,29 @@ body.couplets-hidden .couplet-layer { display: none; }
   50%      { transform: rotate(4deg); }
 }
 
-/* Couplet Toggle Pill (bottom-right) */
-.festive-toggle {
+/* ---- Couplet swap transition & bottom-right controls ---- */
+.couplet-scroll .scroll-body {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.couplet-scroll.swapping .scroll-body {
+  opacity: 0;
+  transform: scaleY(0.86);
+}
+.couplet-scroll.left, .couplet-scroll.right {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.festive-controls {
   position: fixed;
   right: 14px;
   bottom: 14px;
   z-index: 90;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.festive-toggle {
+  position: static;
   background: linear-gradient(135deg, #991b1b, #b91c1c);
   color: #fde047;
   border: 1.5px solid #f5c542;
@@ -710,6 +727,10 @@ body.couplets-hidden .couplet-layer { display: none; }
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(127, 29, 29, 0.45);
 }
+.portal-footer {
+  transition: opacity 0.28s ease;
+}
+.portal-footer.swapping { opacity: 0; }
 
 /* ---- Portal View (Floating Subject Cards) ---- */
 .portal-view {
@@ -1153,17 +1174,17 @@ details.code-fold summary { color: #991b1b; }
     <span class="banner-text">绝不挂科</span>
     <span class="banner-lantern r">🏮</span>
   </div>
-  <div class="couplet-scroll left" title="上联：通宵预习全都会">
+  <div class="couplet-scroll left" id="coupletLeft" title="点击切换下一副对联" onclick="nextCouplet()">
     <div class="scroll-cap"></div>
-    <div class="scroll-body">
+    <div class="scroll-body" id="coupletLeftBody">
       <span>通</span><span>宵</span><span>预</span><span>习</span><span>全</span><span>都</span><span>会</span>
     </div>
     <div class="scroll-cap"></div>
     <div class="scroll-tassel"></div>
   </div>
-  <div class="couplet-scroll right" title="下联：蒙啥对啥不重修">
+  <div class="couplet-scroll right" id="coupletRight" title="点击切换下一副对联" onclick="nextCouplet()">
     <div class="scroll-cap"></div>
-    <div class="scroll-body">
+    <div class="scroll-body" id="coupletRightBody">
       <span>蒙</span><span>啥</span><span>对</span><span>啥</span><span>不</span><span>重</span><span>修</span>
     </div>
     <div class="scroll-cap"></div>
@@ -1171,8 +1192,11 @@ details.code-fold summary { color: #991b1b; }
   </div>
 </div>
 
-<!-- 一键收起/展开对联 -->
-<button class="festive-toggle" id="coupletToggleBtn" onclick="toggleCouplets()">🧧 收起对联</button>
+<!-- 右下角对联控制按钮 -->
+<div class="festive-controls">
+  <button class="festive-toggle" id="coupletSwapBtn" onclick="nextCouplet()" title="每6秒自动轮换，点击立即换一副">🎲 换联 (1/6)</button>
+  <button class="festive-toggle" id="coupletToggleBtn" onclick="toggleCouplets()">🧧 收起对联</button>
+</div>
 
 <!-- ==================== 入口大厅：六科悬浮卡片 ==================== -->
 <section id="portalView" class="portal-view active">
@@ -1232,7 +1256,7 @@ details.code-fold summary { color: #991b1b; }
     </div>
   </div>
 
-  <div class="portal-footer">
+  <div class="portal-footer" id="portalFooter">
     🏮 新年祝福：通宵预习全都会，蒙啥对啥不重修 —— 横批：<b>绝不挂科</b> 🏮
   </div>
 </section>
@@ -4240,10 +4264,71 @@ function openSubject(key, updateHash = true) {
 }
 
 let coupletsHidden = localStorage.getItem('ny_couplets_hidden') === '1';
+const COUPLET_LIST = [
+  ['通宵预习全都会', '蒙啥对啥不重修'],
+  ['咖啡续命头不秃', '老师手松全给过'],
+  ['一夜速通一学期', '考场如有神相助'],
+  ['平时摸鱼全随缘', '考前抱佛全押中'],
+  ['代码零错全通过', '卷面有字全给分'],
+  ['熬夜肝完复习表', '绩点起飞不掉毛']
+];
+let curCoupletIdx = 0;
+let coupletTimer = null;
+
+function renderCouplet(idx, animate = false) {
+  const pair = COUPLET_LIST[idx];
+  const leftEl = document.getElementById('coupletLeft');
+  const rightEl = document.getElementById('coupletRight');
+  const leftBody = document.getElementById('coupletLeftBody');
+  const rightBody = document.getElementById('coupletRightBody');
+  const footer = document.getElementById('portalFooter');
+  const swapBtn = document.getElementById('coupletSwapBtn');
+
+  const applyText = () => {
+    if (leftBody) leftBody.innerHTML = [...pair[0]].map(ch => `<span>${ch}</span>`).join('');
+    if (rightBody) rightBody.innerHTML = [...pair[1]].map(ch => `<span>${ch}</span>`).join('');
+    if (leftEl) leftEl.title = `上联：${pair[0]}（点击换联）`;
+    if (rightEl) rightEl.title = `下联：${pair[1]}（点击换联）`;
+    if (footer) footer.innerHTML = `🏮 新年祝福：${pair[0]}，${pair[1]} —— 横批：<b>绝不挂科</b> 🏮`;
+    if (swapBtn) swapBtn.textContent = `🎲 换联 (${idx + 1}/${COUPLET_LIST.length})`;
+  };
+
+  if (!animate) {
+    applyText();
+    return;
+  }
+  if (leftEl) leftEl.classList.add('swapping');
+  if (rightEl) rightEl.classList.add('swapping');
+  if (footer) footer.classList.add('swapping');
+  setTimeout(() => {
+    applyText();
+    if (leftEl) leftEl.classList.remove('swapping');
+    if (rightEl) rightEl.classList.remove('swapping');
+    if (footer) footer.classList.remove('swapping');
+  }, 260);
+}
+
+function startCoupletTimer() {
+  if (coupletTimer) clearInterval(coupletTimer);
+  coupletTimer = setInterval(() => {
+    if (coupletsHidden || document.hidden) return;
+    curCoupletIdx = (curCoupletIdx + 1) % COUPLET_LIST.length;
+    renderCouplet(curCoupletIdx, true);
+  }, 6000);
+}
+
+function nextCouplet() {
+  curCoupletIdx = (curCoupletIdx + 1) % COUPLET_LIST.length;
+  renderCouplet(curCoupletIdx, true);
+  startCoupletTimer();
+}
+
 function applyCoupletsState() {
   document.body.classList.toggle('couplets-hidden', coupletsHidden);
   const btn = document.getElementById('coupletToggleBtn');
+  const swapBtn = document.getElementById('coupletSwapBtn');
   if (btn) btn.textContent = coupletsHidden ? '🧧 展开对联' : '🧧 收起对联';
+  if (swapBtn) swapBtn.style.display = coupletsHidden ? 'none' : '';
 }
 function toggleCouplets() {
   coupletsHidden = !coupletsHidden;
@@ -4299,6 +4384,8 @@ renderExams();
 renderPredict();
 initFestivePetals();
 applyCoupletsState();
+renderCouplet(curCoupletIdx, false);
+startCoupletTimer();
 openSubject((location.hash || '#portal').replace('#', ''), false);
 </script>
 </body>
