@@ -463,6 +463,44 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
 .todo-item:hover { background: #f8fafc; }
 .todo-item.checked { background: #f0fdf4; border-color: #86efac; text-decoration: line-through; color: var(--muted); }
 
+.nav-group {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  padding: 10px 12px 4px;
+  text-transform: uppercase;
+}
+.nav-item.pred-nav {
+  margin-top: 6px;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  background: rgba(168, 85, 247, 0.14);
+  color: #e9d5ff;
+}
+.nav-item.pred-nav.active {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: #fff;
+  border-color: transparent;
+}
+details.code-fold {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 8px 12px;
+}
+details.code-fold summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13.2px;
+  color: var(--primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+details.code-fold summary::-webkit-details-marker { display: none; }
+details.code-fold[open] summary { margin-bottom: 8px; }
 @media (max-width: 920px) {
   .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
@@ -492,13 +530,21 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
     <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
   </div>
   <ul class="nav-list" id="navList">
-    <li class="nav-item active" data-sec="sec-home"><span>🔥</span><span>0. 高分急救战略图</span><span class="badge">先看</span></li>
-    <li class="nav-item" data-sec="sec-comp"><span>📐</span><span>1. 复杂度与主定理</span><span class="badge">15分</span></li>
-    <li class="nav-item" data-sec="sec-brute"><span>🔨</span><span>2. 蛮力法 / 排序 / 查找</span><span class="badge">20分</span></li>
-    <li class="nav-item" data-sec="sec-dp"><span>🧩</span><span>3. 分治法 & 动态规划</span><span class="badge">30分</span></li>
-    <li class="nav-item" data-sec="sec-greedy"><span>💰</span><span>4. 贪心法（必考）</span><span class="badge">15分</span></li>
-    <li class="nav-item" data-sec="sec-search"><span>🌳</span><span>5. 回溯 / 分支限界 / 假币图</span><span class="badge">20分</span></li>
-    <li class="nav-item exam-nav" data-sec="sec-exams"><span>📝</span><span>21/22/23 考试原题全解</span><span class="badge">3套卷</span></li>
+    <li class="nav-item active" data-sec="sec-home"><span>🔥</span><span>0. 考前急救战略图</span><span class="badge">总览</span></li>
+
+    <div class="nav-group">一、按算法归纳（示例·解析·伪代码）</div>
+    <li class="nav-item" data-sec="sec-comp"><span>📐</span><span>1.1 复杂度与主定理</span><span class="badge">基础</span></li>
+    <li class="nav-item" data-sec="sec-brute"><span>🔨</span><span>1.2 蛮力 / 分治 / 减治</span><span class="badge">排序查</span></li>
+    <li class="nav-item" data-sec="sec-dp"><span>🧩</span><span>1.3 动态规划（全8例）</span><span class="badge">30分</span></li>
+    <li class="nav-item" data-sec="sec-greedy"><span>💰</span><span>1.4 贪心法（全8例）</span><span class="badge">15分</span></li>
+    <li class="nav-item" data-sec="sec-search"><span>🌳</span><span>1.5 回溯 / 分支限界 / 图</span><span class="badge">20分</span></li>
+
+    <div class="nav-group">二、按经典示例汇总（一题多解）</div>
+    <li class="nav-item" data-sec="sec-compare"><span>🔄</span><span>2. 经典示例·多算法横评</span><span class="badge">6大题</span></li>
+
+    <div class="nav-group">三、历年真题与 2026 预测卷</div>
+    <li class="nav-item exam-nav" data-sec="sec-exams"><span>📝</span><span>3. 21/22/23 级真题全解</span><span class="badge">3套卷</span></li>
+    <li class="nav-item pred-nav" data-sec="sec-predict"><span>🎯</span><span>4. 2026 期末预测卷</span><span class="badge">100分</span></li>
   </ul>
 </aside>
 
@@ -613,8 +659,10 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
     <div class="card-title">✅ 考前极速打卡路线（点击即可勾选，自动保存）</div>
     <div id="checklistBox"></div>
     <div class="btn-row">
-      <button class="btn primary" onclick="goSec('sec-comp')">开始第 1 站：复杂度与主定理 →</button>
-      <button class="btn amber" onclick="goSec('sec-exams')">直接去刷 21/22/23 级真题 →</button>
+      <button class="btn primary" onclick="goSec('sec-comp')">① 按算法思想逐个击破 →</button>
+      <button class="btn green" onclick="goSec('sec-compare')">② 看「一题多解」示例横评 →</button>
+      <button class="btn amber" onclick="goSec('sec-exams')">③ 刷 21/22/23 三年真题 →</button>
+      <button class="btn" style="background:#7c3aed;color:#fff;border-color:#7c3aed" onclick="goSec('sec-predict')">④ 做 2026 期末预测卷 →</button>
     </div>
   </div>
 </section>
@@ -885,6 +933,114 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
       </div>
     </div>
   </div>
+
+  <!-- Pseudocode Collection for Brute / D&C / Decrease -->
+  <div class="card">
+    <div class="card-title">💻 本章全部 PPT 必背伪代码合集（点击展开，考场直接照写！）</div>
+    <details class="code-fold">
+      <summary>▸ 蛮力法：BF 串匹配 / 选择排序 / 起泡排序 / 百钱买百鸡</summary>
+<pre class="code"><span class="cm">// 1. BF 串匹配 O(mn)</span>
+<span class="fn">BF-Match</span>(S, T):
+  index = 0; i = 0; j = 0
+  <span class="kw">while</span> i &lt; len(S) <span class="kw">and</span> j &lt; len(T):
+    <span class="kw">if</span> S[i] == T[j]: i++; j++
+    <span class="kw">else</span>: index++; i = index; j = 0
+  <span class="kw">return</span> (j == len(T)) ? index : -1
+
+<span class="cm">// 2. 顺序查找（观察哨优化） O(n)</span>
+<span class="fn">SeqSearch-Sentinel</span>(r, n, k):   <span class="cm">// r[1..n], r[0]为哨兵</span>
+  r[0] = k;  i = n
+  <span class="kw">while</span> r[i] != k: i--
+  <span class="kw">return</span> i                     <span class="cm">// 0 表示查找失败</span>
+
+<span class="cm">// 3. 选择排序 O(n²)（不稳定）</span>
+<span class="fn">SelectSort</span>(A, n):
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> n-1:
+    minPos = i
+    <span class="kw">for</span> j = i+1 <span class="kw">to</span> n:
+      <span class="kw">if</span> A[j] &lt; A[minPos]: minPos = j
+    swap(A[i], A[minPos])
+
+<span class="cm">// 4. 起泡排序（exchange 边界优化）最好 Θ(n) / 最坏 Θ(n²)</span>
+<span class="fn">BubbleSort</span>(r, n):              <span class="cm">// r[0..n-1]</span>
+  exchange = n - 1
+  <span class="kw">while</span> exchange != 0:
+    bound = exchange;  exchange = 0
+    <span class="kw">for</span> j = 0 <span class="kw">to</span> bound - 1:
+      <span class="kw">if</span> r[j] &gt; r[j+1]: swap(r[j], r[j+1]);  exchange = j
+
+<span class="cm">// 5. 百元买百鸡（消元优化 7x+4y=100 → Θ(N)）</span>
+<span class="fn">Chicken</span>():
+  <span class="kw">for</span> x = 0 <span class="kw">to</span> floor(100/7):
+    t = 100 - 7*x
+    <span class="kw">if</span> t mod 4 == 0:
+      y = t / 4;  z = 100 - x - y
+      <span class="kw">if</span> y &gt;= 0 <span class="kw">and</span> z &gt;= 0 <span class="kw">and</span> z mod 3 == 0: output (x, y, z)
+
+<span class="cm">// 6. 哈密顿回路 / TSP 蛮力全排列 Ω(n!)</span>
+<span class="fn">BruteForce-TSP</span>(W, n, start):
+  best = +∞
+  <span class="kw">for each</span> permutation (v1..v_{n-1}) of V \ {start}:
+    cost = W[start][v1] + Σ W[vj][v_{j+1}] + W[v_{n-1}][start]
+    <span class="kw">if</span> cost &lt; best: best = cost;  bestPath = [start, v1..v_{n-1}, start]
+  <span class="kw">return</span> (best, bestPath)</pre>
+    </details>
+    <details class="code-fold">
+      <summary>▸ 分治 / 减治法：归并排序 / 逆序对 / 快排 & 随机快排 / 第k小 / 折半 / 淘汰赛</summary>
+<pre class="code"><span class="cm">// 1. 归并排序 Θ(n log n)</span>
+<span class="fn">MergeSort</span>(A, low, high):
+  <span class="kw">if</span> low &lt; high:
+    mid = floor((low + high) / 2)
+    MergeSort(A, low, mid);  MergeSort(A, mid+1, high)
+    Merge(A, low, mid, high)   <span class="cm">// 双指针合并两个有序段 O(n)</span>
+
+<span class="cm">// 2. 快速排序 Partition & QuickSort (PPT原版)</span>
+<span class="fn">Partition</span>(A, p, r):
+  x = A[r];  i = p - 1
+  <span class="kw">for</span> j = p <span class="kw">to</span> r - 1:
+    <span class="kw">if</span> A[j] &lt;= x: i = i + 1;  swap(A[i], A[j])
+  swap(A[i+1], A[r])
+  <span class="kw">return</span> i + 1
+<span class="fn">QuickSort</span>(A, p, r):
+  <span class="kw">if</span> p &lt; r:
+    q = Partition(A, p, r)
+    QuickSort(A, p, q-1);  QuickSort(A, q+1, r)
+
+<span class="cm">// 3. 逆序对计数（归并顺带统计） Θ(n log n)</span>
+<span class="fn">MergeAndCount</span>(A, low, mid, high):
+  <span class="cm">// 同 Merge；在 else 分支 (A[i] &gt; A[j]) 中增加：</span>
+  invCount += (mid - i + 1)
+
+<span class="cm">// 4. 第 k 小元素 QuickSelect（减治）期望 O(n) / 最坏 O(n²)</span>
+<span class="fn">QuickSelect</span>(A, p, r, k):
+  <span class="kw">if</span> p == r: <span class="kw">return</span> A[p]
+  q = Partition(A, p, r);  len = q - p + 1
+  <span class="kw">if</span> k == len: <span class="kw">return</span> A[q]
+  <span class="kw">else if</span> k &lt; len: <span class="kw">return</span> QuickSelect(A, p, q-1, k)
+  <span class="kw">else</span>: <span class="kw">return</span> QuickSelect(A, q+1, r, k-len)
+
+<span class="cm">// 5. 随机化 Partition（避免最坏输入）</span>
+<span class="fn">Randomized-Partition</span>(A, p, r):
+  t = Random(p, r);  swap(A[t], A[r]);  <span class="kw">return</span> Partition(A, p, r)
+
+<span class="cm">// 6. 折半查找（减治） O(log n)</span>
+<span class="fn">BinarySearch</span>(A, n, k):
+  low = 1;  high = n
+  <span class="kw">while</span> low &lt;= high:
+    mid = floor((low + high) / 2)
+    <span class="kw">if</span> k == A[mid]: <span class="kw">return</span> mid
+    <span class="kw">else if</span> k &lt; A[mid]: high = mid - 1
+    <span class="kw">else</span>: low = mid + 1
+  <span class="kw">return</span> -1
+
+<span class="cm">// 7. 淘汰赛冠军问题 Θ(n)（比较 n-1 次）</span>
+<span class="fn">Tournament</span>(A, low, high):
+  <span class="kw">if</span> low == high: <span class="kw">return</span> A[low]
+  mid = floor((low + high) / 2)
+  w1 = Tournament(A, low, mid);  w2 = Tournament(A, mid+1, high)
+  <span class="kw">return</span> Comp(w1, w2) ? w1 : w2</pre>
+    </details>
+  </div>
 </section>
 
 <!-- ==================== 3. 分治法 & 动态规划 ==================== -->
@@ -1035,6 +1191,103 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
       </div>
     </div>
   </div>
+
+  <!-- DP Pseudocode Collection -->
+  <div class="card">
+    <div class="card-title">💻 本章全部 DP 必背伪代码合集（点击展开，考场直接抄！）</div>
+    <details class="code-fold">
+      <summary>▸ 0/1 背包（含回溯） / 最大子数组 Kadane（含下标）</summary>
+<pre class="code"><span class="cm">// 1. 0/1 背包 DP O(nC)</span>
+<span class="fn">Knapsack-01</span>(w, v, n, C):
+  dp[0..n][0] = 0;  dp[0][0..C] = 0
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> n:
+    <span class="kw">for</span> j = 1 <span class="kw">to</span> C:
+      dp[i][j] = (j &lt; w[i]) ? dp[i-1][j] : max(dp[i-1][j], dp[i-1][j-w[i]] + v[i])
+  j = C
+  <span class="kw">for</span> i = n <span class="kw">downto</span> 1: <span class="cm">// 回溯解向量 x[]</span>
+    <span class="kw">if</span> dp[i][j] &gt; dp[i-1][j]: x[i] = 1; j -= w[i]
+    <span class="kw">else</span>: x[i] = 0
+
+<span class="cm">// 2. 最大子数组 Kadane O(n)</span>
+<span class="fn">MaxSubarray-DP</span>(X, n):
+  cur = best = X[1];  s = bestS = bestE = 1
+  <span class="kw">for</span> i = 2 <span class="kw">to</span> n:
+    <span class="kw">if</span> cur &gt; 0: cur += X[i]
+    <span class="kw">else</span>: cur = X[i]; s = i
+    <span class="kw">if</span> cur &gt; best: best = cur; bestS = s; bestE = i
+  <span class="kw">return</span> (best, bestS, bestE)</pre>
+    </details>
+    <details class="code-fold">
+      <summary>▸ LCS / 最长公共子串 / 编辑距离 / 数塔 / 多段图 / 矩阵链 / TSP 状压 DP</summary>
+<pre class="code"><span class="cm">// 3. LCS 最长公共子序列 O(mn)</span>
+<span class="fn">LCS</span>(X, Y, m, n):
+  dp[0..m][0] = 0;  dp[0][0..n] = 0
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> m:
+    <span class="kw">for</span> j = 1 <span class="kw">to</span> n:
+      <span class="kw">if</span> X[i] == Y[j]: dp[i][j] = dp[i-1][j-1] + 1
+      <span class="kw">else</span>: dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+  <span class="kw">return</span> dp[m][n]
+
+<span class="cm">// 4. 多段图最短路径 O(|V|+|E|) (手写笔记原版)</span>
+<span class="fn">MultiStage-SP</span>(c, n):
+  cost[0] = 0;  cost[1..n-1] = ∞
+  <span class="kw">for</span> j = 1 <span class="kw">to</span> n-1:
+    <span class="kw">for each</span> edge(i, j):
+      <span class="kw">if</span> cost[i] + c[i][j] &lt; cost[j]:
+        cost[j] = cost[i] + c[i][j];  path[j] = i
+  <span class="kw">return</span> cost[n-1]  <span class="cm">// 沿 path 回溯路径</span>
+
+<span class="cm">// 5. 最长公共子串 LCSubstr O(mn)（不等归 0！）</span>
+<span class="fn">LC-Substr</span>(X, Y, m, n):
+  best = 0
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> m:
+    <span class="kw">for</span> j = 1 <span class="kw">to</span> n:
+      <span class="kw">if</span> X[i] == Y[j]: L[i][j] = L[i-1][j-1] + 1;  best = max(best, L[i][j])
+      <span class="kw">else</span>: L[i][j] = 0
+  <span class="kw">return</span> best
+
+<span class="cm">// 6. 编辑距离 Edit Distance O(mn)</span>
+<span class="fn">EditDistance</span>(s, t, n, m):
+  <span class="kw">for</span> i = 0 <span class="kw">to</span> n: D[i][0] = i
+  <span class="kw">for</span> j = 0 <span class="kw">to</span> m: D[0][j] = j
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> n:
+    <span class="kw">for</span> j = 1 <span class="kw">to</span> m:
+      <span class="kw">if</span> s[i] == t[j]: D[i][j] = D[i-1][j-1]
+      <span class="kw">else</span>: D[i][j] = 1 + min(D[i-1][j], D[i][j-1], D[i-1][j-1]) <span class="cm">// 删/插/替</span>
+  <span class="kw">return</span> D[n][m]
+
+<span class="cm">// 7. 矩阵链乘法 O(n³)</span>
+<span class="fn">MatrixChain</span>(p, n):
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> n: m[i][i] = 0
+  <span class="kw">for</span> l = 2 <span class="kw">to</span> n:  <span class="cm">// 链长</span>
+    <span class="kw">for</span> i = 1 <span class="kw">to</span> n - l + 1:
+      j = i + l - 1;  m[i][j] = ∞
+      <span class="kw">for</span> k = i <span class="kw">to</span> j - 1:
+        q = m[i][k] + m[k+1][j] + p[i-1]*p[k]*p[j]
+        <span class="kw">if</span> q &lt; m[i][j]: m[i][j] = q;  s[i][j] = k
+
+<span class="cm">// 8. 数塔问题 O(n²)（自底向上）</span>
+<span class="fn">NumberTower</span>(d, n):
+  <span class="kw">for</span> j = 1 <span class="kw">to</span> n: A[n][j] = d[n][j]
+  <span class="kw">for</span> i = n-1 <span class="kw">downto</span> 1:
+    <span class="kw">for</span> j = 1 <span class="kw">to</span> i:
+      A[i][j] = d[i][j] + max(A[i+1][j], A[i+1][j+1])
+  <span class="kw">return</span> A[1][1]
+
+<span class="cm">// 9. TSP 状态压缩 DP (Held-Karp) O(2ⁿ·n²)</span>
+<span class="fn">TSP-DP</span>(W, n):                  <span class="cm">// 顶点 0..n-1，起点 0</span>
+  dp[all][all] = +∞;  dp[1][0] = 0
+  <span class="kw">for</span> mask = 1 <span class="kw">to</span> (1&lt;&lt;n) - 1:
+    <span class="kw">if</span> (mask &amp; 1) == 0: <span class="kw">continue</span>
+    <span class="kw">for</span> v = 1 <span class="kw">to</span> n-1:
+      <span class="kw">if</span> (mask &amp; (1&lt;&lt;v)) == 0: <span class="kw">continue</span>
+      prev = mask ^ (1&lt;&lt;v)
+      <span class="kw">for</span> u = 0 <span class="kw">to</span> n-1:
+        <span class="kw">if</span> (prev &amp; (1&lt;&lt;u)) != 0:
+          dp[mask][v] = min(dp[mask][v], dp[prev][u] + W[u][v])
+  <span class="kw">return</span> min_{v=1..n-1} (dp[(1&lt;&lt;n)-1][v] + W[v][0])</pre>
+    </details>
+  </div>
 </section>
 
 <!-- ==================== 4. 贪心法 ==================== -->
@@ -1159,6 +1412,86 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
       </div>
     </div>
   </div>
+
+  <!-- Greedy Pseudocode Collection -->
+  <div class="card">
+    <div class="card-title">💻 本章全部贪心必背伪代码合集（全 8 大案例）</div>
+    <details class="code-fold">
+      <summary>▸ 活动选择 / 部分背包 / 霍夫曼 / 最优装载 / LPT 调度 / TSP最近邻 / 图着色 / Prim & Kruskal</summary>
+<pre class="code"><span class="cm">// 1. 活动选择 O(n log n)</span>
+<span class="fn">Greedy-Activity</span>(s, f, n):
+  sort activities by finish time f[i] ascending
+  A = {1};  last = f[1]
+  <span class="kw">for</span> i = 2 <span class="kw">to</span> n:
+    <span class="kw">if</span> s[i] &gt;= last: A = A ∪ {i};  last = f[i]
+  <span class="kw">return</span> A
+
+<span class="cm">// 2. 部分背包 O(n log n)</span>
+<span class="fn">Fractional-Knapsack</span>(w, v, n, C):
+  sort items by v[i]/w[i] descending;  x[1..n] = 0;  i = 1
+  <span class="kw">while</span> i &lt;= n <span class="kw">and</span> w[i] &lt;= C:
+    x[i] = 1;  C -= w[i];  i++
+  <span class="kw">if</span> i &lt;= n: x[i] = C / w[i]
+
+<span class="cm">// 3. 霍夫曼编码 O(n log n)</span>
+<span class="fn">Huffman</span>(C):
+  Q = MinHeap(C)
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> |C| - 1:
+    x = ExtractMin(Q);  y = ExtractMin(Q)
+    z = NewNode(left=x, right=y, freq=x.freq + y.freq)
+    Insert(Q, z)
+  <span class="kw">return</span> ExtractMin(Q)
+
+<span class="cm">// 4. 最优装载（轻者优先） O(n log n)</span>
+<span class="fn">OptimalLoading</span>(w, n, C):
+  sort w[] ascending;  cur = 0;  chosen = []
+  <span class="kw">for</span> i = 1 <span class="kw">to</span> n:
+    <span class="kw">if</span> cur + w[i] &lt;= C: chosen.push(i);  cur += w[i]
+    <span class="kw">else</span>: <span class="kw">break</span>
+  <span class="kw">return</span> chosen
+
+<span class="cm">// 5. 多机调度 LPT（22级真题） O(n log n + n log m)</span>
+<span class="fn">LPT-Schedule</span>(jobs, m):
+  sort jobs by processing time descending;  load[1..m] = 0
+  <span class="kw">for</span> (id, t) <span class="kw">in</span> jobs:
+    k = argmin_j load[j];  assign[k].push(id);  load[k] += t
+  <span class="kw">return</span> (max(load), assign)
+
+<span class="cm">// 6. TSP 最近邻近似贪心 O(n²)（不保证最优！）</span>
+<span class="fn">TSP-Greedy</span>(W, n, start):
+  visited = {start};  u = start;  len = 0
+  <span class="kw">while</span> |visited| &lt; n:
+    v = argmin_{j ∉ visited} W[u][j]
+    len += W[u][v];  visited.add(v);  u = v
+  <span class="kw">return</span> len + W[u][start]
+
+<span class="cm">// 7. 图着色贪心 O(kn)（顶点顺序影响结果）</span>
+<span class="fn">ColorGraph</span>(adj, n):
+  color[0..n-1] = 0;  k = 0
+  <span class="kw">while</span> exists uncolored vertex:
+    k++
+    <span class="kw">for</span> i = 0 <span class="kw">to</span> n-1:
+      <span class="kw">if</span> color[i] == 0 <span class="kw">and</span> no neighbor has color k: color[i] = k
+  <span class="kw">return</span> k
+
+<span class="cm">// 8. Prim 最小生成树（稠密图） O(V²)</span>
+<span class="fn">Prim</span>(G, start):
+  U = {start};  TE = ∅
+  <span class="kw">while</span> |U| &lt; |V|:
+    find min edge (u, v) where u ∈ U and v ∈ V - U
+    U = U ∪ {v};  TE = TE ∪ {(u, v)}
+  <span class="kw">return</span> TE
+
+<span class="cm">// 9. Kruskal 最小生成树（稀疏图·并查集判环） O(E log V)</span>
+<span class="fn">Kruskal</span>(G):
+  A = ∅;  <span class="kw">for each</span> v ∈ V: MakeSet(v)
+  sort edges E by weight ascending
+  <span class="kw">for each</span> (u, v) ∈ E:
+    <span class="kw">if</span> FindSet(u) != FindSet(v):
+      A = A ∪ {(u, v)};  UnionSet(u, v)
+  <span class="kw">return</span> A</pre>
+    </details>
+  </div>
 </section>
 
 <!-- ==================== 5. 回溯 / 分支限界 / 假币 / 图 ==================== -->
@@ -1248,9 +1581,207 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
       <div class="step-log" id="graphLog" style="margin:0; min-height:170px"></div>
     </div>
   </div>
+
+  <!-- Search & Graph Pseudocode Collection -->
+  <div class="card">
+    <div class="card-title">💻 本章必背伪代码合集（回溯 / 分支限界 / BFS / DFS）</div>
+    <details class="code-fold">
+      <summary>▸ 0/1 背包回溯法 & 线性松弛上界 BOUND / 背包与 TSP 分支限界法 / BFS & DFS</summary>
+<pre class="code"><span class="cm">// 1. 线性松弛上界函数 BOUND（按性价比降序排列后）</span>
+<span class="fn">Bound</span>(idx, cw, cv):
+  rem = M - cw;  b = cv
+  <span class="kw">for</span> j = idx <span class="kw">to</span> n:
+    <span class="kw">if</span> w[j] &lt;= rem: rem -= w[j];  b += v[j]
+    <span class="kw">else</span>: b += rem * (v[j] / w[j]);  <span class="kw">break</span>
+  <span class="kw">return</span> b
+
+<span class="cm">// 2. 0/1 背包回溯法（DFS + 上界剪枝）</span>
+<span class="fn">Knapsack-BT</span>(idx, cw, cv):
+  <span class="kw">if</span> idx &gt; n:
+    <span class="kw">if</span> cv &gt; bestV: bestV = cv;  bestX = x[1..n]
+    <span class="kw">return</span>
+  <span class="kw">if</span> cw + w[idx] &lt;= M:        <span class="cm">// 左枝：选</span>
+    x[idx] = 1;  Knapsack-BT(idx+1, cw+w[idx], cv+v[idx])
+  <span class="kw">if</span> Bound(idx+1, cw, cv) &gt; bestV:  <span class="cm">// 右枝：不选</span>
+    x[idx] = 0;  Knapsack-BT(idx+1, cw, cv)
+
+<span class="cm">// 3. 背包分支限界法（最大堆按 UB 优先）</span>
+<span class="fn">Knapsack-BB</span>(items, C):
+  sort items by v[i]/w[i] descending;  bestV = 0
+  PQ = MaxHeap();  PQ.push((1, 0, 0, Bound(1,0,0)))
+  <span class="kw">while</span> !PQ.empty():
+    (idx, cw, cv, ub) = PQ.pop()
+    <span class="kw">if</span> ub &lt;= bestV: <span class="kw">continue</span>
+    <span class="kw">if</span> idx &gt; n: bestV = max(bestV, cv);  <span class="kw">continue</span>
+    <span class="kw">for each</span> feasible k (0/1背包: k∈{0,1}; 整数背包: 0..⌊(C-cw)/w[idx]⌋):
+      ncw = cw + k*w[idx];  ncv = cv + k*v[idx]
+      bestV = max(bestV, ncv)
+      nub = Bound(idx+1, ncw, ncv)
+      <span class="kw">if</span> nub &gt; bestV: PQ.push((idx+1, ncw, ncv, nub))
+
+<span class="cm">// 4. TSP 分支限界法（最小堆按 LB 优先）</span>
+<span class="fn">TSP-BB</span>(W, n, start):
+  best = +∞;  PQ = MinHeap();  PQ.push(([start], 0, sumMinOutEdges))
+  <span class="kw">while</span> !PQ.empty():
+    (path, cost, lb) = PQ.pop()
+    <span class="kw">if</span> lb &gt;= best: <span class="kw">continue</span>
+    <span class="kw">if</span> |path| == n: best = min(best, cost + W[path.last][start]);  <span class="kw">continue</span>
+    <span class="kw">for each</span> unvisited v:
+      ncost = cost + W[path.last][v];  nlb = LowerBound(path+[v], ncost)
+      <span class="kw">if</span> nlb &lt; best: PQ.push((path+[v], ncost, nlb))
+
+<span class="cm">// 5. BFS (队列) &amp; DFS (递归)  O(|V| + |E|)</span>
+<span class="fn">BFS</span>(G, s):
+  color[*] = WHITE;  dist[*] = ∞;  color[s] = GRAY;  dist[s] = 0;  Q = [s]
+  <span class="kw">while</span> !Q.empty():
+    u = Q.dequeue()
+    <span class="kw">for each</span> v ∈ Adj[u]:
+      <span class="kw">if</span> color[v] == WHITE:
+        color[v] = GRAY;  dist[v] = dist[u]+1;  pred[v] = u;  Q.enqueue(v)
+    color[u] = BLACK</pre>
+    </details>
+  </div>
 </section>
 
-<!-- ==================== 6. 21/22/23 考试原题全解 ==================== -->
+
+<!-- ==================== 第二部分：经典示例 · 多算法横评 ==================== -->
+<section id="sec-compare" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🔄 第二部分：经典示例 · 多算法横向总结（一题多解）</div>
+      <div class="sec-subtitle">把 PPT、手写笔记和真题里「同一问题用多种算法求解」的案例集中打通，简答对比题直接满分！</div>
+    </div>
+    <button class="master-btn" data-m="sec-compare" onclick="toggleMaster('sec-compare')">⬜ 标记本节已掌握</button>
+  </div>
+
+  <div class="pill-tabs" id="cmpTabs">
+    <button class="pill-tab active" onclick="switchCompare('all')">全部展示</button>
+    <button class="pill-tab" onclick="switchCompare('tsp')">TSP 旅行商（5法）</button>
+    <button class="pill-tab" onclick="switchCompare('kp')">0/1背包与变体（6法）</button>
+    <button class="pill-tab" onclick="switchCompare('sub')">最大子数组（4法）</button>
+    <button class="pill-tab" onclick="switchCompare('sort')">排序与其余例题</button>
+    <button class="pill-tab" onclick="switchCompare('theory')">必背理论对比</button>
+  </div>
+
+  <!-- TSP -->
+  <div class="card cmp-card" data-cmp="tsp">
+    <div class="card-title">🗺️ 经典示例 1：TSP 旅行商问题 —— 5 种算法全景对比 <span class="tag tag-red">22/23 级连考压轴</span></div>
+    <table class="nice">
+      <thead><tr><th>算法思想</th><th class="left">核心策略</th><th>时间复杂度</th><th>空间复杂度</th><th>最优性</th><th>出处</th></tr></thead>
+      <tbody>
+        <tr><td><strong>蛮力法</strong></td><td class="left">枚举所有顶点全排列，计算回路总权值取最小</td><td><code>O(n!)</code></td><td><code>O(n)</code></td><td><span class="tag tag-green">精确最优</span></td><td>第3章PPT / 手写笔记</td></tr>
+        <tr><td><strong>贪心法（最近邻）</strong></td><td class="left">每步挑未访问的最近城市，最后回起点</td><td><code>O(n²)</code></td><td><code>O(n)</code></td><td><span class="tag tag-amber">近似解</span></td><td>第8章PPT / 手写笔记</td></tr>
+        <tr><td><strong>动态规划（状压）</strong></td><td class="left"><code>dp[S][v]</code> 记录起点经集合 <code>S</code> 到 <code>v</code> 最短路</td><td><code>O(2ⁿ·n²)</code></td><td><code>O(2ⁿ·n)</code></td><td><span class="tag tag-green">精确最优</span></td><td>22级七(1) / 23级六 / 笔记</td></tr>
+        <tr><td><strong>回溯法</strong></td><td class="left">DFS 枚举排列 + 已知最优 <code>best</code> 剪枝</td><td>最坏 <code>O(n!)</code></td><td><code>O(n)</code></td><td><span class="tag tag-green">精确最优</span></td><td>手写笔记</td></tr>
+        <tr><td><strong>分支限界法</strong></td><td class="left">最小堆按出边下界 <code>LB</code> 优先扩展，<code>LB≥best</code> 剪枝</td><td>最坏指数级</td><td>指数级</td><td><span class="tag tag-green">精确最优</span></td><td>22级七(2) / 手写笔记</td></tr>
+      </tbody>
+    </table>
+    <div class="btn-row" style="margin-bottom:0">
+      <button class="btn sm primary" onclick="goSec('sec-dp')">去玩 TSP 状压 DP 演示 →</button>
+      <button class="btn sm amber" onclick="goSec('sec-search'); switchTree('22')">去看 22级 TSP 分支限界树 →</button>
+    </div>
+  </div>
+
+  <!-- Knapsack -->
+  <div class="card cmp-card" data-cmp="kp">
+    <div class="card-title">🎒 经典示例 2：0/1 背包问题（含三大变体）—— 6 种算法全景对比 <span class="tag tag-red">三年必考</span></div>
+    <table class="nice">
+      <thead><tr><th>算法思想</th><th class="left">核心策略</th><th>时间复杂度</th><th>空间复杂度</th><th>对 0/1 背包是否最优</th></tr></thead>
+      <tbody>
+        <tr><td><strong>蛮力法</strong></td><td class="left">枚举 <code>2ⁿ</code> 个选/不选子集</td><td><code>O(2ⁿ)</code></td><td><code>O(n)</code></td><td><span class="tag tag-green">精确最优</span></td></tr>
+        <tr><td><strong>带备忘递归</strong></td><td class="left">自顶向下递归 + 记忆化表避开重叠子问题</td><td><code>O(nC)</code></td><td><code>O(nC)</code></td><td><span class="tag tag-green">精确最优</span></td></tr>
+        <tr><td><strong>动态规划</strong></td><td class="left">自底向上填 <code>dp[i][c]</code> + <code>rec</code> 倒序回溯</td><td><code>Θ(nC)</code>（伪多项式）</td><td><code>Θ(nC)</code> / <code>O(C)</code></td><td><span class="tag tag-green">精确最优</span></td></tr>
+        <tr><td><strong>贪心法</strong></td><td class="left">按性价比 <code>vᵢ/wᵢ</code> 降序装入</td><td><code>O(n log n)</code></td><td><code>O(n)</code></td><td><span class="tag tag-red">不保证最优！</span>（仅部分背包最优）</td></tr>
+        <tr><td><strong>回溯法</strong></td><td class="left">DFS + 线性松弛贪心上界 <code>UB</code> 剪枝</td><td>最坏 <code>O(2ⁿ)</code></td><td><code>O(n)</code></td><td><span class="tag tag-green">精确最优（21级三.3）</span></td></tr>
+        <tr><td><strong>分支限界法</strong></td><td class="left">最大堆按 <code>UB</code> 优先扩展 + 剪枝</td><td>最坏 <code>O(2ⁿ)</code></td><td>指数级</td><td><span class="tag tag-green">精确最优（23级四）</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout amber" style="margin-bottom:6px">
+      <b>⚡ 考场必分清 3 种背包变体：</b>
+      ① <b>0/1 背包</b>（不可拆，每件 0/1）：用 DP / 回溯 / 分支限界；
+      ② <b>部分背包</b>（可拆分）：用<b>贪心</b>（性价比降序）必最优；
+      ③ <b>最优装载</b>（不可拆，价值全为 1）：用<b>贪心</b>（轻者优先）必最优；
+      ④ <b>整数背包</b>（不可拆，<code>xᵢ≥0</code> 整数）：23 级四用分支限界求解！
+    </div>
+    <div class="btn-row" style="margin-bottom:0">
+      <button class="btn sm primary" onclick="goSec('sec-dp')">去玩 0/1 背包 DP 填表 →</button>
+      <button class="btn sm green" onclick="goSec('sec-greedy'); switchGreedyExtra('frac')">去玩部分背包贪心 →</button>
+      <button class="btn sm amber" onclick="goSec('sec-search'); switchTree('23')">去看 23级整数背包搜索树 →</button>
+    </div>
+  </div>
+
+  <!-- Max Subarray -->
+  <div class="card cmp-card" data-cmp="sub">
+    <div class="card-title">📈 经典示例 3：最大子数组问题 —— 4 种算法演进对比 <span class="tag tag-red">21/22 级连考 20 分</span></div>
+    <table class="nice">
+      <thead><tr><th>算法演进</th><th class="left">核心思想</th><th>时间复杂度</th><th>空间复杂度</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. 蛮力枚举</strong></td><td class="left">三重循环枚举所有 <code>(l, r)</code> 并累加区间和</td><td><code>Θ(n³)</code></td><td><code>O(1)</code></td></tr>
+        <tr><td><strong>2. 优化枚举</strong></td><td class="left">复用前一步 <code>S(l,r) = S(l,r-1) + X[r]</code>，省去内层循环</td><td><code>Θ(n²)</code></td><td><code>O(1)</code></td></tr>
+        <tr><td><strong>3. 分治法</strong></td><td class="left">二分取 <code>max(S左, S右, S跨中)</code>，<code>T(n)=2T(n/2)+Θ(n)</code></td><td><code>Θ(n log n)</code></td><td><code>O(log n)</code></td></tr>
+        <tr><td><strong>4. 动态规划 (Kadane)</strong></td><td class="left"><code>D[i] = max(D[i-1]+X[i], X[i])</code>，一次扫描得解</td><td><code>Θ(n)</code></td><td><code>O(1)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="btn-row" style="margin-bottom:0">
+      <button class="btn sm primary" onclick="goSec('sec-dp')">去玩 Kadane 动态规划演示 →</button>
+    </div>
+  </div>
+
+  <!-- Sorting & Others -->
+  <div class="card cmp-card" data-cmp="sort">
+    <div class="card-title">📊 经典示例 4：排序 6 大算法全景对比 <span class="tag tag-blue">21级二.1原题</span></div>
+    <table class="nice">
+      <thead><tr><th>排序算法</th><th>所属思想</th><th>最好</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定性</th></tr></thead>
+      <tbody>
+        <tr><td><strong>插入排序</strong></td><td>增量 / 减治</td><td><code>Θ(n)</code></td><td><code>Θ(n²)</code></td><td><code>Θ(n²)</code></td><td><code>O(1)</code></td><td><span class="tag tag-green">稳定</span></td></tr>
+        <tr><td><strong>选择排序</strong></td><td>蛮力法</td><td><code>Θ(n²)</code></td><td><code>Θ(n²)</code></td><td><code>Θ(n²)</code></td><td><code>O(1)</code></td><td><span class="tag tag-red">不稳定</span></td></tr>
+        <tr><td><strong>起泡排序（优化版）</strong></td><td>蛮力法</td><td><code>Θ(n)</code></td><td><code>Θ(n²)</code></td><td><code>Θ(n²)</code></td><td><code>O(1)</code></td><td><span class="tag tag-green">稳定</span></td></tr>
+        <tr><td><strong>归并排序</strong></td><td>分治法</td><td><code>Θ(n log n)</code></td><td><code>Θ(n log n)</code></td><td><code>Θ(n log n)</code></td><td><code>Θ(n)</code></td><td><span class="tag tag-green">稳定</span></td></tr>
+        <tr><td><strong>快速排序</strong></td><td>分治法</td><td><code>Θ(n log n)</code></td><td><code>Θ(n log n)</code></td><td><code>Θ(n²)</code></td><td><code>O(log n)~O(n)</code></td><td><span class="tag tag-red">不稳定</span></td></tr>
+        <tr><td><strong>随机化快排</strong></td><td>分治 + 随机化</td><td><code>Θ(n log n)</code></td><td><code>O(n log n)</code> 期望</td><td><code>Θ(n²)</code></td><td><code>O(log n)~O(n)</code></td><td><span class="tag tag-red">不稳定</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card cmp-card" data-cmp="sort">
+    <div class="card-title">🧩 经典示例 5：PPT 其余「一题多解」对照速查</div>
+    <table class="nice">
+      <thead><tr><th>问题名称</th><th class="left">解法 A</th><th class="left">解法 B / C</th><th class="left">核心对比要点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>逆序对计数</strong></td><td class="left">蛮力双循环 <code>O(n²)</code></td><td class="left">分治+二分 <code>O(n log²n)</code> / <b>归并顺带计数 <code>O(n log n)</code></b></td><td class="left">归并时若 <code>A[i]&gt;A[j]</code> 直接加 <code>mid-i+1</code></td></tr>
+        <tr><td><strong>活动选择 / 会议</strong></td><td class="left"><b>贪心</b>（按结束时间升序）<code>O(n log n)</code></td><td class="left"><b>动态规划</b>（PPT p.214）<code>O(n³)</code></td><td class="left">无权活动贪心必最优；<b>带权重活动</b>必须用 DP</td></tr>
+        <tr><td><strong>最小生成树 MST</strong></td><td class="left"><b>Prim</b> 数组 <code>O(V²)</code> / 堆 <code>O((V+E)log V)</code></td><td class="left"><b>Kruskal + 并查集</b> <code>O(E log V)</code></td><td class="left">均为贪心安全边；稠密图用 Prim，稀疏图用 Kruskal</td></tr>
+        <tr><td><strong>查找问题</strong></td><td class="left">顺序查找（含哨兵）<code>O(n)</code>（蛮力）</td><td class="left">折半查找 <code>O(log n)</code>（减治）</td><td class="left">折半要求序列<b>必须有序</b></td></tr>
+        <tr><td><strong>串匹配问题</strong></td><td class="left">BF 朴素匹配 <code>O(mn)</code>（蛮力）</td><td class="left">KMP 算法 <code>O(n+m)</code></td><td class="left">KMP 主串指针不回溯，利用部分匹配表</td></tr>
+        <tr><td><strong>序列 DP 三兄弟</strong></td><td class="left"><b>LCS</b>：不等取 <code>max</code>（可不连续）</td><td class="left"><b>LCSubstr</b>：不等归 <code>0</code>（连续） / <b>编辑距离</b>：删插替 <code>min+1</code></td><td class="left">三者均为 <code>O(mn)</code> 二维填表</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Theory Compare -->
+  <div class="card cmp-card" data-cmp="theory">
+    <div class="card-title">⚡ 必背 5 分简答：四大算法思想两两对比</div>
+    <div class="grid-3">
+      <div class="callout" style="margin:0">
+        <b>① 分治法 vs 动态规划（连考两年！）</b><br>
+        <small><b>相同：</b>都拆解子问题，都依赖<b>最优子结构</b>。<br>
+        <b>不同：</b>分治子问题<b>独立不重叠</b>、不存表、自顶向下；DP 子问题<b>大量重叠</b>、存表/备忘录避重、多自底向上。</small>
+      </div>
+      <div class="callout green" style="margin:0">
+        <b>② 贪心法 vs 动态规划</b><br>
+        <small><b>相同：</b>都要求<b>最优子结构</b>。<br>
+        <b>不同：</b>贪心每步只做一次<b>局部最优选择</b>且不回溯、更快但不总是最优（如0/1背包）；DP 考虑所有子问题组合后再决策、必得全局最优。</small>
+      </div>
+      <div class="callout amber" style="margin:0">
+        <b>③ 回溯法 vs 分支限界法</b><br>
+        <small><b>搜索：</b>回溯 <b>DFS</b>（递归/栈）；分支限界 <b>BFS/LC</b>（优先队列）。<br>
+        <b>目标：</b>回溯常求全部解/最优解；分支限界通常求<b>一个最优解</b>并按 UB/LB 剪枝。</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第三部分：21/22/23 考试原题全解 ==================== -->
 <section id="sec-exams" class="section">
   <div class="sec-header">
     <div>
@@ -1272,11 +1803,33 @@ button.btn.sm { font-size: 12px; padding: 5px 10px; }
   <div id="examContainer"></div>
 </section>
 
+<!-- ==================== 第四部分：2026 级期末全真预测模拟试卷 ==================== -->
+<section id="sec-predict" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-title">🎯 第四部分：2026 级期末全真预测模拟试卷（100 分 / 120 分钟）</div>
+      <div class="sec-subtitle">结合三年真题必考题 + PPT 重点讲授但近三年未考盲区（快排/逆序对、LCS、霍夫曼、Prim/Kruskal、TSP 双法）！全部答案经 Python 核验。</div>
+    </div>
+    <div class="btn-row" style="margin:0">
+      <button class="btn amber" id="predQuizBtn" onclick="togglePredQuizMode()">🙈 开启自测模式（隐藏全部答案）</button>
+      <button class="master-btn" data-m="sec-predict" onclick="toggleMaster('sec-predict')">⬜ 标记预测卷已刷完</button>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-bottom:14px">
+    <b>📌 组卷依据速览：</b>
+    ① <b>必考保底</b>（三年100%出现）：主定理、贪心策略、DP 填表、TSP 压轴；
+    ② <b>重点补盲</b>（PPT 篇幅大但 21–23 级尚未考察）：<code>LCS 最长公共子序列</code>、<code>霍夫曼编码</code>、<code>MST Prim & Kruskal</code>、<code>快速排序 Partition & 逆序对</code>。
+  </div>
+
+  <div id="predictContainer"></div>
+</section>
+
 </main>
 
 <script>
 // ==================== 1. Navigation & Persistence ====================
-const MODULES = ['sec-home','sec-comp','sec-brute','sec-dp','sec-greedy','sec-search','sec-exams'];
+const MODULES = ['sec-home','sec-comp','sec-brute','sec-dp','sec-greedy','sec-search','sec-compare','sec-exams','sec-predict'];
 let mastered = JSON.parse(localStorage.getItem('alg_mastered_v1') || '{}');
 let todoDone = JSON.parse(localStorage.getItem('alg_todo_v1') || '{}');
 
@@ -1318,8 +1871,10 @@ const TODOS = [
   ['t2', '第 2 步（25分钟）：玩一遍「插入排序 + 归并排序 + 折半查找 + BF」，背熟 6 大排序对比表'],
   ['t3', '第 3 步（35分钟）：把「0/1背包DP填表 + 最大子数组Kadane + TSP状压DP」各手算一遍'],
   ['t4', '第 4 步（20分钟）：刷透「会议选择贪心 + 多机调度LPT」，记住先排序再扫描的模板'],
-  ['t5', '第 5 步（30分钟）：点开「回溯/分支限界搜索树」，搞懂怎么算 UB/LB 和什么时候画叉剪枝'],
-  ['t6', '第 6 步（40分钟）：打开「自测模式」，把 23 → 22 → 21 级真题顺着过一遍，直接起飞！']
+  ['t5', '第 5 步（25分钟）：点开「回溯/分支限界搜索树 + 图基础 3合1」，掌握 UB/LB 剪枝和 BFS/DFS/拓扑'],
+  ['t6', '第 6 步（15分钟）：过一遍「2. 经典示例·多算法横评」，把 TSP/背包/最大子数组/排序对比背熟'],
+  ['t7', '第 7 步（40分钟）：打开「自测模式」，刷完 23 → 22 → 21 级真题'],
+  ['t8', '第 8 步（40分钟）：限时演练「4. 2026 期末预测卷」，重点补盲 LCS / 霍夫曼 / MST / 快排！']
 ];
 function renderTodos() {
   const box = document.getElementById('checklistBox');
@@ -2723,6 +3278,165 @@ function graphStep() { if (gIdx < G_SEQ[gMode].length - 1) gIdx++; renderGraph()
 function graphAll() { gIdx = G_SEQ[gMode].length - 1; renderGraph(); }
 function graphReset() { gIdx = 0; renderGraph(); }
 
+
+// ==================== 8.5 Cross-Algorithm Compare Tabs ====================
+function switchCompare(cat) {
+  document.querySelectorAll('#cmpTabs .pill-tab').forEach(b => {
+    const m = b.getAttribute('onclick') || '';
+    b.classList.toggle('active', m.includes(`'${cat}'`));
+  });
+  document.querySelectorAll('.cmp-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cmp === cat) ? '' : 'none';
+  });
+}
+
+// ==================== 8.6 2026 Predicted Final Exam ====================
+let predQuizMode = false;
+const PREDICT_EXAM = [
+  {
+    title: '一、渐进复杂度与递归式求解（15分）',
+    tags: ['必考100%', '主定理', '函数阶'],
+    q: '<b>1. （6分）</b>按渐进阶从高到低排序（同阶用 = 连接）：<code>n^(log₂4), 2ⁿ, n log n, log(n!), n^1.5, (log n)², n!, 100</code>。<br><b>2. （9分）</b>用<b>主定理</b>求渐近紧确界（写出 a、b、f(n)、n^(log_b a) 及情形验证）：<br>(a) <code>T(n) = 4T(n/2) + n² log n</code>； (b) <code>T(n) = 2T(n/2) + n²</code>； (c) <code>T(n) = 9T(n/3) + n</code>。',
+    key: '先算临界项 n^(log_b a)，与 f(n) 比较：一样或差 log^k 为 Case 2，f 小多项式倍为 Case 1，f 大且过正则条件为 Case 3！',
+    ans: `
+      <b>1. 从高到低：</b><code>n! ≻ 2ⁿ ≻ n^(log₂4)(=n²) ≻ n^1.5 ≻ n log n = log(n!) ≻ (log n)² ≻ 100</code>。<br>
+      <b>2. 主定理三小题：</b><br>
+      • (a) <code>a=4, b=2, n^(log₂4)=n²</code>，<code>f(n)=n² log¹n = Θ(n² log¹n)</code> ⇒ <b>Case 2 (k=1)</b>，<b><code>T(n) = Θ(n² log² n)</code></b>。<br>
+      • (b) <code>a=2, b=2, n^(log₂2)=n</code>，<code>f(n)=n² = Ω(n^(1+1))</code>；正则条件 <code>2(n/2)² = n²/2 ≤ (1/2)n²</code>（c=1/2&lt;1）成立 ⇒ <b>Case 3</b>，<b><code>T(n) = Θ(n²)</code></b>。<br>
+      • (c) <code>a=9, b=3, n^(log₃9)=n²</code>，<code>f(n)=n = O(n^(2-1))</code>（ε=1）⇒ <b>Case 1</b>，<b><code>T(n) = Θ(n²)</code></b>。
+    `
+  },
+  {
+    title: '二、简答与算法思想对比（10分）',
+    tags: ['高频理论', '对比简答'],
+    q: '<b>1. （5分）</b>比较<b>贪心法</b>与<b>动态规划</b>的异同，并说明为何 0/1 背包不能用贪心保证最优，而部分背包可以。<br><b>2. （5分）</b>比较最小生成树 <b>Prim 算法</b>与 <b>Kruskal 算法</b>的数据结构、时间复杂度及适用图类型。',
+    key: '抓关键词：最优子结构 / 局部最优不回溯 vs 全局填表 / 稠密 Prim 稀疏 Kruskal！',
+    ans: `
+      <b>1. 贪心 vs DP：</b>两者均要求<b>最优子结构</b>；DP 保存并综合所有重叠子问题解，必得全局最优；贪心每步只做一次局部最优选择且<b>不回溯、不保存多状态</b>，更快但不一定最优。部分背包可拆物品，总能用性价比最高的单位重量填满（满足贪心选择性质）；0/1 背包不可拆，易留空隙导致总价值低于 DP 解（反例：C=50，物品 <code>(10,60), (20,100), (30,120)</code>，贪心拿前两件=160，最优后两件=220）。<br>
+      <b>2. Prim vs Kruskal：</b>Prim 维护顶点集合与 <code>lowcost/adjvex</code>（或最小堆），数组版 <code>O(V²)</code>、堆版 <code>O((V+E)log V)</code>，适合<b>稠密图</b>；Kruskal 按边排序 + <b>并查集</b>判环，<code>O(E log V)</code>，适合<b>稀疏图</b>。
+    `
+  },
+  {
+    title: '三、分治法：快速排序 Partition 与逆序对（15分）',
+    tags: ['PPT重点补盲', '快排', '逆序对'],
+    q: '给定数组 <code>A[1..8] = [13, 19, 9, 5, 12, 8, 7, 10]</code>。<br><b>1. （6分）</b>写出以尾元素 <code>A[r]</code> 为主元的 <code>Partition(A, p, r)</code> 伪代码，并写出第一趟 <code>Partition(A, 1, 8)</code> 后的数组与返回值 <code>q</code>。<br><b>2. （4分）</b>分析快排最好、平均、最坏复杂度，说明随机化快排解决了什么问题。<br><b>3. （5分）</b>简述如何用归并排序在 <code>O(n log n)</code> 时间内统计逆序对（写出关键修改行）。',
+    key: 'Lomuto 划分：i 从 p-1 起，遇 ≤ 主元就 i++ 并 swap(A[i],A[j])，最后 swap(A[i+1],A[r])！',
+    ans: `
+      <b>1. 第一趟 Partition(A, 1, 8)（主元 x=10）：</b><br>
+      扫描到 <code>≤10</code> 的元素依次为 <code>9, 5, 8, 7</code>，交换至前 4 位后交换 <code>A[5]</code> 与 <code>A[8]</code>：<br>
+      <b>结果数组：<code>[9, 5, 8, 7, 10, 13, 19, 12]</code>，返回值 <code>q = 5</code></b>。（伪代码见「1.2 蛮力/分治」折叠框）<br>
+      <b>2. 复杂度：</b>最好/平均 <code>O(n log n)</code>，最坏 <code>O(n²)</code>（已排序数组选尾元素等极不平衡划分）。随机化快排随机选主元，使任意输入的<b>期望时间</b>为 <code>O(n log n)</code>，避免被构造最坏输入。<br>
+      <b>3. 逆序对修改：</b>在 <code>Merge</code> 的 <code>else</code> 分支（<code>A[i] &gt; A[j]</code>）中增加 <code>invCount += (mid - i + 1)</code>（左半剩余有序段均大于 <code>A[j]</code>）。
+    `,
+    jump: () => { goSec('sec-brute'); switchSortLab('qs'); }
+  },
+  {
+    title: '四、动态规划：最长公共子序列 LCS（15分）',
+    tags: ['头号补盲!', 'DP二维表'],
+    q: '给定字符串 <code>X = "ABCBD"</code>（长 5）和 <code>Y = "BDCAB"</code>（长 5）：<br><b>1. （5分）</b>写出状态定义、边界条件与状态转移方程。<br><b>2. （6分）</b>画出完整 <code>C[0..5][0..5]</code> 表，给出 LCS 长度与一个 LCS。<br><b>3. （4分）</b>简述<b>最长公共子串（LCSubstr）</b>与 LCS 转移方程的区别。',
+    key: 'LCS 相等斜左上 +1，不等取 max(上,左)；子串不等直接归 0！',
+    ans: `
+      <b>1. 方程：</b><code>C[i][j]</code> 为 <code>X[1..i]</code> 与 <code>Y[1..j]</code> 的 LCS 长度；<code>C[i][0]=C[0][j]=0</code>；若 <code>X[i]=Y[j]</code> 则 <code>C[i-1][j-1]+1</code>，否则 <code>max(C[i-1][j], C[i][j-1])</code>。<br>
+      <b>2. 完整 DP 表（已 Python 核验）：</b>
+      <table class="nice" style="margin:6px 0; max-width:360px">
+        <thead><tr><th></th><th>""</th><th>B</th><th>D</th><th>C</th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><td><b>""</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><b>A</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>1</td></tr>
+          <tr><td><b>B</b></td><td>0</td><td><b>1</b></td><td>1</td><td>1</td><td>1</td><td><b>2</b></td></tr>
+          <tr><td><b>C</b></td><td>0</td><td>1</td><td>1</td><td><b>2</b></td><td>2</td><td>2</td></tr>
+          <tr><td><b>B</b></td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b>3</b></td></tr>
+          <tr><td><b>D</b></td><td>0</td><td>1</td><td><b>2</b></td><td>2</td><td>2</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <b>LCS 长度 = <code>3</code></b>，一个 LCS 为 <b><code>"BCB"</code></b>（<code>"BDB"</code> 亦合法）。<br>
+      <b>3. 与子串区别：</b>LCSubstr 要求连续，<code>X[i] ≠ Y[j]</code> 时直接置 <code>L[i][j] = 0</code>，答案取全表最大值；LCS 不要求连续，不等时继承 <code>max(上, 左)</code>，答案在右下角 <code>C[m][n]</code>。
+    `,
+    jump: () => { goSec('sec-dp'); switchDpExtra('lcs'); }
+  },
+  {
+    title: '五、贪心法：霍夫曼编码（15分）',
+    tags: ['PPT双课件重点', '补盲大题'],
+    q: '字符频数：<code>a:45, b:13, c:12, d:16, e:9, f:5</code>（总计 100）。<br><b>1. （6分）</b>写出构造霍夫曼树的每一步合并过程（左 0 右 1）。<br><b>2. （4分）</b>写出各字符编码并计算平均传输位数。<br><b>3. （5分）</b>写出 <code>Huffman</code> 伪代码并分析最小堆实现的时间复杂度。',
+    key: 'chap05 PPT 第 39 页经典原例！每次弹出最小的两个合并，平均位数 = WPL / 100 = 2.24！',
+    ans: `
+      <b>1. 合并过程：</b>① <code>f(5)+e(9)=14</code> → ② <code>c(12)+b(13)=25</code> → ③ <code>14+d(16)=30</code> → ④ <code>25+30=55</code> → ⑤ <code>a(45)+55=100</code>。<br>
+      <b>2. 一种等价编码：</b><code>a:1</code>(1位), <code>b:011</code>(3位), <code>c:010</code>(3位), <code>d:001</code>(3位), <code>e:0001</code>(4位), <code>f:0000</code>(4位)。<br>
+      <b>平均传输位数：</b><code>(45×1 + 13×3 + 12×3 + 16×3 + 9×4 + 5×4) / 100 = 224 / 100 = <b>2.24 位/字符</b></code>。<br>
+      <b>3. 复杂度：</b>最小堆建堆 <code>O(n)</code>，<code>n-1</code> 次 ExtractMin 与 Insert 各 <code>O(log n)</code>，总时间 <b><code>O(n log n)</code></b>。（伪代码见「1.4 贪心法」折叠框）
+    `,
+    jump: () => { goSec('sec-greedy'); switchGreedyExtra('huff'); }
+  },
+  {
+    title: '六、图算法：最小生成树 MST（Prim + Kruskal）（15分）',
+    tags: ['PPT双课件重点', '补盲大题'],
+    q: '无向连通带权图（6顶点 <code>0..5</code>），边权：<code>(0,1):34, (0,2):46, (0,5):19, (1,4):12, (2,3):17, (2,5):25, (3,4):38, (3,5):25, (4,5):26</code>。<br><b>1. （8分）</b>从顶点 <code>0</code> 出发用 <b>Prim</b> 逐步写出 <code>U</code>、<code>lowcost</code> 与选边。<br><b>2. （7分）</b>用 <b>Kruskal</b> 按边权升序判断每条边是否加入 MST 并验证总权值。',
+    key: '第8章 PPT 经典原图！两种算法算出来的总权值必须一致 = 99！',
+    ans: `
+      <b>1. Prim（从 0 出发）：</b><br>
+      • 初始 <code>U={0}</code>，<code>lowcost=[0,34,46,∞,∞,19]</code> → 选 <code>(0,5):19</code><br>
+      • <code>U={0,5}</code>，<code>lowcost=[0,34,25,25,26,0]</code> → 选 <code>(5,2):25</code><br>
+      • <code>U={0,5,2}</code>，<code>lowcost=[0,34,0,17,26,0]</code> → 选 <code>(2,3):17</code><br>
+      • <code>U={0,5,2,3}</code>，<code>lowcost=[0,34,0,0,26,0]</code> → 选 <code>(5,4):26</code><br>
+      • <code>U={0,5,2,3,4}</code>，<code>lowcost=[0,12,0,0,0,0]</code> → 选 <code>(4,1):12</code><br>
+      <b>MST 总权值 = <code>19 + 25 + 17 + 26 + 12 = 99</code></b>。<br>
+      <b>2. Kruskal（升序选边）：</b>① <code>(1,4):12</code> ✓；② <code>(2,3):17</code> ✓；③ <code>(0,5):19</code> ✓；④ <code>(2,5):25</code> ✓；⑤ <code>(3,5):25</code> 成环 <code>2-3-5-2</code> ✗；⑥ <code>(4,5):26</code> ✓（满 5 条边结束）。<b>总权值 = <code>99</code></b>。
+    `,
+    jump: () => { goSec('sec-greedy'); switchGreedyExtra('mst'); }
+  },
+  {
+    title: '七、综合压轴：4 城 TSP 多算法对比（15分）',
+    tags: ['连考两年压轴', 'TSP DP', '最近邻贪心'],
+    q: '4 顶点完全图（起点 0），邻接矩阵行依次为：<code>0:[0,4,8,5]</code>，<code>1:[4,0,6,3]</code>，<code>2:[8,6,0,2]</code>，<code>3:[5,3,2,0]</code>。<br><b>1. （10分）</b>用<b>状态压缩 DP</b> 计算所有子集的 <code>dp[S][v]</code>，求最短哈密顿回路长度与路径。<br><b>2. （5分）</b>写出<b>最近邻贪心法</b>从 0 出发的路径与长度，并说明贪心法对 TSP 能否保证全局最优。',
+    key: '按集合大小从小到大填 dp[S][v]，最后加上回边 W[v][0] 取 min；本题巧合贪心也=17，但一般不保证最优！',
+    ans: `
+      <b>1. 状态压缩 DP（已 Python 核验）：</b><br>
+      • <code>{0}</code>: <code>dp[0]=0</code><br>
+      • <code>{0,1}</code>: <code>dp[1]=4</code>； <code>{0,2}</code>: <code>dp[2]=8</code>； <code>{0,3}</code>: <code>dp[3]=5</code><br>
+      • <code>{0,1,2}</code>: <code>dp[1]=14, dp[2]=10</code>； <code>{0,1,3}</code>: <code>dp[1]=8, dp[3]=7</code>； <code>{0,2,3}</code>: <code>dp[2]=7, dp[3]=10</code><br>
+      • <code>{0,1,2,3}</code>: <code>dp[1]=min(7+6,10+3)=<b>13</b></code>，<code>dp[2]=min(8+6,7+2)=<b>9</b></code>，<code>dp[3]=min(14+3,10+2)=<b>12</b></code><br>
+      • 回起点取最小：<code>min(13+4, 9+8, 12+5) = <b>17</b></code>。一条最短回路：<b><code>0 → 1 → 3 → 2 → 0</code></b>（4+3+2+8=17）。<br>
+      <b>2. 最近邻贪心：</b><code>0→1(4)→3(3)→2(2)→0(8)</code>，总长 <code>17</code>。本题巧合命中最优，但<b>一般情况最近邻贪心不保证 TSP 全局最优</b>，仅作近似算法。
+    `
+  }
+];
+
+function togglePredQuizMode() {
+  predQuizMode = !predQuizMode;
+  const btn = document.getElementById('predQuizBtn');
+  btn.textContent = predQuizMode ? '👁 退出自测模式（显示全部答案）' : '🙈 开启自测模式（隐藏全部答案）';
+  btn.classList.toggle('green', predQuizMode);
+  btn.classList.toggle('amber', !predQuizMode);
+  renderPredict();
+}
+
+function renderPredict() {
+  const box = document.getElementById('predictContainer');
+  if (!box) return;
+  box.innerHTML = PREDICT_EXAM.map((item, idx) => {
+    const aid = `pred_ans_${idx}`;
+    return `
+      <div class="exam-q">
+        <div class="exam-q-head">
+          <div style="font-weight:800; font-size:15px">${item.title}</div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
+            ${item.tags.map(t => `<span class="tag tag-purple" style="background:#f3e8ff;color:#6b21a8">${t}</span>`).join('')}
+            ${item.jump ? `<button class="btn sm primary" onclick="PREDICT_EXAM[${idx}].jump()">🎮 去对应演练台 →</button>` : ''}
+            <button class="btn sm" onclick="toggleSingleAns('${aid}')">👁 展开/收起答案</button>
+          </div>
+        </div>
+        <div class="exam-q-body">
+          <div style="margin-bottom:8px"><b>【题目】</b>${item.q}</div>
+          <div class="callout amber" style="margin:6px 0; padding:8px 12px"><b>💡 秒杀提示：</b>${item.key}</div>
+          <div class="exam-ans ${predQuizMode ? 'hidden' : ''}" id="${aid}">
+            <div style="font-weight:800; color:var(--green); margin-bottom:4px">✅ 参考答案与评分要点</div>
+            <div style="line-height:1.75">${item.ans}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
 // ==================== 9. Init All Interactive Modules ====================
 updateProgress();
 renderTodos();
@@ -2747,6 +3461,7 @@ switchTree('23');
 calcCoin();
 renderGraph();
 renderExams();
+renderPredict();
 </script>
 </body>
 </html>
