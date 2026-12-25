@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>算法期末高分速通 · 交互式复习站（含21/22/23级真题全解）</title>
+<title>元旦快乐 · 绝不挂科 | 期末全科复习大厅</title>
 <style>
 :root {
   --bg: #f4f6fb;
@@ -164,8 +164,8 @@ body {
   justify-content: space-between;
 }
 .section { display: none; animation: fadeIn 0.25s ease; }
-.section.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.section.active { display: block; opacity: 1; }
+@keyframes fadeIn { from { opacity: 0.92; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 .sec-header {
   display: flex;
@@ -508,19 +508,768 @@ details.code-fold[open] summary { margin-bottom: 8px; }
   .mobile-bar { display: flex; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
 }
+
+/* ==================== 2027 元旦喜庆主题 · 对联 · 六科悬浮大厅 ==================== */
+:root {
+  --bg: #fff8f0;
+  --surface: #fffdf9;
+  --surface-alt: #fff3e6;
+  --border: #f0d2b8;
+  --text: #2a1210;
+  --muted: #6b3f36;
+  --light: #a67c72;
+  --primary: #b91c1c;
+  --primary-soft: #fef2f2;
+  --primary-dark: #991b1b;
+  --green: #047857;
+  --green-soft: #ecfdf5;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --gold: #f59e0b;
+  --gold-bright: #fde047;
+  --gold-deep: #b45309;
+  --purple: #7e22ce;
+  --purple-soft: #faf5ff;
+  --shadow: 0 6px 24px rgba(153, 27, 27, 0.08);
+  --couplet-w: 48px;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(254, 215, 170, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 85%, rgba(254, 202, 202, 0.38), transparent 36%),
+    var(--bg);
+  color: var(--text);
+  display: block;
+}
+
+body.mode-portal {
+  background:
+    radial-gradient(circle at 50% 18%, #b91c1c 0%, #88131d 42%, #4a0511 100%);
+  overflow-x: hidden;
+}
+
+/* ---- Subtle Falling Gold Petals / Confetti ---- */
+.festive-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px 8px 2px 8px;
+  opacity: 0.7;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: 0; }
+  10%  { opacity: 0.75; }
+  50%  { transform: translateY(50vh) rotate(220deg) translateX(22px); }
+  90%  { opacity: 0.65; }
+  100% { transform: translateY(105vh) rotate(420deg) translateX(-18px); opacity: 0; }
+}
+body.couplets-hidden .festive-petals { display: none; }
+
+/* ---- Full-Screen New Year Couplets (横批 + 左右联) ---- */
+.couplet-layer {
+  pointer-events: none;
+  z-index: 70;
+}
+body.couplets-hidden .couplet-layer { display: none; }
+
+.couplet-banner {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 26px;
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border: 2.5px solid #f5c542;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(127, 29, 29, 0.42), inset 0 0 0 2px rgba(253, 224, 71, 0.25);
+  z-index: 75;
+  pointer-events: auto;
+  user-select: none;
+}
+.couplet-banner .banner-text {
+  font-family: "KaiTi", "STKaiti", "FangSong", "Microsoft YaHei", serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  color: #fde047;
+  text-shadow: 0 2px 4px rgba(69, 10, 10, 0.85), 0 0 10px rgba(253, 224, 71, 0.3);
+  line-height: 1.15;
+}
+.banner-lantern {
+  font-size: 19px;
+  display: inline-block;
+  transform-origin: top center;
+  animation: lanternSway 3.2s ease-in-out infinite;
+}
+.banner-lantern.r { animation-delay: 1.2s; }
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+.couplet-scroll {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--couplet-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 72;
+  user-select: none;
+  pointer-events: none;
+}
+.couplet-scroll.left  { left: 8px; }
+.couplet-scroll.right { right: 8px; }
+
+.scroll-cap {
+  width: 56px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #92400e, #fde047, #b45309, #fde047, #92400e);
+  box-shadow: 0 2px 6px rgba(69, 10, 10, 0.45);
+}
+.scroll-body {
+  width: 44px;
+  padding: 16px 0;
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%);
+  border-left: 2px solid #f5c542;
+  border-right: 2px solid #f5c542;
+  box-shadow: 0 8px 24px rgba(127, 29, 29, 0.38), inset 0 0 12px rgba(69, 10, 10, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.scroll-body span {
+  font-family: "KaiTi", "STKaiti", "FangSong", "Microsoft YaHei", serif;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fde047;
+  text-shadow: 0 2px 3px rgba(69, 10, 10, 0.9);
+}
+.scroll-tassel {
+  width: 4px;
+  height: 26px;
+  background: linear-gradient(180deg, #f59e0b, #dc2626);
+  border-radius: 0 0 4px 4px;
+  position: relative;
+  transform-origin: top center;
+  animation: tasselSwing 2.8s ease-in-out infinite;
+}
+.scroll-tassel::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: -4px;
+  width: 12px;
+  height: 8px;
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(circle at 50% 25%, #fde047, #b91c1c);
+}
+@keyframes tasselSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+/* Couplet Toggle Pill (bottom-right) */
+.festive-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 90;
+  background: linear-gradient(135deg, #991b1b, #b91c1c);
+  color: #fde047;
+  border: 1.5px solid #f5c542;
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(127, 29, 29, 0.35);
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+.festive-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(127, 29, 29, 0.45);
+}
+
+/* ---- Portal View (Floating Subject Cards) ---- */
+.portal-view {
+  display: none;
+  min-height: 100vh;
+  padding: 90px 84px 64px;
+  position: relative;
+  z-index: 12;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.portal-view.active { display: flex; }
+.empty-view.active { display: flex; }
+
+.portal-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background-image:
+    radial-gradient(rgba(253, 224, 71, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.55;
+}
+body:not(.mode-portal) .portal-glow { display: none; }
+
+.portal-hero {
+  text-align: center;
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+.portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: rgba(253, 224, 71, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(4px);
+}
+.portal-title {
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 900;
+  color: #fff7ed;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 18px rgba(69, 10, 10, 0.65);
+  line-height: 1.25;
+}
+.portal-title span {
+  background: linear-gradient(90deg, #fde047, #fbbf24, #fef08a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.portal-sub {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #fde6d8;
+  opacity: 0.92;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 290px));
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  justify-content: center;
+}
+
+.subject-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 250, 240, 0.97) 0%, rgba(255, 237, 213, 0.94) 100%);
+  border: 2px solid rgba(245, 197, 66, 0.68);
+  border-radius: 20px;
+  padding: 26px 22px 22px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(69, 10, 10, 0.34), inset 0 1px 0 rgba(255,255,255,0.85);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  animation: cardFloat 4.2s ease-in-out infinite;
+  user-select: none;
+  overflow: hidden;
+}
+.subject-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(253, 224, 71, 0.38), transparent);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.subject-card:hover::before { left: 130%; }
+.subject-card:nth-child(2) { animation-delay: -0.7s; }
+.subject-card:nth-child(3) { animation-delay: -1.4s; }
+.subject-card:nth-child(4) { animation-delay: -2.1s; }
+.subject-card:nth-child(5) { animation-delay: -2.8s; }
+.subject-card:nth-child(6) { animation-delay: -3.5s; }
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+.subject-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-12px) scale(1.035);
+  border-color: #fde047;
+  box-shadow: 0 22px 46px rgba(69, 10, 10, 0.5), 0 0 22px rgba(253, 224, 71, 0.42);
+}
+
+.subject-card.featured {
+  background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%);
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 18px 42px rgba(69, 10, 10, 0.42), 0 0 20px rgba(251, 191, 36, 0.35);
+}
+.subject-corner {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+.subject-corner.live {
+  background: #b91c1c;
+  color: #fde047;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.35);
+}
+.subject-corner.soon {
+  background: rgba(153, 27, 27, 0.1);
+  color: #7f1d1d;
+}
+.subject-icon {
+  font-size: 42px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  display: inline-block;
+  filter: drop-shadow(0 4px 8px rgba(153, 27, 27, 0.2));
+}
+.subject-name {
+  font-size: 19px;
+  font-weight: 900;
+  color: #450a0a;
+  margin-bottom: 6px;
+}
+.subject-en {
+  font-size: 12px;
+  color: #7f1d1d;
+  opacity: 0.78;
+  margin-bottom: 12px;
+}
+.subject-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #b91c1c;
+  color: #fef08a;
+  transition: background 0.2s;
+}
+.subject-card:not(.featured) .subject-cta {
+  background: rgba(153, 27, 27, 0.12);
+  color: #7f1d1d;
+}
+.subject-card:hover .subject-cta {
+  background: #991b1b;
+  color: #fde047;
+}
+
+.portal-footer {
+  margin-top: 32px;
+  font-size: 13px;
+  color: #fde68a;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* ---- Empty Subject Placeholder View ---- */
+.empty-view {
+  display: none;
+  min-height: 100vh;
+  padding: 96px 84px 64px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 12;
+}
+.empty-view.active { display: flex; animation: fadeIn 0.28s ease; }
+
+.empty-card {
+  width: 100%;
+  max-width: 640px;
+  background: #fffdf9;
+  border: 2px solid #f0c98a;
+  border-radius: 24px;
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: 0 18px 46px rgba(153, 27, 27, 0.12);
+  position: relative;
+}
+.empty-icon { font-size: 56px; margin-bottom: 12px; }
+.empty-title { font-size: 28px; font-weight: 900; color: #7f1d1d; margin-bottom: 8px; }
+.empty-badge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.empty-box {
+  border: 2px dashed #f0c98a;
+  background: #fff8ed;
+  border-radius: 14px;
+  padding: 28px 20px;
+  color: #9a5b4e;
+  font-size: 14.5px;
+  margin-bottom: 24px;
+}
+
+/* ---- Algorithm App Wrapper (Festive Red & Gold Refresh!) ---- */
+#algoApp { display: none; min-height: 100vh; }
+#algoApp.active { display: flex; }
+
+.sidebar {
+  width: 278px;
+  left: 62px;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #5c0a14 0%, #7f1d1d 52%, #4a0511 100%);
+  border-left: 1px solid rgba(253, 224, 71, 0.25);
+  border-right: 2px solid rgba(245, 197, 66, 0.55);
+  box-shadow: 6px 0 24px rgba(127, 29, 29, 0.2);
+}
+body.couplets-hidden .sidebar { left: 0; }
+.brand {
+  border-bottom: 1px solid rgba(253, 224, 71, 0.22);
+}
+.brand h1 { color: #fef08a; }
+.brand .sub { color: #fcd5ce; }
+.back-portal-btn {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(253, 224, 71, 0.55);
+  background: rgba(253, 224, 71, 0.14);
+  color: #fef08a;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s;
+}
+.back-portal-btn:hover {
+  background: #f59e0b;
+  color: #450a0a;
+  border-color: #fde047;
+}
+.progress-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 224, 71, 0.2);
+}
+.progress-fill {
+  background: linear-gradient(90deg, #fbbf24, #ef4444);
+}
+.nav-group { color: #fcd5ce; opacity: 0.85; }
+.nav-item {
+  color: #ffedd5;
+  padding: 9px 10px;
+  gap: 7px;
+  font-size: 12.8px;
+}
+.nav-item span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  padding: 1px 6px;
+}
+.nav-item:hover { background: rgba(253, 224, 71, 0.14); color: #fff; }
+.nav-item.active {
+  background: linear-gradient(135deg, #d97706, #b91c1c);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.45);
+  border: 1px solid rgba(253, 224, 71, 0.45);
+}
+.nav-item.exam-nav {
+  border-color: rgba(253, 224, 71, 0.5);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fef08a;
+}
+.nav-item.exam-nav.active {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #450a0a;
+  font-weight: 800;
+}
+.nav-item.pred-nav {
+  border-color: rgba(253, 224, 71, 0.55);
+  background: rgba(220, 38, 38, 0.35);
+  color: #fef08a;
+}
+.nav-item.pred-nav.active {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #450a0a;
+  font-weight: 800;
+}
+
+.main {
+  margin-left: 344px;
+  margin-right: 64px;
+  padding: 78px 28px 68px;
+  max-width: calc(100% - 408px);
+  width: auto;
+}
+body.couplets-hidden .main {
+  margin-left: 278px;
+  margin-right: 0;
+  padding-top: 28px;
+  max-width: 1220px;
+}
+
+.mobile-bar {
+  background: linear-gradient(90deg, #7f1d1d, #991b1b);
+  border-bottom: 2px solid #f5c542;
+}
+
+.sec-header {
+  border-bottom: 2px solid #f0c98a;
+}
+.sec-title { color: #7f1d1d; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-title { color: #7f1d1d; }
+.btn.primary {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  border-color: #991b1b;
+  color: #fff;
+}
+.btn.primary:hover { background: linear-gradient(135deg, #b91c1c, #991b1b); }
+.pill-tab.active {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  color: #fef08a;
+  border-color: #b91c1c;
+}
+table.nice th {
+  background: #fef2f2;
+  color: #7f1d1d;
+  border-color: #f0d2b8;
+}
+table.nice td { border-color: #f5e1cf; }
+.exam-q {
+  border: 1px solid #f0d2b8;
+}
+.exam-q-head {
+  background: linear-gradient(90deg, #fff5eb, #fffbeb);
+  border-bottom: 1px solid #f0d2b8;
+}
+.formula {
+  background: #fff5eb;
+  border-color: #f0c98a;
+  color: #450a0a;
+}
+details.code-fold {
+  background: #fff8f0;
+  border-color: #f0d2b8;
+}
+details.code-fold summary { color: #991b1b; }
+.master-btn.done {
+  background: #047857;
+  color: #fff;
+  border-color: #047857;
+}
+
+/* ---- Responsive Rules ---- */
+@media (max-width: 1180px) {
+  .couplet-scroll { display: none; }
+  .sidebar { left: 0; }
+  .main { margin-left: 278px; margin-right: 0; max-width: calc(100% - 278px); padding-top: 72px; }
+  .portal-view, .empty-view { padding: 86px 28px 56px; }
+}
+@media (max-width: 980px) {
+  .subject-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 16px; }
+}
+@media (max-width: 920px) {
+  .sidebar { transform: translateX(-100%); left: 0; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; margin-right: 0; max-width: 100%; padding: 72px 16px 60px; }
+  body.couplets-hidden .main { margin-left: 0; padding-top: 16px; }
+  .mobile-bar { display: flex; }
+  .couplet-banner { padding: 4px 16px; top: 6px; }
+  .couplet-banner .banner-text { font-size: 18px; letter-spacing: 0.28em; padding-left: 0.28em; }
+}
+@media (max-width: 560px) {
+  .subject-grid { grid-template-columns: 1fr; }
+  .portal-view, .empty-view { padding: 76px 16px 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subject-card, .banner-lantern, .scroll-tassel, .petal { animation: none !important; }
+}
+
 </style>
 </head>
-<body>
+<body class="mode-portal">
+
+<!-- 装饰性金色花瓣 / 礼花 -->
+<div class="portal-glow" aria-hidden="true"></div>
+<div class="festive-petals" id="festivePetals" aria-hidden="true"></div>
+
+<!-- 全屏元旦对联（横批 + 左右联） -->
+<div class="couplet-layer" aria-label="元旦祝福对联">
+  <div class="couplet-banner">
+    <span class="banner-lantern">🏮</span>
+    <span class="banner-text">绝不挂科</span>
+    <span class="banner-lantern r">🏮</span>
+  </div>
+  <div class="couplet-scroll left" title="上联：题海破阵思路顺">
+    <div class="scroll-cap"></div>
+    <div class="scroll-body">
+      <span>题</span><span>海</span><span>破</span><span>阵</span><span>思</span><span>路</span><span>顺</span>
+    </div>
+    <div class="scroll-cap"></div>
+    <div class="scroll-tassel"></div>
+  </div>
+  <div class="couplet-scroll right" title="下联：考场落笔科科高">
+    <div class="scroll-cap"></div>
+    <div class="scroll-body">
+      <span>考</span><span>场</span><span>落</span><span>笔</span><span>科</span><span>科</span><span>高</span>
+    </div>
+    <div class="scroll-cap"></div>
+    <div class="scroll-tassel"></div>
+  </div>
+</div>
+
+<!-- 一键收起/展开对联 -->
+<button class="festive-toggle" id="coupletToggleBtn" onclick="toggleCouplets()">🧧 收起对联</button>
+
+<!-- ==================== 入口大厅：六科悬浮卡片 ==================== -->
+<section id="portalView" class="portal-view active">
+  <div class="portal-hero">
+    <div class="portal-pill">🎊 2027 元旦快乐 · 迎新期末必过站 🎊</div>
+    <h1 class="portal-title">大三上期末 · <span>全科复习大厅</span></h1>
+    <p class="portal-sub">点击悬浮科目卡片进入复习 · 愿你思路顺畅、代码零 Bug、科科高分稳过！</p>
+  </div>
+
+  <div class="subject-grid" id="subjectGrid">
+    <div class="subject-card" onclick="openSubject('os')">
+      <span class="subject-corner soon">空页面</span>
+      <div class="subject-icon">⚙️</div>
+      <div class="subject-name">操作系统</div>
+      <div class="subject-en">Operating Systems</div>
+      <span class="subject-cta">暂为空页 · 点击查看</span>
+    </div>
+
+    <div class="subject-card featured" onclick="openSubject('algo')">
+      <span class="subject-corner live">✅ 已上线</span>
+      <div class="subject-icon">⚡</div>
+      <div class="subject-name">算法设计与分析</div>
+      <div class="subject-en">Algorithm Design &amp; Analysis</div>
+      <span class="subject-cta">进入完整复习站 →</span>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('arch')">
+      <span class="subject-corner soon">空页面</span>
+      <div class="subject-icon">🏗️</div>
+      <div class="subject-name">软件设计与体系结构</div>
+      <div class="subject-en">Software Design &amp; Architecture</div>
+      <span class="subject-cta">暂为空页 · 点击查看</span>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('framework')">
+      <span class="subject-corner soon">空页面</span>
+      <div class="subject-icon">🧩</div>
+      <div class="subject-name">框架</div>
+      <div class="subject-en">Frameworks</div>
+      <span class="subject-cta">暂为空页 · 点击查看</span>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('construction')">
+      <span class="subject-corner soon">空页面</span>
+      <div class="subject-icon">🔧</div>
+      <div class="subject-name">软件构造</div>
+      <div class="subject-en">Software Construction</div>
+      <span class="subject-cta">暂为空页 · 点击查看</span>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('infosec')">
+      <span class="subject-corner soon">空页面</span>
+      <div class="subject-icon">🛡️</div>
+      <div class="subject-name">信息安全</div>
+      <div class="subject-en">Information Security</div>
+      <span class="subject-cta">暂为空页 · 点击查看</span>
+    </div>
+  </div>
+
+  <div class="portal-footer">
+    🏮 新年祝福：题海破阵思路顺，考场落笔科科高 —— 横批：<b>绝不挂科</b> 🏮
+  </div>
+</section>
+
+<!-- ==================== 其他科目占位空页面 ==================== -->
+<section id="emptySubjectView" class="empty-view">
+  <div class="empty-card">
+    <div class="empty-icon" id="emptyIcon">📚</div>
+    <div class="empty-title" id="emptyTitle">科目名称</div>
+    <div class="empty-badge" id="emptyEn">Subject</div>
+    <div class="empty-box">
+      🚧 本科目页面当前为空白占位页面<br>
+      <small style="opacity:0.85">复习资料暂未录入，祝你元旦快乐、期末绝不挂科！</small>
+    </div>
+    <div class="btn-row" style="justify-content:center; margin:0">
+      <button class="btn primary" onclick="openSubject('portal')">← 返回科目选择大厅</button>
+      <button class="btn amber" onclick="openSubject('algo')">⚡ 去刷算法设计与分析</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 算法设计与分析（完整交互复习站） ==================== -->
+<div id="algoApp">
 
 <div class="mobile-bar">
-  <strong>🚀 算法期末高分速通站</strong>
-  <button class="btn sm" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ 目录</button>
+  <strong>🧧 算法期末高分速通站</strong>
+  <div style="display:flex; gap:6px">
+    <button class="btn sm" style="background:rgba(253,224,71,0.2);color:#fef08a;border-color:#fde047" onclick="openSubject('portal')">🏠 大厅</button>
+    <button class="btn sm" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ 目录</button>
+  </div>
 </div>
 
 <aside class="sidebar">
   <div class="brand">
-    <h1>⚡ 算法期末高分速通</h1>
-    <div class="sub">零基础直觉图解 · 全PPT精华 · 21/22/23真题</div>
+    <button class="back-portal-btn" onclick="openSubject('portal')">🏠 返回科目选择大厅</button>
+    <h1>🧧 算法期末高分速通</h1>
+    <div class="sub">元旦必过红金版 · 全PPT · 3年真题 · 2026预测</div>
   </div>
   <div class="progress-box">
     <div class="progress-top">
@@ -554,7 +1303,7 @@ details.code-fold[open] summary { margin-bottom: 8px; }
 <section id="sec-home" class="section active">
   <div class="sec-header">
     <div>
-      <div class="sec-title">🔥 零基础考前急救战略图 <span class="tag tag-green">12份PPT全案例覆盖 + 21/22/23真题全解</span></div>
+      <div class="sec-title">🔥 🧧 元旦必过 · 考前急救战略图 <span class="tag tag-green">12份PPT全案例覆盖 + 21/22/23真题全解</span></div>
       <div class="sec-subtitle">别慌！所有 PPT 案例和 3 年真题全浓缩在这里，抓重点、玩动画、背模板，零基础冲 85+！</div>
     </div>
     <button class="master-btn" data-m="sec-home" onclick="toggleMaster('sec-home')">⬜ 标记本节已看懂</button>
@@ -1826,6 +2575,7 @@ details.code-fold[open] summary { margin-bottom: 8px; }
 </section>
 
 </main>
+</div><!-- /#algoApp -->
 
 <script>
 // ==================== 1. Navigation & Persistence ====================
@@ -3437,6 +4187,91 @@ function renderPredict() {
   }).join('');
 }
 
+
+// ==================== 0. New Year Portal, Subject Router & Couplets ====================
+const SUBJECTS = {
+  os:           { name: '操作系统',           en: 'Operating Systems',              icon: '⚙️' },
+  algo:         { name: '算法设计与分析',     en: 'Algorithm Design & Analysis',    icon: '⚡' },
+  arch:         { name: '软件设计与体系结构', en: 'Software Design & Architecture', icon: '🏗️' },
+  framework:    { name: '框架',               en: 'Frameworks',                     icon: '🧩' },
+  construction: { name: '软件构造',           en: 'Software Construction',          icon: '🔧' },
+  infosec:      { name: '信息安全',           en: 'Information Security',           icon: '🛡️' }
+};
+
+function openSubject(key, updateHash = true) {
+  const portalEl = document.getElementById('portalView');
+  const emptyEl  = document.getElementById('emptySubjectView');
+  const algoEl   = document.getElementById('algoApp');
+
+  portalEl.classList.remove('active');
+  emptyEl.classList.remove('active');
+  algoEl.classList.remove('active');
+  document.body.classList.remove('mode-portal');
+
+  if (!key || key === 'portal' || key === 'home') {
+    portalEl.classList.add('active');
+    document.body.classList.add('mode-portal');
+    document.title = '元旦快乐 · 绝不挂科 | 期末全科复习大厅';
+    if (updateHash) history.replaceState(null, '', '#portal');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+
+  if (key === 'algo') {
+    algoEl.classList.add('active');
+    document.title = '算法设计与分析 · 元旦必过复习站';
+    if (updateHash) history.replaceState(null, '', '#algo');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+
+  const info = SUBJECTS[key];
+  if (info) {
+    document.getElementById('emptyIcon').textContent = info.icon;
+    document.getElementById('emptyTitle').textContent = info.name;
+    document.getElementById('emptyEn').textContent = info.en;
+    emptyEl.classList.add('active');
+    document.title = `${info.name} · 暂为空页面 | 期末复习大厅`;
+    if (updateHash) history.replaceState(null, '', '#' + key);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    openSubject('portal', updateHash);
+  }
+}
+
+let coupletsHidden = localStorage.getItem('ny_couplets_hidden') === '1';
+function applyCoupletsState() {
+  document.body.classList.toggle('couplets-hidden', coupletsHidden);
+  const btn = document.getElementById('coupletToggleBtn');
+  if (btn) btn.textContent = coupletsHidden ? '🧧 展开对联' : '🧧 收起对联';
+}
+function toggleCouplets() {
+  coupletsHidden = !coupletsHidden;
+  localStorage.setItem('ny_couplets_hidden', coupletsHidden ? '1' : '0');
+  applyCoupletsState();
+}
+
+function initFestivePetals() {
+  const box = document.getElementById('festivePetals');
+  if (!box) return;
+  const colors = ['#fde047', '#fbbf24', '#f87171', '#fca5a5', '#fef08a'];
+  let htmlStr = '';
+  for (let i = 0; i < 18; i++) {
+    const left = (i * 5.7 + (i % 3) * 2.1) % 100;
+    const dur = 8 + (i % 5) * 2.4;
+    const delay = -(i * 1.15);
+    const size = 6 + (i % 4) * 2;
+    const color = colors[i % colors.length];
+    htmlStr += `<span class="petal" style="left:${left}%;width:${size}px;height:${size}px;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+  }
+  box.innerHTML = htmlStr;
+}
+
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '#portal').replace('#', '');
+  openSubject(h, false);
+});
+
 // ==================== 9. Init All Interactive Modules ====================
 updateProgress();
 renderTodos();
@@ -3462,6 +4297,9 @@ calcCoin();
 renderGraph();
 renderExams();
 renderPredict();
+initFestivePetals();
+applyCoupletsState();
+openSubject((location.hash || '#portal').replace('#', ''), false);
 </script>
 </body>
 </html>
